@@ -56,6 +56,7 @@ Full notes of the six recon agents are in `2026-11-27-second-daod-method-notes/`
 - 2026-11-27 10:05: checkpoint commit `65e07d1` (this file, the notes, `HANDOFF.md`, `TODO.md`). Design agents still running.
 - 2026-11-27 10:10: the user chose Adaptive Teacher. The MIC design is dropped; only the AT design and its review continue.
 - 2026-11-27 10:13: the AT design agent returned (`2026-11-27-second-daod-method-notes/design_AT.md`, a draft, not yet reviewed); the first workflow was stopped to drop the MIC design. Two independent reviewers (protocol and claims; fidelity and feasibility) were launched on the AT design (workflow `wf_7561bd7f-c5f`).
+- 2026-11-27 10:26: **paused at 92% of the 5-hour usage** (user instruction; reset at 12:40). The review workflow was stopped before either reviewer returned, so the AT design is still unreviewed. Next step after the reset: relaunch the two reviews (script kept at `~/.claude/projects/<this project>/c6089a74-5691-4aea-bd1c-78c3de66fb6b/workflows/scripts/alt2-at-design-review-wf_7561bd7f-c5f.js`; its two prompts are the lenses "protocol, replay arm and claims" and "fidelity, torchvision feasibility and cost"), then revise the design, write the rules into `DECISIONS.md`, then implement.
 - 2026-11-27: usage rule from the user: pause when the 5-hour usage reaches 90% and continue after the reset. The status line records the limits in `~/.claude/statusline-cache/rate-limits.json`; commit a checkpoint before every pause.
 
 ## Recovery
