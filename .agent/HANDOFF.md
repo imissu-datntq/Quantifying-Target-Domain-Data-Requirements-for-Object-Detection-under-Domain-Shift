@@ -2,7 +2,19 @@
 
 Updated 2026-11-28, Asia/Saigon.
 
-## 2026-11-27: branch `alt-2`, direction 2 of the lecturer's follow-up: recon done, design in progress (latest)
+## 2026-11-28: branch `alt-2`: Adaptive Teacher implemented, GPU chain RUNNING (latest)
+
+- **GPU chain started 2026-11-28 02:07** (user go-ahead: "nếu thỏa mãn để train full thì train full luôn"): `runs/local/at/chain.sh`, log `runs/local/at/chain.log`. Steps: 50-update check (done, passed) -> pilot (2 runs, lighting val, weight 0.1; fallback 0.01 on instability) -> `scripts/at_pilot_lock.py` writes `runs/local/at/pilot_lock.json` -> if a weight is locked, `scripts/local_at_grid.py --blocks A B C N` (49 runs: 43 mandatory + 6 `at-noalign`). If the pilot rule says no grid, the chain stops and says so in the log.
+- **Check:** `tail -5 runs/local/at/chain.log`; finished = `CHAIN COMPLETE` or `CHAIN STOPPED BY THE PILOT RULE`. Per-run logs `runs/local/at/logs/`, outputs `runs/local/at/grid/<run_id>/`.
+- **Relaunch after a reboot or crash:** make sure nothing is alive (`pgrep -af "chain.sh|train_at|predict_frcnn|local_at_"`), then from the repo root `setsid nohup bash runs/local/at/chain.sh >> runs/local/at/chain.log 2>&1 &`. Finished steps and runs are skipped, an interrupted run resumes from `last.pt`. Stop: kill the process group of `chain.sh`.
+- **While it runs and until scoring: no edit in `scripts/bdd_at/`, `scripts/bdd_adapt/`, `scripts/bdd_pipeline/`, `scripts/train_at.py`, `scripts/predict_frcnn.py`** (every run hashes them; resume refuses a changed hash).
+- **50-update check (200 updates at N = 100):** step-0 teacher 0.2497, 21 pseudo boxes at update 1 (both port checks pass), 1.078 s/update, peak 4.64 GiB, lighting-val 0.2501 -> 0.2516 over 200 updates, 2 skipped AMP steps at the start.
+- **Code (all committed, not pushed):** `scripts/bdd_at/` (trainer, losses, discriminator), `scripts/train_at.py`, `scripts/local_at_pilot.py`, `scripts/at_pilot_lock.py`, `scripts/local_at_grid.py`, `tests/test_at.py` (16 tests pass). CPU smoke from the real source checkpoint: resume exact for teacher, student and discriminator; checkpoint loads strictly; replay arm reads no unlabeled image.
+- **Rules:** `DECISIONS.md` 2026-11-28, written before any AT run.
+- **Not done:** `scripts/analyze_rq5_at.py` and its tests; tests for the grid driver and the lock script; the pre-freeze checklist; freezing and scoring (needs the user's approval: fourth opening of held-out labels); the result note.
+- **After the grid:** run the pre-freeze checklist (`review_AT_protocol-claims.md`, CHECKLIST F), ask the user, freeze one plan over `runs/local/at/grid/*/predictions/prediction_manifest.json`, score once into `runs/local/at/scored/`, then analyse by rule G.
+
+## 2026-11-27: branch `alt-2`, direction 2 of the lecturer's follow-up: recon and design
 
 - **Goal (user, 2026-11-27):** the lecturer's second direction: a second DAOD method with its own replay arm (Adaptive Teacher or MIC), to lift the claim from "how ALDI++ behaves" to "how mean-teacher methods behave". Costly: it needs new training. Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - **Branch `alt-2`**, from `main` `407d60d`. The user said it will not be merged into `main`. Not pushed. `main` had no new commit on 2026-11-27; `origin/alt-1` (direction 1, analyses only) is the only new remote branch.

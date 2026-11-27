@@ -7,12 +7,13 @@ Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - [x] Check `main` (no new commit), branch `alt-2` from `main` (2026-11-27).
 - [x] Recon: local code map and web research on Adaptive Teacher, MIC and ALDI's re-implementations; notes saved next to the plan (2026-11-27).
 - [x] Design (method, its own replay arm, pilot rule, grid, generalisation rule), reviewed adversarially and synthesised in the plan (2026-11-28).
-- [ ] User answers the open decisions (pilot stop rule, six runs with the discriminator off).
+- [x] Open decisions: coordinator's recommendations recorded in `DECISIONS.md` (stop rule; six `at-noalign` runs added as descriptive).
 - [x] User confirms the method: Adaptive Teacher (2026-11-27).
-- [ ] User confirms the grid size (together with the GPU go-ahead).
-- [ ] Rules into `DECISIONS.md` before any run.
-- [ ] New package with tests and CPU smoke test.
-- [ ] User approves the GPU pilot, then the GPU grid.
+- [x] User approved the GPU pilot and, if the rule allows, the full grid (2026-11-28).
+- [x] Rules into `DECISIONS.md` before any run (2026-11-28).
+- [x] New package `scripts/bdd_at/` with tests and CPU smoke test (2026-11-28).
+- [ ] GPU chain running since 2026-11-28 02:07: pilot, lock, grid of 49 runs (`runs/local/at/chain.log`).
+- [ ] Tests for `local_at_grid.py` and `at_pilot_lock.py`; `scripts/analyze_rq5_at.py` with tests.
 - [ ] User approves the one-shot scoring (fourth opening of held-out labels).
 - [ ] Analysis, cross-method table, result note, copy under `docs/results/`.
 
