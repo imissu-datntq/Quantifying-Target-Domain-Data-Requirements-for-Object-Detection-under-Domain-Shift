@@ -444,3 +444,19 @@ Source: the lecturer's follow-up, direction 2 (a second DAOD method with its own
 - **Wording.** REPLICATED allows "for both mean-teacher DAOD methods tested (ALDI++ and Adaptive Teacher), under this protocol, most of the advantage over fine-tuning at N labeled target images is reproduced by the method's own control arm". Never: "in general"; "mean-teacher methods" without "the two tested"; "independent replication"; any contribution of the discriminator unless the `at-noalign` runs exist; "unlabeled data hurt". Budgets and shifts are never pooled. No AT statement at N ≥ 1,000.
 - **Stated with the result:** share > 0.5 is the same as d < replay − FT, so at N = 10 the rule can hardly fail (AT would need more than +0.045 AP from the unlabeled stream); N = 100 is the informative budget. The share against the source model and replay_AT − replay_ALDI++ are printed next to every share.
 - Nothing is re-tuned or re-run after scoring.
+
+## 2026-11-28 (later): Adaptive Teacher pilot locked (discriminator weight 0.1); grid started
+
+The rule of the entry above was applied by `scripts/at_pilot_lock.py` to the two pilot runs (`runs/local/at/pilot/`, lighting val 1,000-image subset, weight 0.1, 2,000 updates, about 1.08 s/update, peak 4.6 GiB). Output: `runs/local/at/pilot_lock.json`, sha256 `e1903883193f61d7bd857090f1bbba414b84f0b64c1324b8a976de327a223e71`.
+
+| run | step 0 | 500 | 1,000 | 1,500 | 2,000 |
+|---|---|---|---|---|---|
+| N = 0 | 0.2497 | 0.2536 | 0.2564 | 0.2585 | 0.2601 |
+| N = 100 | 0.2497 | 0.2554 | 0.2617 | 0.2650 | 0.2674 |
+
+- **Port checks passed** in both runs: step-0 teacher 0.2497; 21 pseudo boxes at update 1. The 50-update check before the pilot passed too.
+- **Weight 0.1 kept:** no non-finite loss, no skipped update after update 50. The fallback pilot at 0.01 was not run.
+- **Stop rule not triggered:** the N = 0 teacher at 2,000 is 0.0104 above its step-0 value (the ALDI++ pilot had 0.2588 at 2,000). Both curves are still rising at 2,000; T is not selected and stays 2,000.
+- **Liveness of the alignment term: "untrained" in both runs** by the pre-registered classification (lowest 100-update mean of L_D^src + L_D^tgt 1.357 and 1.361, above 1.336; last 500 updates 1.379 and 1.382; balanced accuracy 0.54 and 0.53). By the rule, the `at-adapt` arm is named "AT recipe with ineffective alignment (hard-label mean teacher with weak and strong labeled views)" in every statement, and nothing is described as active alignment. Nothing is re-tuned.
+- Recorded, not gating: 11.7 pseudo boxes per image on average; the gradient clip was active on 9 to 10% of the updates.
+- **Grid started 2026-11-28 03:35** by the chain (user go-ahead of 2026-11-28): 49 runs, blocks A, B, C and the six descriptive `at-noalign` runs (block N).
