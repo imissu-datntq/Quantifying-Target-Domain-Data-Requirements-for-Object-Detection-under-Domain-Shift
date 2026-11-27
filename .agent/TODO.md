@@ -1,5 +1,19 @@
 # TODO
 
+## Direction 2 of the lecturer's follow-up (2026-11-27), branch `alt-2`
+
+Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
+
+- [x] Check `main` (no new commit), branch `alt-2` from `main` (2026-11-27).
+- [x] Recon: local code map and web research on Adaptive Teacher, MIC and ALDI's re-implementations; notes saved next to the plan (2026-11-27).
+- [ ] Design (method, its own replay arm, pilot rule, grid, generalisation rule), reviewed adversarially.
+- [ ] User confirms the method (recommendation: Adaptive Teacher) and the grid size.
+- [ ] Rules into `DECISIONS.md` before any run.
+- [ ] New package with tests and CPU smoke test.
+- [ ] User approves the GPU pilot, then the GPU grid.
+- [ ] User approves the one-shot scoring (fourth opening of held-out labels).
+- [ ] Analysis, cross-method table, result note, copy under `docs/results/`.
+
 ## Revision after the lecturer review of 2026-11-21
 
 Plan: `.agent/plans/active/2026-11-21-lecturer-review-revision.md`.

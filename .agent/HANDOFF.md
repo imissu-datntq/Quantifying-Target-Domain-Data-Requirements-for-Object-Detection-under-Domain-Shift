@@ -1,8 +1,20 @@
 # Handoff
 
-Updated 2026-11-23, Asia/Saigon.
+Updated 2026-11-27, Asia/Saigon.
 
-## 2026-11-23 (evening): English IEEE paper for Overleaf ready, not committed (latest)
+## 2026-11-27: branch `alt-2`, direction 2 of the lecturer's follow-up: recon done, design in progress (latest)
+
+- **Goal (user, 2026-11-27):** the lecturer's second direction: a second DAOD method with its own replay arm (Adaptive Teacher or MIC), to lift the claim from "how ALDI++ behaves" to "how mean-teacher methods behave". Costly: it needs new training. Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
+- **Branch `alt-2`**, from `main` `407d60d`. The user said it will not be merged into `main`. Not pushed. `main` had no new commit on 2026-11-27; `origin/alt-1` (direction 1, analyses only) is the only new remote branch.
+- **Done:** recon by six agents (local code map, run and scoring machinery, analysis and claim rules; web research on Adaptive Teacher, MIC and ALDI's re-implementations). Notes: `.agent/plans/active/2026-11-27-second-daod-method-notes/`.
+- **Recommendation so far (not yet confirmed by the user):** Adaptive Teacher. MIC overlaps with the ALDI++ port (same masking) and its replay arm collapses to fine-tuning with source replay.
+- **Not done:** the design (two design agents and their reviewers were still running at this checkpoint), the pre-registered rules in `DECISIONS.md`, all code. No GPU job was started and no held-out label was read.
+- **Nothing existing is retrained:** the source model, the fine-tuning runs and the ALDI++ runs are reused; only the second method's adapt and replay arms are new.
+- **Gates that need the user:** every GPU job (ask first), and the one-shot scoring of a new frozen plan (a fourth opening of the held-out labels).
+- **Next safe action:** finish the design from the notes, write the rules into `DECISIONS.md` before any run, then implement in a new package (never edit `scripts/bdd_adapt/` or `scripts/bdd_pipeline/`).
+- **Side findings for `main` (not changed here):** ALDI's venue is TMLR 03/2025, not CVPR 2024 (several documents and the bib entry say otherwise); a close related work to cite is arXiv:2606.30795. Details at the end of the plan.
+
+## 2026-11-23 (evening): English IEEE paper for Overleaf ready, not committed
 
 - **Goal (user):** an English IEEE paper (IEEEtran conference, two columns, pdfLaTeX) from `docs/bao_cao_ket_qua_cap_nhat_2026-11-23.docx`, as a folder `docs/overleaf/` plus a zip to upload straight to Overleaf.
 - **Ready:** `docs/overleaf/` (main.tex, 6 section files, references.bib, README.md, figures/) and `docs/overleaf_ieee.zip` (15 files, 689 KB, `main.tex` at the top level; gitignored as a build product, rebuild by zipping the folder's contents). Nothing is committed yet; commit only when the user asks.
