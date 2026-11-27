@@ -33,7 +33,7 @@ Full notes of the six recon agents are in `2026-11-27-second-daod-method-notes/`
 
 ## Decisions so far
 
-- **Method (coordinator's recommendation, to be confirmed by the user before any GPU run):** Adaptive Teacher, following ALDI's R50-FPN re-implementation recipe in the same way the ALDI++ port follows ALDI's configs. Reason: it is the more distinct second method and has a meaningful replay arm of its own; MIC overlaps with ALDI++ and has a degenerate replay arm.
+- **Method: Adaptive Teacher** (recommended by the coordinator, confirmed by the user on 2026-11-27: "chọn Adaptive Teacher, tiếp tục"), following ALDI's R50-FPN re-implementation recipe in the same way the ALDI++ port follows ALDI's configs. Reason: it is the more distinct second method and has a meaningful replay arm of its own; MIC overlaps with ALDI++ and has a degenerate replay arm.
 - Everything else (replay-arm definition, hyperparameters, pilot rule, grid, generalisation rule) is decided in the design step below and recorded in `.agent/DECISIONS.md` **before** any run exists.
 
 ## Ordered work
@@ -53,7 +53,9 @@ Full notes of the six recon agents are in `2026-11-27-second-daod-method-notes/`
 - 2026-11-27 09:40: `git fetch`; `main` = `origin/main` = `407d60d`. Branch `alt-2` created.
 - 2026-11-27 09:43: recon and design workflow launched (run `wf_fbd6e32b-61a`).
 - 2026-11-27 09:58: the six recon agents finished; their notes are saved in `2026-11-27-second-daod-method-notes/`.
-- 2026-11-27 10:15: checkpoint commit (this file, the notes, `HANDOFF.md`, `TODO.md`). Design agents still running.
+- 2026-11-27 10:05: checkpoint commit `65e07d1` (this file, the notes, `HANDOFF.md`, `TODO.md`). Design agents still running.
+- 2026-11-27 10:10: the user chose Adaptive Teacher. The MIC design is dropped; only the AT design and its review continue.
+- 2026-11-27: usage rule from the user: pause when the 5-hour usage reaches 90% and continue after the reset. The status line records the limits in `~/.claude/statusline-cache/rate-limits.json`; commit a checkpoint before every pause.
 
 ## Recovery
 

@@ -7,7 +7,8 @@ Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - [x] Check `main` (no new commit), branch `alt-2` from `main` (2026-11-27).
 - [x] Recon: local code map and web research on Adaptive Teacher, MIC and ALDI's re-implementations; notes saved next to the plan (2026-11-27).
 - [ ] Design (method, its own replay arm, pilot rule, grid, generalisation rule), reviewed adversarially.
-- [ ] User confirms the method (recommendation: Adaptive Teacher) and the grid size.
+- [x] User confirms the method: Adaptive Teacher (2026-11-27).
+- [ ] User confirms the grid size (together with the GPU go-ahead).
 - [ ] Rules into `DECISIONS.md` before any run.
 - [ ] New package with tests and CPU smoke test.
 - [ ] User approves the GPU pilot, then the GPU grid.

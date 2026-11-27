@@ -7,7 +7,7 @@ Updated 2026-11-27, Asia/Saigon.
 - **Goal (user, 2026-11-27):** the lecturer's second direction: a second DAOD method with its own replay arm (Adaptive Teacher or MIC), to lift the claim from "how ALDI++ behaves" to "how mean-teacher methods behave". Costly: it needs new training. Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - **Branch `alt-2`**, from `main` `407d60d`. The user said it will not be merged into `main`. Not pushed. `main` had no new commit on 2026-11-27; `origin/alt-1` (direction 1, analyses only) is the only new remote branch.
 - **Done:** recon by six agents (local code map, run and scoring machinery, analysis and claim rules; web research on Adaptive Teacher, MIC and ALDI's re-implementations). Notes: `.agent/plans/active/2026-11-27-second-daod-method-notes/`.
-- **Recommendation so far (not yet confirmed by the user):** Adaptive Teacher. MIC overlaps with the ALDI++ port (same masking) and its replay arm collapses to fine-tuning with source replay.
+- **Method: Adaptive Teacher** (user's choice, 2026-11-27). MIC overlaps with the ALDI++ port (same masking) and its replay arm collapses to fine-tuning with source replay.
 - **Not done:** the design (two design agents and their reviewers were still running at this checkpoint), the pre-registered rules in `DECISIONS.md`, all code. No GPU job was started and no held-out label was read.
 - **Nothing existing is retrained:** the source model, the fine-tuning runs and the ALDI++ runs are reused; only the second method's adapt and replay arms are new.
 - **Gates that need the user:** every GPU job (ask first), and the one-shot scoring of a new frozen plan (a fourth opening of the held-out labels).
