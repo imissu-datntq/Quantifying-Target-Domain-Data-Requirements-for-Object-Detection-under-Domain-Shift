@@ -55,11 +55,12 @@ Full notes of the six recon agents are in `2026-11-27-second-daod-method-notes/`
 - 2026-11-27 09:58: the six recon agents finished; their notes are saved in `2026-11-27-second-daod-method-notes/`.
 - 2026-11-27 10:05: checkpoint commit `65e07d1` (this file, the notes, `HANDOFF.md`, `TODO.md`). Design agents still running.
 - 2026-11-27 10:10: the user chose Adaptive Teacher. The MIC design is dropped; only the AT design and its review continue.
+- 2026-11-27 10:13: the AT design agent returned (`2026-11-27-second-daod-method-notes/design_AT.md`, a draft, not yet reviewed); the first workflow was stopped to drop the MIC design. Two independent reviewers (protocol and claims; fidelity and feasibility) were launched on the AT design (workflow `wf_7561bd7f-c5f`).
 - 2026-11-27: usage rule from the user: pause when the 5-hour usage reaches 90% and continue after the reset. The status line records the limits in `~/.claude/statusline-cache/rate-limits.json`; commit a checkpoint before every pause.
 
 ## Recovery
 
-- **If the session ends here:** the recon does not need to be redone; read the six notes. The design step has to be rerun (its two agents had not returned): give a fresh agent the notes folder and ask for an AT design covering method definition, replay arm, pilot rule, grid, implementation plan, analysis and risks, then have a second agent attack it.
+- **If the session ends here:** the recon and the AT design draft do not need to be redone; read the six notes and `design_AT.md`. The draft is unreviewed: have two independent agents attack it (protocol, replay arm and claim rules; fidelity to AT, torchvision feasibility and cost) before writing any rule into `DECISIONS.md`.
 - The workflow journal with the raw agent outputs is outside the repo and may not survive: `~/.claude/projects/<this project>/c6089a74-5691-4aea-bd1c-78c3de66fb6b/subagents/workflows/wf_fbd6e32b-61a/journal.jsonl`.
 
 ## Findings outside this branch's scope (for the user)
