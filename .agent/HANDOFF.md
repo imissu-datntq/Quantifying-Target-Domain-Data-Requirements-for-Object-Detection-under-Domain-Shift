@@ -11,7 +11,8 @@ Updated 2026-11-28, Asia/Saigon.
 - **50-update check (200 updates at N = 100):** step-0 teacher 0.2497, 21 pseudo boxes at update 1 (both port checks pass), 1.078 s/update, peak 4.64 GiB, lighting-val 0.2501 -> 0.2516 over 200 updates, 2 skipped AMP steps at the start.
 - **Code (all committed, not pushed):** `scripts/bdd_at/` (trainer, losses, discriminator), `scripts/train_at.py`, `scripts/local_at_pilot.py`, `scripts/at_pilot_lock.py`, `scripts/local_at_grid.py`, `tests/test_at.py` (16 tests pass). CPU smoke from the real source checkpoint: resume exact for teacher, student and discriminator; checkpoint loads strictly; replay arm reads no unlabeled image.
 - **Rules:** `DECISIONS.md` 2026-11-28, written before any AT run.
-- **Not done:** `scripts/analyze_rq5_at.py` and its tests; tests for the grid driver and the lock script; the pre-freeze checklist; freezing and scoring (needs the user's approval: fourth opening of held-out labels); the result note.
+- **Also done 2026-11-28:** `scripts/analyze_rq5_at.py` (rule G, cross-method table; its ALDI++ rows reproduce `rq5_replay_share.csv`), `scripts/at_prefreeze_check.py` (checklist F, read-only, not yet exercised on real runs), tests `tests/test_at_grid.py` and `tests/test_analyze_rq5_at.py`.
+- **Not done:** freezing and scoring (needs the user's approval: fourth opening of held-out labels); the result note; figures.
 - **After the grid:** run the pre-freeze checklist (`review_AT_protocol-claims.md`, CHECKLIST F), ask the user, freeze one plan over `runs/local/at/grid/*/predictions/prediction_manifest.json`, score once into `runs/local/at/scored/`, then analyse by rule G.
 
 ## 2026-11-27: branch `alt-2`, direction 2 of the lecturer's follow-up: recon and design
