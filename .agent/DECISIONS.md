@@ -460,3 +460,11 @@ The rule of the entry above was applied by `scripts/at_pilot_lock.py` to the two
 - **Liveness of the alignment term: "untrained" in both runs** by the pre-registered classification (lowest 100-update mean of L_D^src + L_D^tgt 1.357 and 1.361, above 1.336; last 500 updates 1.379 and 1.382; balanced accuracy 0.54 and 0.53). By the rule, the `at-adapt` arm is named "AT recipe with ineffective alignment (hard-label mean teacher with weak and strong labeled views)" in every statement, and nothing is described as active alignment. Nothing is re-tuned.
 - Recorded, not gating: 11.7 pseudo boxes per image on average; the gradient clip was active on 9 to 10% of the updates.
 - **Grid started 2026-11-28 03:35** by the chain (user go-ahead of 2026-11-28): 49 runs, blocks A, B, C and the six descriptive `at-noalign` runs (block N).
+
+## 2026-11-28 (10:40): one-shot scoring of the Adaptive Teacher plan approved
+
+- **User approval** ("tôi đồng ý cho chấm"): after the grid, one plan is frozen over the AT prediction sets and scored once into `runs/local/at/scored/`. This is the fourth frozen plan and the fourth opening of the held-out labels.
+- **Automated, with gates:** `runs/local/at/after_grid.sh` waits for the chain, requires `CHAIN COMPLETE`, runs `scripts/at_prefreeze_check.py` (checklist F) and stops unless every item passes, freezes `runs/local/at/final_plan.json`, checks that bootstrap, split hashes, model contract and evaluation code equal `runs/local/campaign/final_plan.json`, scores once, then runs `scripts/analyze_rq5_at.py` into `runs/local/at/analysis/`. Log: `runs/local/at/after_grid.log`, `runs/local/at/scoring.log`.
+- The plan covers all 49 runs, including the six descriptive `at-noalign` runs (100 scoring entries).
+- If scoring is interrupted: rerun the evaluate command with `--resume-interrupted`; never a second pass.
+- Usage rule from the user: stop at 95% of the weekly limit.
