@@ -17,9 +17,9 @@ Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - [x] Result note `docs/results_direction2_vi.md`, tables in `docs/results/at/`; the note alone goes to `main`.
 - [ ] Extend the paper (`docs/overleaf/`, on `main`) from the note; fix ALDI's venue after checking.
 - [x] Tests for `local_at_grid.py` and `at_pilot_lock.py` (16); `scripts/analyze_rq5_at.py` with tests (6; the ALDI++ rows reproduce `rq5_replay_share.csv`); `scripts/at_prefreeze_check.py` (2026-11-28).
-- [ ] After the grid: run `scripts/at_prefreeze_check.py`, then ask the user before freezing and scoring.
-- [ ] User approves the one-shot scoring (fourth opening of held-out labels).
-- [ ] Analysis, cross-method table, result note, copy under `docs/results/`.
+- [x] After the grid: run `scripts/at_prefreeze_check.py`, then ask the user before freezing and scoring.
+- [x] User approves the one-shot scoring (fourth opening of held-out labels).
+- [x] Analysis, cross-method table, result note, copy under `docs/results/`.
 
 ## Revision after the lecturer review of 2026-11-21
 
