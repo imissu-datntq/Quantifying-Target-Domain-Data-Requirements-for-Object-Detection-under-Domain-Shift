@@ -12,7 +12,10 @@ Plan: `.agent/plans/active/2026-11-27-second-daod-method.md`.
 - [x] User approved the GPU pilot and, if the rule allows, the full grid (2026-11-28).
 - [x] Rules into `DECISIONS.md` before any run (2026-11-28).
 - [x] New package `scripts/bdd_at/` with tests and CPU smoke test (2026-11-28).
-- [ ] GPU chain running since 2026-11-28 02:07: pilot, lock, grid of 49 runs (`runs/local/at/chain.log`).
+- [x] GPU chain: pilot, lock, grid of 49 runs (finished 2026-11-29 05:09).
+- [x] Checklist, freeze, one-shot scoring, analysis under rule G: REPLICATED at N = 10 and 100 (2026-11-29).
+- [x] Result note `docs/results_direction2_vi.md`, tables in `docs/results/at/`; the note alone goes to `main`.
+- [ ] Extend the paper (`docs/overleaf/`, on `main`) from the note; fix ALDI's venue after checking.
 - [x] Tests for `local_at_grid.py` and `at_pilot_lock.py` (16); `scripts/analyze_rq5_at.py` with tests (6; the ALDI++ rows reproduce `rq5_replay_share.csv`); `scripts/at_prefreeze_check.py` (2026-11-28).
 - [ ] After the grid: run `scripts/at_prefreeze_check.py`, then ask the user before freezing and scoring.
 - [ ] User approves the one-shot scoring (fourth opening of held-out labels).

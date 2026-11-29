@@ -2,7 +2,15 @@
 
 Updated 2026-11-28, Asia/Saigon.
 
-## 2026-11-28: branch `alt-2`: Adaptive Teacher implemented, GPU chain RUNNING (latest)
+## 2026-11-29: branch `alt-2`: Adaptive Teacher scored, verdict REPLICATED (latest)
+
+- **Done:** grid 49/49 (finished 05:09), checklist F passed, plan frozen (sha256 `a47214dd…47c7`) and scored once (19:54 to 21:42), analysis in `runs/local/at/analysis/`, tracked copy `docs/results/at/`. Nothing is running.
+- **Result:** rule G gives REPLICATED for AT at N = 10 and N = 100 (`DECISIONS.md` 2026-11-29). The arm is "AT recipe with ineffective alignment".
+- **Note for the paper:** `docs/results_direction2_vi.md` (design, rules, tables, allowed wording, limits, proposed additions). By user request this one file is also on `main`; the branch itself is not merged.
+- **Open:** paper text in `docs/overleaf/` (on `main`) still to be extended from the note; ALDI's venue (TMLR 03/2025, not CVPR 2024) still to be fixed on `main` after checking; `runs/local/at/scored/` is not tracked; `alt-2` is not pushed.
+- **Never rescore:** the AT plan is final.
+
+## 2026-11-28: branch `alt-2`: Adaptive Teacher implemented, GPU chain RUNNING
 
 - **GPU chain started 2026-11-28 02:07** (user go-ahead: "nếu thỏa mãn để train full thì train full luôn"): `runs/local/at/chain.sh`, log `runs/local/at/chain.log`. Steps: 50-update check (done, passed) -> pilot (2 runs, lighting val, weight 0.1; fallback 0.01 on instability) -> `scripts/at_pilot_lock.py` writes `runs/local/at/pilot_lock.json` -> if a weight is locked, `scripts/local_at_grid.py --blocks A B C N` (49 runs: 43 mandatory + 6 `at-noalign`). If the pilot rule says no grid, the chain stops and says so in the log.
 - **Pilot locked at weight 0.1 (03:35), grid of 49 runs started; 14 done at 10:35, expected end about 06:45 on 2026-11-29.** Alignment term classified "untrained" (see `DECISIONS.md`).

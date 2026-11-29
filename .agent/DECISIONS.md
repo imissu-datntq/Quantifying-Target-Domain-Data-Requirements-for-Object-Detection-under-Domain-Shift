@@ -468,3 +468,12 @@ The rule of the entry above was applied by `scripts/at_pilot_lock.py` to the two
 - The plan covers all 49 runs, including the six descriptive `at-noalign` runs (100 scoring entries).
 - If scoring is interrupted: rerun the evaluate command with `--resume-interrupted`; never a second pass.
 - Usage rule from the user: stop at 95% of the weekly limit.
+
+## 2026-11-29: Adaptive Teacher grid scored once; verdict REPLICATED at N = 10 and N = 100
+
+- **Grid:** 49 of 49 runs finished on 2026-11-29 05:09, none failed. Checklist F passed on every item. Plan `runs/local/at/final_plan.json`, sha256 `a47214dd7ad961f6cccd4c0b7c1d08a6d71e24713da0d652349fad54013347c7`, 49 prediction sets, pairs with the campaign plan; scored once on 2026-11-29 (19:54 to 21:42) into `runs/local/at/scored/`. The scoring started late because the waiting script matched its own launching shell; nothing was scored twice.
+- **Rule G:** AT is REPLICATED at both budgets: all six cells supported, no "harms", positive control passed on the three shifts (weather narrowly, +0.0052). Replay share at N = 100: compound 0.72 [0.60; 0.81], lighting 0.77 [0.72; 0.82], weather 0.88 [0.81; 0.96]; at N = 10: 0.82 to 0.94.
+- **Alignment:** the six `at-noalign` differences are within ±0.0005 with intervals containing 0. Together with the pilot's "untrained" class, the arm stays named "AT recipe with ineffective alignment"; the unlabeled stream's contribution comes from the pseudo-labels.
+- **Cross-method:** the adapt arms do not differ; `at-replay` is 0.001 to 0.002 below the ALDI++ replay on lighting and compound, under the 0.005 threshold.
+- **Outputs:** `runs/local/at/analysis/`, tracked copy `docs/results/at/`, note `docs/results_direction2_vi.md`. By user request (2026-11-29) only that note is put on `main`; the branch is not merged.
+- Nothing is re-tuned or re-run. `runs/local/at/scored/` is not tracked (no exception was asked for).

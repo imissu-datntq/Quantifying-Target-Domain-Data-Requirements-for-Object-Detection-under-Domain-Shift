@@ -43,3 +43,16 @@ The column `analysis` separates the ceilings: `full-pool` and `matched-pool` use
 ## Refreshing the copy
 
 Rerun the two analysis commands in the repository README ("Reproducing the Runs"), then copy the CSV, JSON and PNG files here again, except `recovery_weather_e12.png`.
+
+## `at/`: Adaptive Teacher as a second method (branch `alt-2`)
+
+Copied on 2026-11-29 from `runs/local/at/analysis/`; byte-identical. Explained in [`../results_direction2_vi.md`](../results_direction2_vi.md); rule G is in `.agent/DECISIONS.md` (2026-11-28).
+
+| File | Content |
+| --- | --- |
+| `methods_replay_share.csv` | Replay share against fine-tuning for ALDI++ and AT, N = 10 and 100, with cell status and stream label |
+| `methods_replay_share_vs_source.csv` | The same decomposition against the source model |
+| `methods_positive_control.csv` | `adapt` at N = 0 minus the source model, per method and shift |
+| `methods_cross.csv` | AT minus ALDI++ for the adapt and the replay arm |
+| `at_noalign.csv` | Seed 0, descriptive: discriminator and pseudo-label contributions |
+| `summary.json` | Rule text, independence statement and the verdict per method and budget |

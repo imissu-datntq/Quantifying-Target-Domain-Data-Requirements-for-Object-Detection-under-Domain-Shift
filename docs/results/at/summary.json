@@ -1,0 +1,109 @@
+{
+  "rule": "DECISIONS 2026-11-28, rule G. Cell status, first match: missing (< 3 common seeds); no advantage (gain <= 0); undetermined (0 < gain < 0.005 or > 5% undefined replicates); supported (share > 0.5, lower 95% bound > 0.5); contradicted (upper bound < 0.5); inconclusive. Stream label from d = adapt - replay: adds (d >= 0.005, lower bound > 0); harms (d <= -0.005, upper bound < 0); none. Positive control: adapt(0) - source model >= 0.005 with lower bound > 0. Verdict per budget, first match: NOT REPLICATED (a shift contradicted); NO ADVANTAGE; NOT DETERMINED; NOT A TEST (all supported but a shift has 'harms' or fails the positive control); REPLICATED. share > 0.5 is the same as d < replay - FT.",
+  "independence": "The two control arms differ only by the un-augmented view of the labeled images; the second method replicates the decomposition with a different unlabeled-stream mechanism, not with an independent control.",
+  "test_resamples": {
+    "seed": 20261030,
+    "resamples": 1000,
+    "scored_sets": 454,
+    "images": {
+      "compound": 756,
+      "lighting": 4869,
+      "source": 2650,
+      "weather": 933
+    }
+  },
+  "methods": {
+    "ALDI++": {
+      "10": {
+        "verdict": "REPLICATED",
+        "shifts": [
+          "compound",
+          "weather",
+          "lighting"
+        ],
+        "status": {
+          "compound": "supported",
+          "weather": "supported",
+          "lighting": "supported"
+        },
+        "stream_harms": [],
+        "positive_control_failed": [],
+        "headline_check": {
+          "share_majority_all_shifts": true,
+          "replay_seeds": 3,
+          "supported": true,
+          "direction": "advantage",
+          "largest_undefined_fraction": 0.0
+        }
+      },
+      "100": {
+        "verdict": "REPLICATED",
+        "shifts": [
+          "compound",
+          "weather",
+          "lighting"
+        ],
+        "status": {
+          "compound": "supported",
+          "weather": "supported",
+          "lighting": "supported"
+        },
+        "stream_harms": [],
+        "positive_control_failed": [],
+        "headline_check": {
+          "share_majority_all_shifts": true,
+          "replay_seeds": 3,
+          "supported": true,
+          "direction": "advantage",
+          "largest_undefined_fraction": 0.0
+        }
+      }
+    },
+    "AT": {
+      "10": {
+        "verdict": "REPLICATED",
+        "shifts": [
+          "compound",
+          "weather",
+          "lighting"
+        ],
+        "status": {
+          "compound": "supported",
+          "weather": "supported",
+          "lighting": "supported"
+        },
+        "stream_harms": [],
+        "positive_control_failed": [],
+        "headline_check": {
+          "share_majority_all_shifts": true,
+          "replay_seeds": 3,
+          "supported": true,
+          "direction": "advantage",
+          "largest_undefined_fraction": 0.0
+        }
+      },
+      "100": {
+        "verdict": "REPLICATED",
+        "shifts": [
+          "compound",
+          "weather",
+          "lighting"
+        ],
+        "status": {
+          "compound": "supported",
+          "weather": "supported",
+          "lighting": "supported"
+        },
+        "stream_harms": [],
+        "positive_control_failed": [],
+        "headline_check": {
+          "share_majority_all_shifts": true,
+          "replay_seeds": 3,
+          "supported": true,
+          "direction": "advantage",
+          "largest_undefined_fraction": 0.0
+        }
+      }
+    }
+  }
+}
