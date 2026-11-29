@@ -88,7 +88,7 @@ $N$ & lighting & weather & compound \\
 \end{table}
 
 \claimbox{\textbf{Main claim.} At $N = 10$ and $N = 100$, the replay arm reproduces 76--94\% of \aldi's advantage over FT in all three shifts. \aldi is genuinely ahead of FT in all six cells, every lower CI bound is above 0.5, and in no cell are more than 5\% of the bootstrap resamples undetermined. The condition recorded in advance for stating the claim is met at both budgets.\par\smallskip
-Statement: \textbf{at small labeled budgets, most of the advantage of domain adaptation over fine-tuning is not adaptation.} The claim applies only to the two budgets tested ($N = 10$, $N = 100$), only to the advantage \emph{over fine-tuning}, and is not stated for $N = 0$.}
+Statement: \textbf{at small labeled budgets, most of the advantage of domain adaptation over fine-tuning is not adaptation.} The claim applies only to the two budgets tested ($N = 10$, $N = 100$), only to the advantage \emph{over fine-tuning}, and is not stated for $N = 0$. Section~\ref{sec:at-results} repeats the test with a second method.}
 
 At $N = 1{,}000$, adapt $-$ FT is negative, so the share in the $N = 1{,}000$ row of Table~\ref{tab:share} says that the \emph{deficit} lies almost entirely in replay; this is not evidence for the main claim. At $N = 0$ the opposite holds: for lighting and compound, most of the gain comes from distillation, so the claim is not stated for the unlabeled case.
 
@@ -155,6 +155,74 @@ compound & 0 & +0.009 & +0.002 (CI contains 0) \\
 \end{tabular}
 \tabnote{At $N = 0$, ``replay'' is the source model trained further on source images with strong augmentation and EMA, so replay $-$ FT here is replay $-$ zero-shot.}
 \end{table}
+
+\subsection{Replication with a Second Method: Adaptive Teacher}\label{sec:at-results}
+
+\begin{table*}[t]
+\centering
+\caption{The decomposition for both methods at the two budgets of the main claim (3 seeds, reliable mAP$_{50:95}$, 95\% CI). The \aldi rows repeat Table~\ref{tab:share}; the \ateach rows come from the fourth plan.}
+\label{tab:at-share}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlccccc@{}}
+\toprule
+Shift & $N$ & Method & adapt $-$ FT & replay $-$ FT & adapt $-$ replay & Replay share & Unlabeled stream \\
+\midrule
+lighting & 10 & \aldi & +0.070 & +0.062 & +0.0088 (0.0066, 0.0108) & \textbf{0.87} (0.85--0.90) & adds \\
+ & & \ateach & +0.069 & +0.060 & +0.0085 (0.0074, 0.0093) & \textbf{0.88} (0.87--0.89) & adds \\
+ & 100 & \aldi & +0.015 & +0.013 & +0.0021 (0.0014, 0.0034) & \textbf{0.86} (0.78--0.90) & below threshold \\
+ & & \ateach & +0.015 & +0.011 & +0.0034 (0.0025, 0.0043) & \textbf{0.77} (0.72--0.82) & below threshold \\
+\addlinespace[2pt]
+weather & 10 & \aldi & +0.057 & +0.054 & +0.0035 (0.0022, 0.0050) & \textbf{0.94} (0.91--0.96) & below threshold \\
+ & & \ateach & +0.057 & +0.054 & +0.0036 (0.0026, 0.0047) & \textbf{0.94} (0.92--0.95) & below threshold \\
+ & 100 & \aldi & +0.014 & +0.012 & +0.0014 ($-$0.0004, 0.0031) & \textbf{0.90} (0.81--1.04) & below threshold \\
+ & & \ateach & +0.013 & +0.012 & +0.0015 (0.0006, 0.0025) & \textbf{0.88} (0.81--0.96) & below threshold \\
+\addlinespace[2pt]
+compound & 10 & \aldi & +0.061 & +0.051 & +0.0101 (0.0082, 0.0121) & \textbf{0.83} (0.80--0.86) & adds \\
+ & & \ateach & +0.060 & +0.050 & +0.0108 (0.0090, 0.0125) & \textbf{0.82} (0.80--0.85) & adds \\
+ & 100 & \aldi & +0.016 & +0.012 & +0.0038 (0.0023, 0.0057) & \textbf{0.76} (0.62--0.85) & below threshold \\
+ & & \ateach & +0.014 & +0.010 & +0.0041 (0.0028, 0.0052) & \textbf{0.72} (0.60--0.81) & below threshold \\
+\bottomrule
+\end{tabular}
+\tabnote{Bold: a supported cell (share above 0.5 with the lower bound above 0.5). ``Adds'': adapt $-$ replay is at least 0.005 AP with a lower bound above 0; ``below threshold'': smaller than 0.005 AP. The stream harms in no cell.}
+\end{table*}
+
+Table~\ref{tab:at-share} places \ateach next to \aldi. All six \ateach cells are supported, the unlabeled stream harms in none of them, and the positive control passes in all three shifts: at $N = 0$, \ateach exceeds the source model by +0.0095 (0.0086, 0.0106) on lighting, +0.0052 (0.0037, 0.0067) on weather and +0.0119 (0.0099, 0.0144) on compound (2 seeds; weather only just passes the 0.005 threshold). Under the rule of Section~\ref{sec:at}, the result is \emph{replicated} at both budgets.
+
+\claimbox{\textbf{Replication.} For both mean-teacher DAOD methods tested (\aldi and Adaptive Teacher), under this protocol, most of the advantage over fine-tuning at $N = 10$ and $N = 100$ labeled target images is reproduced by the method's own control arm: 76--94\% for \aldi and 72--94\% for \ateach, with every lower CI bound above 0.5.\par\smallskip
+This is a replication with a different mechanism for using the unlabeled stream, not with an independent control: the two control arms differ only by a weakly augmented view of the labeled images. The \ateach arm is the Adaptive Teacher recipe with ineffective alignment (Section~\ref{sec:at}), so the statement does not cover methods whose feature alignment is active.}
+
+\begin{itemize}
+\item \textbf{$N = 100$ is the informative budget.} The replay share of \ateach is 0.77 on lighting, 0.88 on weather and 0.72 on compound, with lower bounds of 0.72, 0.81 and 0.60. The unlabeled stream adds +0.0015 to +0.0041 AP, below the 0.005 threshold in all three shifts. At $N = 10$ the shares (0.82--0.94) repeat those of \aldi, but there the rule could hardly have failed (Section~\ref{sec:at}).
+\item \textbf{Against the source model, the reading is the same as for \aldi.} At $N = 10$, the replay arm of \ateach does not exceed the source model ($-0.0005$ to $-0.0009$ AP, every CI containing 0), while adapt gains +0.008 (lighting), +0.003 (weather) and +0.010 (compound): the 10 labeled images add nothing, and the small gain comes from the unlabeled stream. At $N = 100$, replay gains +0.012 and +0.014 on lighting and compound and reproduces 0.78 (0.74--0.83) and 0.77 (0.72--0.84) of the gain of \ateach over the source model; on weather the ratio is not quoted (58 of 1,000 resamples undetermined).
+\item \textbf{The two methods are close.} Paired by seed, \ateach $-$ \aldi on the adapt arm lies between $-0.0017$ and $0.0000$ AP, and every CI contains 0. The replay arm of \ateach is 0.0013--0.0018 AP below that of \aldi on lighting and compound and within 0.0007 AP of it on weather; no difference reaches 0.005 AP.
+\item \textbf{The discriminator contributes nothing} (Table~\ref{tab:at-noalign}). Removing it changes reliable mAP by at most 0.0004 AP, with every CI containing 0, in line with the pilot classification. What the unlabeled stream adds in \ateach comes from the pseudo-labels: +0.0020 to +0.0104 AP.
+\item \textbf{Part of the gain at $N = 0$ needs no target image.} The source-only replay run of \ateach (2,000 more updates on source images with both views; one seed, no CI) is +0.0040 / +0.0020 / +0.0028 AP above the source model on the lighting / weather / compound test sets, that is, about a quarter to two fifths of what adapt gains at $N = 0$. The same pattern is in the $N = 0$ rows of Table~\ref{tab:cells} for \aldi.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Adaptive Teacher, seed 0: the contribution of the discriminator and of the pseudo-labels (95\% CI over test-image resamples only). Descriptive.}
+\label{tab:at-noalign}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{1.3in}>{\raggedright\arraybackslash}p{1.2in}@{}}
+\toprule
+Shift & $N$ & Discriminator: adapt $-$ no-discriminator & Pseudo-labels: no-discriminator $-$ replay \\
+\midrule
+lighting & 10 & +0.0002 ($-$0.0007, 0.0004) & +0.0077 (0.0069, 0.0085) \\
+ & 100 & $-$0.0002 ($-$0.0006, 0.0007) & +0.0034 (0.0023, 0.0040) \\
+\addlinespace[2pt]
+weather & 10 & $-$0.0002 ($-$0.0010, 0.0007) & +0.0040 (0.0027, 0.0052) \\
+ & 100 & $-$0.0002 ($-$0.0012, 0.0006) & +0.0020 (0.0009, 0.0033) \\
+\addlinespace[2pt]
+compound & 10 & $-$0.0001 ($-$0.0011, 0.0009) & +0.0104 (0.0088, 0.0123) \\
+ & 100 & +0.0004 ($-$0.0008, 0.0013) & +0.0037 (0.0023, 0.0053) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No \ateach run exists at $N \geq 1{,}000$, so nothing is said about \ateach at larger budgets, and budgets and shifts are not pooled into one figure.
 
 \subsection{Matched-Passes Experiment at \texorpdfstring{$N = 1{,}000$}{N = 1,000}}\label{sec:matched}
 

@@ -4,6 +4,9 @@ English IEEE-format (IEEEtran, conference, two columns) version of the updated r
 `docs/bao_cao_ket_qua_cap_nhat_2026-11-23.docx`. Every number comes from that report, and the figures are byte-identical copies
 of `docs/results/` (refresh both when the analysis is rerun).
 
+The Adaptive Teacher material (Sections IV-G and V-C, added 2026-11-29) is not in that report: its numbers come from
+`docs/results_direction2_vi.md`, and its tables and code are on the branch `alt-2` (`docs/results/at/`, `scripts/bdd_at/`).
+
 ## Import into Overleaf
 
 1. Zip this folder's contents (`main.tex` must be at the top level of the zip), or use `docs/overleaf_ieee.zip`.

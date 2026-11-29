@@ -59,11 +59,11 @@ Weather passes the gate, but with the smallest gap. Every weather result is ther
 
 \subsection{Test-Label Access}\label{sec:testaccess}
 
-No run reads test labels during training; the manifest of each run records this. After a group of runs has finished, all of the group's prediction files are frozen in a plan (with the hash of every file and every checkpoint), and that plan is then scored exactly once. There are three plans (Table~\ref{tab:plans}).
+No run reads test labels during training; the manifest of each run records this. After a group of runs has finished, all of the group's prediction files are frozen in a plan (with the hash of every file and every checkpoint), and that plan is then scored exactly once. There are four plans (Table~\ref{tab:plans}).
 
 \begin{table}[t]
 \centering
-\caption{The three frozen plans, each scored exactly once.}
+\caption{The four frozen plans, each scored exactly once.}
 \label{tab:plans}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -74,11 +74,12 @@ Plan & Contents & \begin{tabular}[t]{@{}c@{}}Prediction\\sets\end{tabular} & Sco
 campaign      & fine-tuning, 3-epoch ceiling, COCO control & 87 & 6 Nov.~2026 \\
 RQ5           & \aldi and replay under the original rules & 46 & 7 Nov.~2026 \\
 supplementary & 12-epoch ceiling, additional replay seeds, matched-passes experiment & 42 & 23 Nov.~2026 \\
+second method & Adaptive Teacher: adapt, replay and no-discriminator arms & 49 & 29 Nov.~2026 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-All three plans use the same 1,000 test-image resamples (seed 20261030), so every comparison between arms is paired on the same resamples.
+All four plans use the same 1,000 test-image resamples (seed 20261030), so every comparison between arms is paired on the same resamples.
 
 \section{Method}\label{sec:method}
 
@@ -189,6 +190,33 @@ Two parameters of \aldi were fixed by a pilot on lighting val only, under a rule
 \item \textbf{Against the source model:} because FT at $N \leq 50$ is below even zero-shot, the same decomposition is recomputed with the source model as the reference, $(\text{replay} - \mAPzero) / (\text{adapt} - \mAPzero)$.
 \end{itemize}
 
+\subsection{A Second Method: Adaptive Teacher with Its Own Replay Arm}\label{sec:at}
+
+To test whether the decomposition is specific to \aldi, we repeat it with Adaptive Teacher (Li et al.~\cite{li2022adaptive}), abbreviated \ateach below. \ateach was reimplemented in torchvision on the same detector, from the same source model, with the same data streams, sampling seeds, nested labeled subsets and strong augmentation as our \aldi implementation (the original repository is licensed for non-commercial use only, so its code was not copied). Per update:
+\begin{itemize}
+\item \textbf{Labeled stream (2 images):} a supervised loss on both a strongly augmented and a weakly augmented (horizontal flip only) view of the labeled images.
+\item \textbf{Unlabeled stream (2 target images):} the EMA teacher predicts on the weak view; boxes with a score $\geq 0.8$ become hard pseudo-labels for the student's strong view, and only the ROI classification loss and the RPN objectness loss are applied (weight 1.0), as in the paper.
+\item \textbf{Domain discriminator:} four $3\times3$ convolutions on the FPN P2 feature map, trained through a gradient-reversal layer on weak source images (label 0) and weak unlabeled target images (label 1), with the paper's loss weight of 0.1.
+\end{itemize}
+The other settings are those of \aldi: EMA decay 0.9996, LR $10^{-3}$, a run length of $\max(2{,}000, 2N)$ updates, and the EMA teacher of the final update as the scored model. The labeled stream is composed as in Table~\ref{tab:arms}.
+
+\textbf{Differences from the original Adaptive Teacher:} an R50-FPN backbone and the P2 level instead of VGG16 or ResNet-101 and a single-scale feature map; fixed $1280\times720$ images; no separate burn-in stage, so the discriminator starts untrained and stays outside the EMA; 2 + 2 images per step and 2,000 updates instead of the much larger batch and schedule of the paper; the final update is kept instead of a selected checkpoint; and, as for \aldi, the labeled target images in the labeled stream are our extension (they are never an input of the discriminator).
+
+\textbf{Arms.} The \emph{adapt} arm is the full method. The \emph{replay} arm of \ateach removes the unlabeled stream and the discriminator that this stream feeds: it is supervised training on the strong and weak labeled views with the EMA teacher, and it never sees an unlabeled target image. A third arm, \emph{no-discriminator}, keeps the pseudo-labels and removes only the discriminator; it has one seed and is descriptive. The replay arm of \ateach differs from the replay arm of \aldi only by the weak labeled view. The second method therefore replicates the decomposition with a different mechanism for using the unlabeled stream, not with an independent control.
+
+\textbf{Pilot.} Two adapt runs (lighting, seed 0, $N = 0$ and $N = 100$) were evaluated on the 1,000-image lighting-val subset of the earlier pilots. The discriminator weight was fixed at the paper's value in advance and was to be replaced only on numerical failure, which did not occur; $T$ and $\alpha$ were not reselected. The teacher rose from 0.2497 to 0.2601 ($N = 0$) and 0.2674 ($N = 100$) at update 2,000. A classification of the alignment term, also written in advance, came out as \emph{untrained}: the discriminator loss stayed near 1.38 (chance level is $2\ln 2 \approx 1.386$) with a balanced accuracy of 0.53--0.54. Under the rule, nothing was retuned, and the adapt arm of \ateach is described as \emph{the Adaptive Teacher recipe with ineffective alignment}; no statement in this paper concerns active adversarial alignment.
+
+\textbf{Grid (49 runs).} Adapt and replay at $N = 10$ and $N = 100$, three shifts, seeds 0, 1 and 2 (36 runs); adapt at $N = 0$ with 2 seeds per shift and one source-only replay run (7 runs); and the no-discriminator arm at $N = 10$ and $N = 100$ with seed 0 (6 runs). No run failed.
+
+\textbf{Replication rule,} written before any \ateach run existed, with gain $=$ adapt $-$ FT, $d =$ adapt $-$ replay, and the replay share as in Section~\ref{sec:rq5quant}:
+\begin{itemize}
+\item A cell (shift, $N$) is \emph{supported} when the share is above 0.5 with a lower 95\% bound above 0.5, and \emph{contradicted} when the upper bound is below 0.5. Otherwise it is missing (fewer than 3 common seeds), without advantage (gain $\leq 0$), undetermined (gain below 0.005, or more than 5\% undetermined resamples) or inconclusive.
+\item The unlabeled stream \emph{adds} when $d \geq 0.005$ with a lower bound above 0, and \emph{harms} when $d \leq -0.005$ with an upper bound below 0.
+\item \emph{Positive control:} in each shift, adapt at $N = 0$ must exceed the source model by at least 0.005 AP with a lower bound above 0. Without it, a high share would only show that the method does not adapt.
+\item The result at a budget is \emph{replicated} only when all three shifts are supported, in none of them the stream harms, and every shift passes the positive control. If all three are supported but one of the last two conditions fails, the result is \emph{not a test} and is not counted as a confirmation.
+\end{itemize}
+Because share $> 0.5$ is the same as $d <$ replay $-$ FT, and replay $-$ FT at $N = 10$ was already known from \aldi to be about 0.05 AP, the rule can hardly fail at $N = 10$; $N = 100$ is the informative budget.
+
 \subsection{Which Rules Were Written in Advance and Which Were Set Later}\label{sec:rules}
 
 This distinction determines how much confidence each conclusion deserves, so it is stated separately (Table~\ref{tab:rules}).
@@ -205,6 +233,7 @@ Rule & When written & Nature \\
 \midrule
 FT schedule ($S$, $E$, LR); $\alpha$ and $T$ of \aldi & before the pilot & pre-registered \\
 Definitions of $\Delta$, \Nx, \Neq; seed-0 decomposition & before the RQ5 grid & pre-registered \\
+Second method: discriminator weight, pilot classification, replication rule & 28 Nov., before any \ateach run, after all \aldi results had been seen & pre-registered for \ateach; replay $-$ FT was already known \\
 12-epoch ceiling as the denominator regardless of the result; the ``materially higher'' criterion; the reading rule for the matched-passes experiment; the rule for the main claim & 21 Nov., before the supplementary runs were scored, after the original grid had been seen & descriptive; the independent confirmation is new data \\
 Log-linear fit region; interaction detection limit; replay share & 21 Nov., after the curves had been seen & descriptive \\
 Recovery undetermined when $>5\%$ of bootstrap resamples are undetermined; the two ceilings presented side by side & 23 Nov., after the supplementary results had been seen & descriptive \\
