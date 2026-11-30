@@ -1,0 +1,184 @@
+{
+  "images": 933,
+  "instances": 17567,
+  "predictions": 92916,
+  "units": "fractions in [0,1]; unsupported metrics null",
+  "AP50_95": 0.28324562683135146,
+  "AP50": 0.5508270998562025,
+  "AP75": 0.25125196374459413,
+  "AR100": 0.4188537563271747,
+  "AP_small": 0.12434163057978873,
+  "AP_medium": 0.3461620073856714,
+  "AP_large": 0.5227998071364207,
+  "reliable_AP50_95": 0.32528690894991963,
+  "reliable_AP50": 0.6685679958293906,
+  "reliable_classes": [
+    "pedestrian",
+    "car",
+    "traffic light",
+    "traffic sign"
+  ],
+  "reliable_classes_without_ground_truth": [],
+  "reliable_policy": "Fixed roster shared by every domain (protocol amendment 2026-10-19); ten-class AP50_95 is a sensitivity analysis",
+  "full_mean_policy": "COCO excludes categories with no ground-truth instances; ten-class roster reported explicitly",
+  "per_class": [
+    {
+      "class": "pedestrian",
+      "category_id": 1,
+      "instances": 1365,
+      "positive_images": 350,
+      "reliable": true,
+      "AP50_95": 0.2904822002866055,
+      "AP50": 0.6296339041953087,
+      "AR100": 0.3944322344322344
+    },
+    {
+      "class": "rider",
+      "category_id": 2,
+      "instances": 46,
+      "positive_images": 44,
+      "reliable": false,
+      "AP50_95": 0.1933429156580349,
+      "AP50": 0.35338737983272334,
+      "AR100": 0.3391304347826086
+    },
+    {
+      "class": "car",
+      "category_id": 3,
+      "instances": 9228,
+      "positive_images": 926,
+      "reliable": true,
+      "AP50_95": 0.47224638145966474,
+      "AP50": 0.8009143892896341,
+      "AR100": 0.543974859124404
+    },
+    {
+      "class": "truck",
+      "category_id": 4,
+      "instances": 614,
+      "positive_images": 363,
+      "reliable": false,
+      "AP50_95": 0.38113049947571853,
+      "AP50": 0.5928837048379748,
+      "AR100": 0.5524429967426709
+    },
+    {
+      "class": "bus",
+      "category_id": 5,
+      "instances": 230,
+      "positive_images": 177,
+      "reliable": false,
+      "AP50_95": 0.34727970968659133,
+      "AP50": 0.5151029350772176,
+      "AR100": 0.5213043478260869
+    },
+    {
+      "class": "train",
+      "category_id": 6,
+      "instances": 0,
+      "positive_images": 0,
+      "reliable": false,
+      "AP50_95": null,
+      "AP50": null,
+      "AR100": null
+    },
+    {
+      "class": "motorcycle",
+      "category_id": 7,
+      "instances": 30,
+      "positive_images": 27,
+      "reliable": false,
+      "AP50_95": 0.1455383927927066,
+      "AP50": 0.35951148646447517,
+      "AR100": 0.31333333333333335
+    },
+    {
+      "class": "bicycle",
+      "category_id": 8,
+      "instances": 80,
+      "positive_images": 49,
+      "reliable": false,
+      "AP50_95": 0.1807714880694336,
+      "AP50": 0.46228640917586944,
+      "AR100": 0.32375
+    },
+    {
+      "class": "traffic light",
+      "category_id": 9,
+      "instances": 2728,
+      "positive_images": 540,
+      "reliable": true,
+      "AP50_95": 0.22618601126627833,
+      "AP50": 0.6168461197771337,
+      "AR100": 0.342375366568915
+    },
+    {
+      "class": "traffic sign",
+      "category_id": 10,
+      "instances": 3246,
+      "positive_images": 747,
+      "reliable": true,
+      "AP50_95": 0.31223304278713016,
+      "AP50": 0.6268775700554855,
+      "AR100": 0.43894023413431915
+    }
+  ],
+  "iou_thresholds": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.8999999999999999,
+    0.95
+  ],
+  "max_detections": 100,
+  "split": "test",
+  "domain": "weather",
+  "label": "016_at-adapt_weather_N0_seed0",
+  "run": {
+    "stage": "at-adapt",
+    "domain": "weather",
+    "budget": "0",
+    "seed": 0,
+    "initialization": "source-checkpoint",
+    "epochs": null,
+    "floor_steps": 2000,
+    "total_updates": 2000,
+    "effective_batch_size": 6,
+    "lr": 0.001,
+    "warmup_updates": 50,
+    "amp": true,
+    "smoke": false,
+    "manifest_sha256": {
+      "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+      "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+      "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+    },
+    "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+    "global_step": 2000,
+    "completed": true
+  },
+  "checkpoint_sha256": "2674e4cac094aca6a1bdd53f9783cfb01a6e96e6b6605b7498253fa06c732cc9",
+  "frozen_plan_sha256": "a47214dd7ad961f6cccd4c0b7c1d08a6d71e24713da0d652349fad54013347c7",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261030,
+    "file": "bootstrap_class_ap.npy",
+    "class_order": [
+      "pedestrian",
+      "rider",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "motorcycle",
+      "bicycle",
+      "traffic light",
+      "traffic sign"
+    ]
+  }
+}

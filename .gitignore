@@ -48,6 +48,9 @@ Thumbs.db
 !/runs/local/revision/
 /runs/local/revision/*
 !/runs/local/revision/scored/
+!/runs/local/at/
+/runs/local/at/*
+!/runs/local/at/scored/
 /wandb/
 /mlruns/
 /logs/

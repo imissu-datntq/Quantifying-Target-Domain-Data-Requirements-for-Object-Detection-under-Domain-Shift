@@ -477,3 +477,9 @@ The rule of the entry above was applied by `scripts/at_pilot_lock.py` to the two
 - **Cross-method:** the adapt arms do not differ; `at-replay` is 0.001 to 0.002 below the ALDI++ replay on lighting and compound, under the 0.005 threshold.
 - **Outputs:** `runs/local/at/analysis/`, tracked copy `docs/results/at/`, note `docs/results_direction2_vi.md`. By user request (2026-11-29) only that note is put on `main`; the branch is not merged.
 - Nothing is re-tuned or re-run. `runs/local/at/scored/` is not tracked (no exception was asked for).
+
+## 2026-11-30: the Adaptive Teacher scoring output is tracked
+
+- **User decision ("2 file zip và kết quả chấm commit luôn"):** `runs/local/at/scored/` is committed, so `scripts/analyze_rq5_at.py` can be rerun from a clone. Fourth exception of this kind, next to `runs/local/{campaign,rq5,revision}/scored/`.
+- **Content checked before committing:** 202 files, 9.4 MB: 100 `metrics.json`, 100 `bootstrap_class_ap.npy`, `frozen_plan.json`, `results.json`. No images, labels, predictions, checkpoints or weights; no file over 50 MB.
+- The files carry absolute paths of this machine as provenance and must not be edited. The plan was scored once and is never scored again. Everything else under `runs/local/at/` stays ignored.

@@ -1,0 +1,2005 @@
+{
+  "schema": 3,
+  "model_contract": {
+    "architecture": "fasterrcnn_resnet50_fpn",
+    "class_names": [
+      "pedestrian",
+      "rider",
+      "car",
+      "truck",
+      "bus",
+      "train",
+      "motorcycle",
+      "bicycle",
+      "traffic light",
+      "traffic sign"
+    ],
+    "background_id": 0,
+    "input_width": 1280,
+    "input_height": 720,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "min_size": 720,
+    "max_size": 1280,
+    "size_divisible": 32,
+    "roi_score_threshold": 0.001,
+    "roi_nms_threshold": 0.5,
+    "detections_per_image": 100,
+    "rpn_pre_nms_train": 2000,
+    "rpn_post_nms_train": 2000,
+    "rpn_pre_nms_eval": 1000,
+    "rpn_post_nms_eval": 1000,
+    "trainable_backbone": "layer2,layer3,layer4; FPN/RPN/ROI trainable",
+    "normalization_layers": "FrozenBatchNorm2d",
+    "frozen_batch_norm_epsilon": 0.0
+  },
+  "manifest_sha256": {
+    "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+    "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+    "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+  },
+  "evaluation_implementation_sha256": {
+    "evaluate_frcnn.py": "45fae894c855a45798cedac20e0a138798ea89218791b2efbcba9286ffda6c3d",
+    "bdd_pipeline/evaluation.py": "5455ddda2fa067f16b0bbf19e8efd82d48e546de781b2fb8dbbe01ea22ef6e0d",
+    "bdd_pipeline/data.py": "cdc14465b1e777e1b7f2a34cd8f36076ac4b344066af6d4508796a51f68b93d5",
+    "bdd_pipeline/model.py": "5a0a6a5d3fd447198319052d0b0b8f78937a023e100d1a3e272339b6e4913c14"
+  },
+  "prediction_sets": [
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "a15159e0e2f8a83c14e247680984951f5e8f2bd1e94913137b58928d7fd6e409",
+      "checkpoint_sha256": "02666804dc6b5983512fbd6239ba2b590244c688328fe960905b37c311aa8722",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "0",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s0/predictions/predictions_compound.json",
+          "sha256": "0fd2bafe0cf7947df0b38f43aa58625ae3e54b39bd3d438e8c39e9b73ee21729"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s0/predictions/predictions_source.json",
+          "sha256": "44fa75b37bda190cb3d39e6fe5764d611d2be5194e3c3f4a435c47b371ca14b8"
+        }
+      },
+      "label": "000_at-adapt_compound_N0_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "2005b30cc21c98ccf3f641ebeba840f486605fa5112f1f65ffb5a08633aae9e7",
+      "checkpoint_sha256": "fd71ac886fe15da1db2b05122204545a84e29cd78657ded9fbcabd14039f4696",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "0",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s1/predictions/predictions_compound.json",
+          "sha256": "e8c727e9e740868c03ad9641b74bc35ddf136760f820957bf756fb27c0c1072a"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N0_s1/predictions/predictions_source.json",
+          "sha256": "d958df196343341f3cf58256dc05c97680737e4c7b74885c09b6f78172ebe79a"
+        }
+      },
+      "label": "001_at-adapt_compound_N0_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "3868c7454046e5297297df001b501871fc92155254cf9c88e82f533526289e05",
+      "checkpoint_sha256": "1272bae06c12f9f93323aaed227bf779b912ab1fee3f3976d3b1ef8fa8266b91",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s0/predictions/predictions_compound.json",
+          "sha256": "f685cec9bd8d10bda6efc2edc1f1808c50ee8a74018d3533439c72d119587a8e"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s0/predictions/predictions_source.json",
+          "sha256": "b1172983ab8aaa70a216b07bf39c4b447a0c73c31916f448c3c3159474b94a69"
+        }
+      },
+      "label": "002_at-adapt_compound_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "928caec80c5ddc20e2a423ab3933735f9780f8748ed4f4fe486125b3fc17834a",
+      "checkpoint_sha256": "d4a516d4e4552894d0244dfd726a853a18869290592d85a089f431aa2f33b268",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s1/predictions/predictions_compound.json",
+          "sha256": "1088911f026d72674063e26a3171b102c2b1bdf3f6bf6cbb7a4ebc8cf261c967"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s1/predictions/predictions_source.json",
+          "sha256": "c939d98c46f30cef3388d30358a2208f6c92f98783733d7c022320649405cb92"
+        }
+      },
+      "label": "003_at-adapt_compound_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "1f1f172b371666a5e4d1c191b4971465f9e80792b39b962dfc62a1dac1437dc1",
+      "checkpoint_sha256": "5bed994167941e7bcb104f524da3e446f9d1e8b9f8245c73c8216b66aacebf2d",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s2/predictions/predictions_compound.json",
+          "sha256": "9ec7ec828c567609f7df46988773631dc9729265ac2638f80cc23174ae317b95"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N100_s2/predictions/predictions_source.json",
+          "sha256": "090ab6e3ac70789be915540bbdd7c620177932e209c1d73f40113c2675bba15f"
+        }
+      },
+      "label": "004_at-adapt_compound_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "d963c7fa061ffbb168543f783725e502215211efe094b9b58cf1a53d9b0c518f",
+      "checkpoint_sha256": "98572582be08ca3cb623cf541a8a095e7259752150f367cb267ae994a154a325",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s0/predictions/predictions_compound.json",
+          "sha256": "44e8bbd33e2b7ae97d15a2923904428e3b0d5cdae3002324c5a6f1e3e6a93adc"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s0/predictions/predictions_source.json",
+          "sha256": "7af5a9fb7dcb3e8037a66aad5a1a0c28201a7dcc8c4db93653ac0e55fa5bd2f2"
+        }
+      },
+      "label": "005_at-adapt_compound_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "84cd890eb83c0003059481875ae6926fcdef69a80cc66db8edf23d7a0add1b48",
+      "checkpoint_sha256": "7ad2eb1d13a51fbe5b6e6801006ee562fec706871197f64689b6dcc3f91b44f7",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s1/predictions/predictions_compound.json",
+          "sha256": "e9080329253fecf9b5de1d0bd3e4ffb3dc1d73dc84ec1eb755801151cde0762e"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s1/predictions/predictions_source.json",
+          "sha256": "197f5fae3dbf3866f6a9bda433a2c2f0a858044189027c2a0448fe47b31b31a9"
+        }
+      },
+      "label": "006_at-adapt_compound_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "3026d3a3681c3dc1775f32bfeeffa588d01313af37832c0edf08343333b5a544",
+      "checkpoint_sha256": "f74784b13952476092a4961784c218460c50f9cf68fad8dc7b930498c0572b68",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s2/predictions/predictions_compound.json",
+          "sha256": "ab396aaa42863004a38a86abb43d013c69ac4cef808315de4e4b7ccd7f7d7321"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_compound_N10_s2/predictions/predictions_source.json",
+          "sha256": "5026fca2a93ecf72ced6136fa56beef6357b899505c5cc2f6fd45d0edfafe9b0"
+        }
+      },
+      "label": "007_at-adapt_compound_N10_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "dd9dd3c31b3e1f2489af039716bfdd6a0b54e62d62eb6a1fccc0e9df09908c0b",
+      "checkpoint_sha256": "3b3208b76ed3d414a8278477ea1c8dc9cb36851b9896770142c6c431ea1be3cd",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "0",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s0/predictions/predictions_lighting.json",
+          "sha256": "59a44b4d4dbd568c3c4d8a4a9272db1a491badd5099bc2a8ecf195f9c69c2a0b"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s0/predictions/predictions_source.json",
+          "sha256": "0457268078f1858aba3dddd0a8931b5af537a05c85d6ff5ba714ba62d35bc94c"
+        }
+      },
+      "label": "008_at-adapt_lighting_N0_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "6ac1869cb352de33dcda282b1cfe732e46a3df55ad28b74625b55167cb1403ce",
+      "checkpoint_sha256": "0c0ce2eff545d17c3b3ef67e9c0ded28fb7f3168c77162746192ddac0d81894f",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "0",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s1/predictions/predictions_lighting.json",
+          "sha256": "131d994eaa2a6e9ac8580e720eab86e5f0d5b5f8dd045182c06e306247a23c75"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N0_s1/predictions/predictions_source.json",
+          "sha256": "be3246d5f6ac810ff105c156efab4e8ea8af9146754e413f8c75ceb72c38434b"
+        }
+      },
+      "label": "009_at-adapt_lighting_N0_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "0fcb6e29666d43c1e88d41b040ed4a00ea2e89b2cb6468bb3178f3a4f93148d2",
+      "checkpoint_sha256": "d224b6996115cef4386f44eef10387edb6b9f72f2fe86ab978558b573e2d7536",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s0/predictions/predictions_lighting.json",
+          "sha256": "36d8cee8334e669169ad738e1cc7e45af805cc58fb0562c4e6dee49a53b07b0d"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s0/predictions/predictions_source.json",
+          "sha256": "e33b3329e775ea650c1fb228b4a6275dbe38d12e2121a36a3f7b86f9beec8269"
+        }
+      },
+      "label": "010_at-adapt_lighting_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "8076ce5a94b140695bd4f30c71827a7750b25f6e40db997710afb56208cee3f8",
+      "checkpoint_sha256": "b42c07f754c6bc0bdc407dc7fd6a9268a45b0c58b5974d9b98e3fb55e62483a2",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s1/predictions/predictions_lighting.json",
+          "sha256": "e54dd833cd25e40abfe802027683db7bcfb078cb24b6e66cf8da846b755e5738"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s1/predictions/predictions_source.json",
+          "sha256": "59190df0d897c83f61f6da8d890cf0406fb1751c90b18fafbc92d83610672810"
+        }
+      },
+      "label": "011_at-adapt_lighting_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "cd409dbaa70299a3bb9415c9984fec9aa3bc7d59719cec0dbe778beba06975c0",
+      "checkpoint_sha256": "f8679d2a513419e8082c187b0025a88fdd38637452cf4bbed1cdd51faa2bf731",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s2/predictions/predictions_lighting.json",
+          "sha256": "cf833da0f3f44690605fea33dcc87bf23b5e61be492e201ca7c8472a1f5dca1e"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N100_s2/predictions/predictions_source.json",
+          "sha256": "b665b3fb2f03ea2f0ccee053c51179ba20e61ea9bc0903f93b7238d0aa48b24e"
+        }
+      },
+      "label": "012_at-adapt_lighting_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "bff53b1702e28e8f54bf153294af3600960f45ae6d2ac00c56eaa7f0b79e8eae",
+      "checkpoint_sha256": "df08da5cea5d2975788c0e7ac5b8c4a36e83f7aad8e3c057c4c3d700bf407778",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s0/predictions/predictions_lighting.json",
+          "sha256": "bcbe846f2e9fd716789de2c3b2a0bf724df15098257285604c3622b665f51ad7"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s0/predictions/predictions_source.json",
+          "sha256": "040798ccbb38e0cd3f28a1762f765f03759455749ca15becc07635bcb1a8ee9b"
+        }
+      },
+      "label": "013_at-adapt_lighting_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "83585539dbdb2f986ea5319c4f229d9c084f7cc9b7f3259c2af60bd2d94f75c7",
+      "checkpoint_sha256": "c83408bf6a9ed46c1c7ab02f66556d91361e87fc095e79e4a8822c2b12e0bc13",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s1/predictions/predictions_lighting.json",
+          "sha256": "381a548e7574bf9caf1a16ec1e953559de7553410292fefd14012424ef121eda"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s1/predictions/predictions_source.json",
+          "sha256": "890834fd53515fa3226e1a788439ba705e716b28d3447b014de1f239a5766199"
+        }
+      },
+      "label": "014_at-adapt_lighting_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "348a8f812962beae1841cf8be252f5dd964a650e9caf467290026496835d991c",
+      "checkpoint_sha256": "3a3b72789eebc90ba498152a281d8baa2307c98498261b51f3feadd02486c8f4",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s2/predictions/predictions_lighting.json",
+          "sha256": "b67acb37fc522536ef12bc781855c2463ab467adaddfb04ebbd342ebb0bd3121"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_lighting_N10_s2/predictions/predictions_source.json",
+          "sha256": "f5e7e524b6a6703c491d990fa8624606d9658a317b22d07f124ef4fcc08b9f6a"
+        }
+      },
+      "label": "015_at-adapt_lighting_N10_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "d4a6d981f9562031e78d706b35086fff3e0b5e12f06ff47b1aee8d33284e4150",
+      "checkpoint_sha256": "2674e4cac094aca6a1bdd53f9783cfb01a6e96e6b6605b7498253fa06c732cc9",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "0",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s0/predictions/predictions_weather.json",
+          "sha256": "16b7edc4920349bbd68b3dcf25e71385a5f4db1ce5745387b1ed50c3505eabda"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s0/predictions/predictions_source.json",
+          "sha256": "b314ffb446f3cf38113ae89dfaecb154697f553a7b53983489e7569018e1247b"
+        }
+      },
+      "label": "016_at-adapt_weather_N0_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "ad828abfea1b60008f13a40e8400131d073be2e7a5195d8dcd74ae8dfe65cc8e",
+      "checkpoint_sha256": "7e0a50fbaced753ca58c67a3522c0cccc14dc5d7e578a3e0aa38d28945230753",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "0",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s1/predictions/predictions_weather.json",
+          "sha256": "87488d3af0dda12849d33b24283042e4d718e67a0851a31701ac136f6c867132"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N0_s1/predictions/predictions_source.json",
+          "sha256": "c9444c9a5d636f505dbbb333a14220fe351da2ca77a99a90fe0746932f88aca2"
+        }
+      },
+      "label": "017_at-adapt_weather_N0_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "e61a51679e8bfcfaf95b8d912cce61f78be3015bbf45d4b34fdb73b867d1f777",
+      "checkpoint_sha256": "5afa1bc3492029c09598c04fa72cc55b7092bb25a84383b1bf8500c40a27cb99",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s0/predictions/predictions_weather.json",
+          "sha256": "a9ec38b610cf894afca94e004af7740f5b068d5e4ccad57c056c97bd64feef82"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s0/predictions/predictions_source.json",
+          "sha256": "aceee96d02dfac914de72ba412069bcf98222b6a862f49d3cc7d7c4d417b7020"
+        }
+      },
+      "label": "018_at-adapt_weather_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "b0e915c3967498d491b8c5e733754d5cf1a061b851be70f7ee9a680be6054ee0",
+      "checkpoint_sha256": "95c58d96cdf93ae52983c8eab06f0ba8049ffbb33912c6361c5a44e47df46670",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s1/predictions/predictions_weather.json",
+          "sha256": "d13e78bbbef0ead7f24f1e4e8d6e8bb8b61e1091acd0647f6ffaa0e284980712"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s1/predictions/predictions_source.json",
+          "sha256": "3f3a41ca3c4a60a3be6e813adc32871954e8da9ba8e58baaef3bac37047d5ce0"
+        }
+      },
+      "label": "019_at-adapt_weather_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "85ca33d5678b0fc438fdf2cece55b34de37c21bc281e3f3dc334c4e1ae8239c0",
+      "checkpoint_sha256": "b766a9146613b6094dc3fd914df7d6d66ebc540a429db428e6b96e78805274e8",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s2/predictions/predictions_weather.json",
+          "sha256": "39d4dc0aa92e6d7f805e0b13ecb5cfb6abbd576252f526b4716f31799d61f014"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N100_s2/predictions/predictions_source.json",
+          "sha256": "b0b9dc1d8af00c52bd300b1d39d31c184111cad5da501fa1ad474cdef55c0d83"
+        }
+      },
+      "label": "020_at-adapt_weather_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "229a8f52b1b74ebd3ea1b98f1e9fa468e9b51e5ca97c7f1289256e1c4d747e03",
+      "checkpoint_sha256": "e75bd1cd0cbe6643d8952950ef6c0cd065cedb7b5e6deb9eaab6a9df3bc256e7",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s0/predictions/predictions_weather.json",
+          "sha256": "11ca4db634ffa3e6a15fff86c752270ece1e7dd6901089ede358557e6cd5d495"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s0/predictions/predictions_source.json",
+          "sha256": "1562485e951a19639b22ca2a2baeecfa075fc5d39e323e67826bfdd019807b5c"
+        }
+      },
+      "label": "021_at-adapt_weather_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "cf6822b41d81930cb4a06c4ee3122c423cba66bf02a359a1acb73109315077e6",
+      "checkpoint_sha256": "7825ee6040ddce90242b69d878c902ac1d4e6afa95979fa0b968522692248651",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s1/predictions/predictions_weather.json",
+          "sha256": "a1d9e4ec159417f7c49c58024a15f7773ddd0426f7a10bddcc31b5c582f2f70c"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s1/predictions/predictions_source.json",
+          "sha256": "5dc36000b0e276aa4bfb0389f9a1727eac38a569b4315fdfe1901644b32711d7"
+        }
+      },
+      "label": "022_at-adapt_weather_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "4be5b00d86444252b331510cbe06a26eaccc6683a3531d8a60e95728bce9f150",
+      "checkpoint_sha256": "f22d92d1aa7035bfb28f5cb1dbf415f9cd81ad79fdce3b9ec8749ffafec62fa4",
+      "run": {
+        "stage": "at-adapt",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s2/predictions/predictions_weather.json",
+          "sha256": "36d42d99b76ab734f07991c8ba2d1bdd78af984751878130651d7184164d1bc7"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-adapt_weather_N10_s2/predictions/predictions_source.json",
+          "sha256": "975abb100488c3f437fcfa4277fa7de45107d425e665e669193d657baf71f647"
+        }
+      },
+      "label": "023_at-adapt_weather_N10_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "8999b248b7690e3d331dd48ad220c73301b1cb0ef8f3dbe06592351b5c8efae0",
+      "checkpoint_sha256": "a7762893ce208ee26718d398b38cc2476a2b95829f5847757cb2a62ceec4a2b5",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N100_s0/predictions/predictions_compound.json",
+          "sha256": "f35e3220eddfe9b788fb3ada44f01be96c530e17bae44a49d927ef03cc6ee69e"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N100_s0/predictions/predictions_source.json",
+          "sha256": "29f6efb054b2ec780778e38d18160cef8dded413d76813c261d0b270425d5aa3"
+        }
+      },
+      "label": "024_at-noalign_compound_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "21c4570443e71c9e66e812c60ed0ce5caa9dda85f7cae6b23ab97383512a7b33",
+      "checkpoint_sha256": "bcd675e5c251fb2dd069771876ab1711083237762f09be38b6e240ede4021121",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N10_s0/predictions/predictions_compound.json",
+          "sha256": "a5371dec9cc5fdd09274936ebb7c0fafcdf87d84c10c292bdeca84f95c739f4a"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_compound_N10_s0/predictions/predictions_source.json",
+          "sha256": "ccf30e78114d671839b6b018476fa1fefbf45f4832ee3d3ef4e6a7911aba29f4"
+        }
+      },
+      "label": "025_at-noalign_compound_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "1475637976658144e2f8e85a19739b2466215a91883fa01d379cb66fc93ac2ab",
+      "checkpoint_sha256": "8bcc9ec65f4a8b739ef55bdf069be8f4b3308e35cd7abea0c7808d0bee0178ff",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N100_s0/predictions/predictions_lighting.json",
+          "sha256": "8b3f52588f4dc2db9e28d0ea3a10aa73bb69a1047a62f44a75b49ff75e25e9c6"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N100_s0/predictions/predictions_source.json",
+          "sha256": "deb416b09349a39f4f5bd32d9d0ae4fe65e3ca2a8ebb797ef13c2ddf2c298b7c"
+        }
+      },
+      "label": "026_at-noalign_lighting_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "f60072fff1df8e9d8f39679da12a1f1b0ec919bd1c1913815ea1cbb461c29ee3",
+      "checkpoint_sha256": "6559b08d45699b19a2451dfac9ecfc17bb8039c0e2dc6c975e4ff2d0cf0eb79f",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N10_s0/predictions/predictions_lighting.json",
+          "sha256": "5310bd8998bddd0f2a50a4aadb0585af0b37f4d37d5a0cfcf25423c8d0e9b5d1"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_lighting_N10_s0/predictions/predictions_source.json",
+          "sha256": "ee2df62947b496c247c4d49e5383c905d52409805a5dcf81d8e6f28eff1ea8aa"
+        }
+      },
+      "label": "027_at-noalign_lighting_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "04f64c91848942553ac9d8a5ce948a2592b17ccd9c00322351e88c726a2cae04",
+      "checkpoint_sha256": "59e275befc8b7bf59462933351a5728ea1d7881b64c3b50554e8873b48a4b4a9",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N100_s0/predictions/predictions_weather.json",
+          "sha256": "b927b49e239220ffc6908025f5cec56685b61b627624c341a338c8ebe62079fc"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N100_s0/predictions/predictions_source.json",
+          "sha256": "b28307446ce5c380f8d9870239176b21c1106c48939c5805308eb23dfff562a6"
+        }
+      },
+      "label": "028_at-noalign_weather_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "c9a955a1efc58993bdc23b0decd7c97e408788719eccc42eb00b1ba5d612a916",
+      "checkpoint_sha256": "210e829244787b587e628fbc0287897dd72582d2361daa19b453749690ae271d",
+      "run": {
+        "stage": "at-noalign",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 6,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N10_s0/predictions/predictions_weather.json",
+          "sha256": "050c01d5fb9c02c4fbe0b2942dcde39c256c49cf896b3df3d5854c8d0114968a"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-noalign_weather_N10_s0/predictions/predictions_source.json",
+          "sha256": "f2f4175de359022e8eb096779b0dd123b068d55e0bec9b25d2dcf69e86bec1b2"
+        }
+      },
+      "label": "029_at-noalign_weather_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "fd026094a94458ead2ab92e18560130bd25941fb75bc006662be19fa06325112",
+      "checkpoint_sha256": "41092371089f001462c9b48d68da408087a0d940810e6f08c08e4ea9f1625674",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s0/predictions/predictions_compound.json",
+          "sha256": "3c9d91d3af9c247d23977f1812390dd094f0729016c9cc7a531258906553bc88"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s0/predictions/predictions_source.json",
+          "sha256": "e760b19a8a9cc6e96990616b06c9c3ae4cefaddecfd10de442bd94c97922095f"
+        }
+      },
+      "label": "030_at-replay_compound_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "e76100d924e222f8538d982703ad46af613e577d3a0179799733e22540e3ad59",
+      "checkpoint_sha256": "899281cc8e68810a7d4380f506283c87bbe3f040154716f13fd2f94a2a5a5406",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s1/predictions/predictions_compound.json",
+          "sha256": "9fcbd490a76af2819c8c8173353f65bbf3be27ed4035347e9761005e0d1fd09b"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s1/predictions/predictions_source.json",
+          "sha256": "08a10a140802da82a962be728adb4b9914ba286dbc118f070795820c9ceff75e"
+        }
+      },
+      "label": "031_at-replay_compound_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "650cb2f72453ee5a5442ea4fdf6be6db5930d6638b4c06587c89466b40c07c2a",
+      "checkpoint_sha256": "fe5c59bbc5067ee98ea7c90c7d1218cbd19c4cce8d3bc0621d202a19d489c961",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s2/predictions/predictions_compound.json",
+          "sha256": "7ed6d6bd12acb8944513ccb7b0e4d1dfbfb70259c58eb14b4c828981c7370ba7"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N100_s2/predictions/predictions_source.json",
+          "sha256": "be08752e5881dc8d3c0e0f73db5f13ba06fa63492933398c1bba1a53bfd01a0f"
+        }
+      },
+      "label": "032_at-replay_compound_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "5afda5ecb4b5dcc64d5b756b600bea099a4af0ca7ec3150655ee787f8aee3a5e",
+      "checkpoint_sha256": "53b749ecaa5878fc5aae482e495ebb9033ce522cc4911dfa0fe08120aaee3ac0",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s0/predictions/predictions_compound.json",
+          "sha256": "7376f4bfd7b871d8db90aeaf80e43547c6f40cdbd46cc76278787aab7ba3c8b5"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s0/predictions/predictions_source.json",
+          "sha256": "7fcfdbc4ae1831dba3938d06ce098c5a160f0e21715d3c1d088bc5909d97887c"
+        }
+      },
+      "label": "033_at-replay_compound_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "394e163237ffa99af7868c03890b9af11353f9387fef5d4135e31a7c6aef2ec6",
+      "checkpoint_sha256": "314ae2adf08d2346efc7d296b8b2355822f3d9a8ef8647dd5ad18cdde302a571",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s1/predictions/predictions_compound.json",
+          "sha256": "78b02a9c4b9be1dd1c1b72e145dd66b215f2e9cd6765b870ef51beaa15917503"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s1/predictions/predictions_source.json",
+          "sha256": "33ca3fd8d1e9e20d6566530c708bc36c0b353cbeb4b4d20407fbf91ebfd4a475"
+        }
+      },
+      "label": "034_at-replay_compound_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "9ef87b7d95bfa5a678e9bc14fd07012732572167c6b920972ff96ab18d4a9c29",
+      "checkpoint_sha256": "46c8734bfc86da144182b73dcecd8d096dae0dac53ef578fae845a9eb20ee718",
+      "run": {
+        "stage": "at-replay",
+        "domain": "compound",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s2/predictions/predictions_compound.json",
+          "sha256": "76eefead92c148aa766ab9f2d869e1614159969c312fa6e2369a0078190f8c19"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_compound_N10_s2/predictions/predictions_source.json",
+          "sha256": "a2bfdca695e88d5595fe363621a68e3f308e414bbdbb227038eaaa952bb075f6"
+        }
+      },
+      "label": "035_at-replay_compound_N10_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "7b77e019e37197c85ddf6bb8e08c26e53183754e4cad9e068c0d1e6cfce9ba82",
+      "checkpoint_sha256": "80cd9feff6e5576693d75caad9fa120b09dc02885b9d24ac466834aef6e6346b",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s0/predictions/predictions_lighting.json",
+          "sha256": "cd704553880c012ef2de702c15ff71c0b7f6e25d2138fba043e02100f43f8b04"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s0/predictions/predictions_source.json",
+          "sha256": "08975eb5cc7827af3f71a587c804c1e8bf1c58aa5e8d6c4c65b205a513ccc19a"
+        }
+      },
+      "label": "036_at-replay_lighting_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "1f0dddbb851f77e3f1d561b82d24c0d1eb709bca9f5d23dc82fc04d487190f5e",
+      "checkpoint_sha256": "26889582346ee38950806b2bdcfde5fe41ef4980a2347cc8bae25f94739d3845",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s1/predictions/predictions_lighting.json",
+          "sha256": "fe3803a4a77a793562252547c53f168ada86b1e6e586ca3e8bb4113814285151"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s1/predictions/predictions_source.json",
+          "sha256": "1d4f74d751c3ce99085c998cdde6cd3a2cfe0a4aa266010c848b24b371b30f0a"
+        }
+      },
+      "label": "037_at-replay_lighting_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "8ee028a99555e53e1d3d7e3db0001a6d1355bf2a015448bc6921a6c3f03b6ff7",
+      "checkpoint_sha256": "6cc31623c4a664b52efbd4348cda0b4ee8cf182291a8ee3a666d98a081b64e0e",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s2/predictions/predictions_lighting.json",
+          "sha256": "b6b108614e0f4477ca18ab6a1e99f4e7f6623f97a991c8a458f63c2d0b97f278"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N100_s2/predictions/predictions_source.json",
+          "sha256": "371c8435945e666c0ce9d0c73d7dd8873f6a34e9444f115bffb84f2772e9b4fe"
+        }
+      },
+      "label": "038_at-replay_lighting_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "7943ae4d0905e447f3381d144e21170f10e4c52e50edb8884f2888b74bd8a365",
+      "checkpoint_sha256": "1847031bf5e5c25ba750469d310ef28b968c56eb857469e0b9b611a1f83b8dee",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s0/predictions/predictions_lighting.json",
+          "sha256": "29bca63eeccf14ced531ff138a4689cbade8a7bade93ef0c00a71781d46a21ee"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s0/predictions/predictions_source.json",
+          "sha256": "261376c5dd57afeda2d49c6a83d7d530bdaa5925bba16d5ea3cdc9387408ea56"
+        }
+      },
+      "label": "039_at-replay_lighting_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "56716041456f97290a60dc39fa916c6eb17979a30077a42518e9ce5cc4b13bbc",
+      "checkpoint_sha256": "eea344cbad4d23f1975e62fcf5fa77add157212ad0488245a485a4f6a8a1e95a",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s1/predictions/predictions_lighting.json",
+          "sha256": "c51718e86379fbff85d6584842e2fdbe2c4176b7b00e92db8435374726dfed0f"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s1/predictions/predictions_source.json",
+          "sha256": "d00bd9bf450f2c9e1b4bf18f12449cfe7a549d6483567234bea319c522f4f2b5"
+        }
+      },
+      "label": "040_at-replay_lighting_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "a472143a3cec3b07dc5a5b992797ae24d24158ec750551862e4690bba7e46bae",
+      "checkpoint_sha256": "45ae0b3e18a14fd41379dea93b92e042cd874a233cd6d4f9ff014b1b560077be",
+      "run": {
+        "stage": "at-replay",
+        "domain": "lighting",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s2/predictions/predictions_lighting.json",
+          "sha256": "ca18d992b298919d8c61d932a8edb30ade693eb229fd938d35d9b2b38c7f6107"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_lighting_N10_s2/predictions/predictions_source.json",
+          "sha256": "7f4b934685dec27dd842f5d2d4cec58c4df7cb53900cf7fae1ebb180d3713944"
+        }
+      },
+      "label": "041_at-replay_lighting_N10_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_source_N0_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "a9153aeb947a9f73045f38443e8fdababf00b773d0dee500f1451db9b1554f0a",
+      "checkpoint_sha256": "acd6c6ac28cb18f35d969ebbeb9c6c05762d27b4bbfce28fa576ddaaf24a50c0",
+      "run": {
+        "stage": "at-replay",
+        "domain": "source",
+        "budget": "0",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_source_N0_s0/predictions/predictions_source.json",
+          "sha256": "9e16daacddde90db67e34cc7543779987eb43b0bc2eb1aae37e6333eba979b7a"
+        },
+        "lighting": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_source_N0_s0/predictions/predictions_lighting.json",
+          "sha256": "36f6c39bc28fa3b4c1ae663c85ea57e3d7c8eb9228d37fbc25344cec9c06a1dc"
+        },
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_source_N0_s0/predictions/predictions_weather.json",
+          "sha256": "1aeb0dc30bb7b5706d170178b63e3cd02980817d1d1fe3531d6689de20e36907"
+        },
+        "compound": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_source_N0_s0/predictions/predictions_compound.json",
+          "sha256": "dbebb7bc6e117e451ad2c2f3e514081ea4e1672ddcc409382f6bf153e06c0a7c"
+        }
+      },
+      "label": "042_at-replay_source_N0_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "05957c662a47ef4e649c1b1e6f9e6a53b81906837502e6808017dca6bbb4651f",
+      "checkpoint_sha256": "35576a123853cd03a79c88cf8fdb1dda730eafaf7c233d460e63f21d6dcc6218",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s0/predictions/predictions_weather.json",
+          "sha256": "9689512c5e5710434604ecbd93182ce37f8e74d14695e3537d6dc94e260a8fc2"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s0/predictions/predictions_source.json",
+          "sha256": "d2192ce35ccc342be396a9673e22f8980209c3596553812cfe32420555a243f4"
+        }
+      },
+      "label": "043_at-replay_weather_N100_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "858d9f418f4aa1d58d7d83a3ce1d30a40b962c5dad2dcc37bbf71c0bf9c8ff81",
+      "checkpoint_sha256": "de73893d7c5a140c7963c0acd2b7cbdc308a78cba034e47f42cc690c2fac6ddf",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s1/predictions/predictions_weather.json",
+          "sha256": "1fd9e50ea917b5ca989f0844f7e6b8bc39e6725f71a77b4a0fb0f2a1e64ce6c8"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s1/predictions/predictions_source.json",
+          "sha256": "8cad6dcfd2399f17f1307b77da5141e995fb0c536b6f6e06ab21ac17d3e2ec05"
+        }
+      },
+      "label": "044_at-replay_weather_N100_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "cd3892c48921eeb81bf0cf77cc0c6edd99fed8dfd54616e7878f59a55281b6b2",
+      "checkpoint_sha256": "95610007e676eaefb7b6698a0cb618fe9a969b783c3047906c7b1218931479c9",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "100",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s2/predictions/predictions_weather.json",
+          "sha256": "6fdb8e82fad8be54b730dfdfba86b706d0a619e6f72df5232f0b583e7a197bd6"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N100_s2/predictions/predictions_source.json",
+          "sha256": "ea8dfa7088f0ad2d4f80010d65bffdf9c2314cd7fa011fc800a336100bb0fd9c"
+        }
+      },
+      "label": "045_at-replay_weather_N100_seed2"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s0/predictions/prediction_manifest.json",
+      "manifest_sha256": "75ad33112cdd644b73f2c23b508d72cb20cd54022658a61e62ac6dab395f0de0",
+      "checkpoint_sha256": "5672491f3628e179aa05a0a17feab0a231c2fdc8508e17cc41b3bbcccf20aacf",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 0,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s0/predictions/predictions_weather.json",
+          "sha256": "9a4255f1a22c926c2a2a247141cb4f0e8583e1fd25f78442900657e5df9f98e6"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s0/predictions/predictions_source.json",
+          "sha256": "2f1da44d84822c626ec7d1f3b589a3a9cbb8ff1c763b94aaa3a9d15825ea1606"
+        }
+      },
+      "label": "046_at-replay_weather_N10_seed0"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s1/predictions/prediction_manifest.json",
+      "manifest_sha256": "4cc84cfe13eada522ce99b5022734b99ab5791de026a11340bc53602cb1f0d8e",
+      "checkpoint_sha256": "1192a804a86eec34bb3f766a7738f86e181e565074a5e5bfad90f70cfff35d39",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 1,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s1/predictions/predictions_weather.json",
+          "sha256": "c4951125f6d8004ba28b620722dd4aec256e322e7d112fd0bbe3369df260cd6a"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s1/predictions/predictions_source.json",
+          "sha256": "0f1331bc794da03d9e68e2faf46adb5cbb1a082e8cc97ac605702a7fa501f69b"
+        }
+      },
+      "label": "047_at-replay_weather_N10_seed1"
+    },
+    {
+      "manifest": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s2/predictions/prediction_manifest.json",
+      "manifest_sha256": "831ce5de702229e5227544bf7df57cecdcf6679c6af7f471a1766559249aee69",
+      "checkpoint_sha256": "af5f5d7eadbd272faf85e4a24326d41fd3311a7e4c2d7f3df8d556780e9a66d8",
+      "run": {
+        "stage": "at-replay",
+        "domain": "weather",
+        "budget": "10",
+        "seed": 2,
+        "initialization": "source-checkpoint",
+        "epochs": null,
+        "floor_steps": 2000,
+        "total_updates": 2000,
+        "effective_batch_size": 4,
+        "lr": 0.001,
+        "warmup_updates": 50,
+        "amp": true,
+        "smoke": false,
+        "manifest_sha256": {
+          "train": "08658a692f34f09f8e7f5bce120b2c772eaa653d542d1ba7f4b770afb01def73",
+          "test": "355aa96dc6ed819a2fa4fc2d43351bc1f93131eca0c15e4c618284d20f750b90",
+          "val": "7a3c67ac9a168bf1ed994c6052263a5b9343679f95fe57bb4f330d867f95f951"
+        },
+        "source_checkpoint_sha256": "8b1b5b4d6b0d6a4d8f13783de1b7c88817512573bb051709679dc852435d8faf",
+        "global_step": 2000,
+        "completed": true
+      },
+      "files": {
+        "weather": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s2/predictions/predictions_weather.json",
+          "sha256": "098c07d66305a7c6fc84f99490fef9a6fd507a9ca34fd6d98ca0b57789159ff2"
+        },
+        "source": {
+          "path": "/media/orlab/437478a6-2666-4549-903d-18e9d7d1c34f/orlab/Quocdat/Quantifying-Target-Domain-Data-Requirements-for-Object-Detection-under-Domain-Shift/runs/local/at/grid/at-replay_weather_N10_s2/predictions/predictions_source.json",
+          "sha256": "d6270bd22e9c4bda229344898d21b51de34a10f50f928b008495e307065bbd44"
+        }
+      },
+      "label": "048_at-replay_weather_N10_seed2"
+    }
+  ],
+  "domains": [
+    "source",
+    "lighting",
+    "weather",
+    "compound"
+  ],
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261030
+  },
+  "reliable_classes": [
+    "pedestrian",
+    "car",
+    "traffic light",
+    "traffic sign"
+  ],
+  "holdout_val_domains": [
+    "weather",
+    "compound"
+  ],
+  "final_test_images": {
+    "source": 2650,
+    "lighting": 4869,
+    "weather": 933,
+    "compound": 756
+  },
+  "selection": "Fixed before accessing held-out labels; no backup selection",
+  "primary_metric": "reliable_AP50_95",
+  "test_labels_accessed": false
+}
