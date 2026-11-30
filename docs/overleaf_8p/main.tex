@@ -1,0 +1,410 @@
+% Quantifying Target-Domain Data Requirements for Object Detection under Domain Shift
+% IEEE conference format (IEEEtran). Compile with pdfLaTeX + BibTeX (Overleaf default).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xspace}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------------------
+% Notation used throughout the paper
+% ---------------------------------------------------------------------------
+\newcommand{\NBE}{\ensuremath{N_{\mathrm{BE}}}\xspace}        % break-even budget
+\newcommand{\Nsf}{\ensuremath{N_{75}}\xspace}                 % 75% recovery threshold
+\newcommand{\Nnf}{\ensuremath{N_{90}}\xspace}                 % 90% recovery threshold
+\newcommand{\Nx}{\ensuremath{N_{\times}}\xspace}              % crossover budget
+\newcommand{\Neq}{\ensuremath{N_{\mathrm{eq}}}\xspace}        % equivalent labeled budget
+\newcommand{\mAPc}{\ensuremath{\mathrm{mAP}_{c}}\xspace}      % target ceiling
+\newcommand{\mAPsrc}{\ensuremath{\mathrm{mAP}_{\mathrm{source}}}\xspace}
+\newcommand{\mAPzero}{\ensuremath{\mathrm{mAP}(0)}\xspace}    % zero-shot
+\newcommand{\aldi}{ALDI\texttt{++}\xspace}
+\newcommand{\ateach}{AT\xspace}                                   % Adaptive Teacher, our reimplementation
+
+% Note set under a table, full width of the float, justified.
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\parbox{\linewidth}{\footnotesize #1}}
+% Framed statement of the main claim.
+\newcommand{\claimbox}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}\par\medskip}
+
+\begin{document}
+
+\title{Quantifying Target-Domain Data Requirements for Object Detection under Domain Shift:\\
+Most of the Small-Budget Advantage of Domain Adaptation over Fine-Tuning Is Not Adaptation}
+
+% TODO: fill in the author block before submission.
+\author{\IEEEauthorblockN{Author Names}
+\IEEEauthorblockA{Affiliation\\
+City, Country\\
+email@example.com}}
+
+\maketitle
+
+\begin{abstract}
+How many labeled target-domain images does an object detector need to recover from domain shift, and when is domain adaptation worth more than fine-tuning (FT) on those images? We train Faster R-CNN on daytime, clear-weather BDD100K images and study three shifts (night, rain, night with rain) over nested labeled budgets $N$. A replay control keeps the training recipe of \aldi (source-image mixing, strong augmentation, EMA teacher) but removes the unlabeled target stream and the distillation, that is, the adaptation. At $N = 10$ and $N = 100$ it reproduces 76--94\% of \aldi's advantage over FT in all three shifts, with every lower 95\% confidence bound above 0.5. Adaptive Teacher with its own control repeats the result (72--94\%); the two controls are not independent and its domain discriminator did not train, so this covers pseudo-label self-training, not active feature alignment. At $N = 10$ the advantage is mostly avoided overfitting: against the source model, \aldi gains only 0.003--0.011 AP. At $N = 1{,}000$, with labeled passes matched, FT leads on lighting and compound. With source retention as a second axis, \aldi and its control beat FT on both axes at $N = 10$ and $100$ and trade target accuracy for retention at $N = 1{,}000$; the retention comes from rehearsing source images, not from adaptation. As context, FT is worse than zero-shot for $N \leq 50$, breaks even at $N = 100$--$250$ and reaches 75\% recovery at $N = 5{,}000$ (lighting) and $1{,}000$ (compound). Two descriptive analyses detect no effect of labeled-instance counts at a fixed image step and no spread across random subsets clearly above training noise at large $N$; neither rules out that instance density or active selection matters.
+\end{abstract}
+
+\begin{IEEEkeywords}
+object detection, domain shift, domain adaptation, label efficiency, fine-tuning, source retention, BDD100K
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+A detector trained under one condition loses accuracy under another: night instead of day, rain instead of clear weather. Labeling images of the new domain is expensive, so two questions matter in practice. How many labeled target-domain images does the detector need to recover? And when is a domain adaptive object detection (DAOD) method worth more than fine-tuning (FT) on those same images?
+
+DAOD papers usually report an advantage over a baseline. ALDI (Kay et al.~\cite{kay2024aldi}) showed that this advantage depends strongly on implementation choices and on how the baseline is built. We continue in that direction where target labels are available. Next to a DAOD method and FT we train a third arm, the \emph{replay} control: it keeps the training recipe of the method (labeled source images in every update, strong augmentation, an EMA teacher) and removes the adaptation, that is, the unlabeled target stream and its loss. Method minus control is the part due to adaptation; control minus FT is the part due to the recipe.
+
+We run this decomposition on BDD100K for three shifts (lighting, weather, compound) and two mean-teacher methods, \aldi and Adaptive Teacher (Li et al.~\cite{li2022adaptive}), each with its own control. All arms use the same nested labeled subsets of size $N$ and the same fixed test sets.
+
+The contributions, in order of importance, are:
+\begin{enumerate}
+\item \textbf{Decomposition with a control arm, on two methods.} At $N = 10$ and $N = 100$, most of the advantage of \aldi over FT is reproduced by its replay control, in all three shifts, and the same holds for Adaptive Teacher and its control (Section~\ref{sec:main}). The two controls are not independent and that method's domain discriminator did not train, so the second test covers neither an independent control nor active feature alignment.
+\item \textbf{Target accuracy against source retention.} The DAOD recipe beats FT on both axes at $N = 10$ and $N = 100$ and trades target accuracy for retention at $N = 1{,}000$; the retention comes from rehearsing labeled source images, not from adaptation (Section~\ref{sec:retention}).
+\item \textbf{Data-efficiency curves and thresholds} for the three shifts, with recovery normalized by a target-domain ceiling, as context and secondary results (Section~\ref{sec:curves}).
+\item \textbf{Two descriptive readings of what the curves depend on:} labeled instances versus images, and the spread across random labeled subsets (Section~\ref{sec:drivers}).
+\end{enumerate}
+
+The paper does not aim to show that domain shift degrades a detector, nor to propose another day$\to$night benchmark on BDD100K. Its claims are limited to the two methods, the budgets and the protocol tested. The full tables, the per-class results, the log-linear fit and all confidence intervals (CIs) are in the extended version in the project repository.
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Domain adaptation for object detection.} Most DAOD methods with public code are built on Faster R-CNN~\cite{ren2015faster}. Mean-teacher methods~\cite{tarvainen2017mean}, such as Adaptive Teacher~\cite{li2022adaptive} and MIC~\cite{hoyer2023mic}, use a teacher updated by an exponential moving average (EMA) to produce pseudo-labels or distillation targets on unlabeled target images. ALDI~\cite{kay2024aldi} reimplements many methods in a common framework on Faster R-CNN R50-FPN, compares them with a fairly trained source baseline, and proposes \aldi. We chose \aldi because it uses exactly the architecture of this study and is the strongest configuration in that benchmark, and Adaptive Teacher because it uses the unlabeled stream differently: hard pseudo-labels plus an adversarial domain discriminator instead of soft distillation.
+
+\textbf{Little labeled target data.} Few-shot Adaptive Faster R-CNN (Wang et al.~\cite{wang2019fewshot}) and AcroFOD (Gao et al.~\cite{gao2022acrofod}) adapt a detector with a few labeled target images, but do not ask what fraction of the performance attainable in the target domain a labeled budget recovers. BDD100K (Yu et al.~\cite{yu2020bdd100k}) is a common target domain in adaptation studies (e.g., Hsu et al.~\cite{hsu2020progressive}).
+
+\section{Setup}\label{sec:setup}
+
+\subsection{Data, Detector and Source Model}\label{sec:data}
+
+The source domain is daytime with clear weather; the three targets form a $2\times2$ design over time of day and weather (Table~\ref{tab:domains}). The 69,863 labeled BDD100K train images were split once into 55,000 train and 14,863 held-out test images, stratified by time of day, weather and scene type and frozen by manifests and SHA256 hashes. Weather and compound have no validation set for selection, so every target-domain run keeps the final update of a fixed schedule.
+
+\begin{table}[t]
+\centering
+\caption{Domains, split sizes and zero-shot accuracy of the source model (reliable mAP$_{50:95}$).}
+\label{tab:domains}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+Domain & Condition & \begin{tabular}[b]{@{}r@{}}Train\\pool\end{tabular} & \begin{tabular}[b]{@{}r@{}}Final\\test\end{tabular} & \mAPzero & Drop \\
+\midrule
+source   & daytime, clear & 9,804  & 2,650 & 0.342 & --- \\
+lighting & night, clear   & 18,015 & 4,869 & 0.244 & 0.098 \\
+weather  & daytime, rainy & 1,985  & 933   & 0.320 & 0.022 \\
+compound & night, rainy   & 1,738  & 756   & 0.219 & 0.123 \\
+\bottomrule
+\end{tabular}
+\tabnote{The weather and compound test sets include the official validation images of these domains (537 + 396 and 470 + 286). Drop $= \mAPsrc - \mAPzero$, with $\mAPsrc = 0.342$ on source test.}
+\end{table}
+
+The detector is Faster R-CNN R50-FPN~\cite{lin2017fpn} (torchvision), initialized from COCO~\cite{lin2014coco} and run at $1280\times720$. The \emph{source model} is trained once on the 9,804 source images (12 epochs, batch 4, learning rate (LR) 0.005) and selected on source validation only. It scores 0.342 on source test and initializes every target-domain arm.
+
+\subsection{Fine-Tuning Schedule, Ladder and Ceilings}\label{sec:schedule}
+
+Every FT run trains for $\max(S \text{ updates}, E \text{ epochs})$ on the $N$ sampled images and keeps the final update (batch 2, LR $10^{-3}$). The values $S = 500$ and $E = 3$ were fixed by a pilot on lighting validation only, under a rule written before the pilot ran. So $N \leq 333$ receives 500 updates, about 100 epochs at $N = 10$, and $N \geq 500$ receives $1.5\cdot N$ updates.
+
+The ladder is $N = 10$, 25, 50, 100, 250, 500, 1,000 and the full pool, plus 2,000, 5,000 and 10,000 on lighting. Every rung below the full pool has 3 sampling seeds, nested by seed. The \emph{3-epoch ceiling} is FT on the full pool under this schedule, the top rung of the ladder; the \emph{12-epoch ceiling} is the same run with 12 epochs, added after the ladder had been scored. Each has 2 seeds. For comparisons across shifts, the lighting and weather ceilings are recomputed on a matched pool of 1,738 images, the pool size of compound.
+
+\subsection{Metric and Recovery}\label{sec:metrics}
+
+The primary metric, \emph{reliable mAP}, is mAP$_{50:95}$ averaged over a fixed roster: pedestrian, car, traffic light, traffic sign (one evaluation path, pycocotools). Recovery is
+\begin{equation}
+\mathrm{Recovery}(N) = \frac{\mathrm{mAP}(N) - \mAPzero}{\mAPc - \mAPzero},
+\label{eq:recovery}
+\end{equation}
+where \mAPzero is the zero-shot score of the source model on the target test set and \mAPc is the target-domain ceiling, not \mAPsrc: a target domain can be intrinsically harder than the source domain. Recovery is not clipped; a negative value means worse than zero-shot. The minimum denominator is 0.01 AP, and recovery is undetermined when more than 5\% of the bootstrap resamples fall below it.
+
+The thresholds are sustained: \NBE (break-even), \Nsf and \Nnf are the smallest rungs at and above which recovery is always $> 0$, $\geq 0.75$ and $\geq 0.90$. A threshold reached only at the ceiling rung itself is \emph{not determined within the pool}. CIs are 95\% intervals of a hierarchical bootstrap over test images (1,000 resamples) and sampling seeds.
+
+\subsection{The Arms}\label{sec:arms}
+
+Three arms are compared on the same nested subsets.
+\begin{itemize}
+\item \textbf{FT:} 2 labeled target images per step, $\max(500, 3\text{ epochs})$ updates.
+\item \textbf{Adapt:} the DAOD method. Per step, the labeled stream holds 1 source image and 1 of the $N$ labeled target images (2 source images at $N = 0$), and the unlabeled stream 2 images of the full target pool; $\max(2{,}000, 2N)$ updates.
+\item \textbf{Replay (control):} as adapt, without the unlabeled stream and the loss computed on it.
+\end{itemize}
+So adapt $-$ replay is the adaptation part, and replay $-$ FT the value of the training recipe.
+
+\aldi was reimplemented in torchvision from the paper and its published configuration: an EMA teacher (decay 0.9996), strong augmentation, MIC-style masking of the student's unlabeled view, soft distillation on all four detector outputs and no feature alignment; the EMA teacher is scored. Unlike the original, it uses fixed $1280\times720$ images, no burn-in stage, 2 + 2 images per step and LR $10^{-3}$; labeled target images are our extension. Adapt has 3 seeds at $N = 10$, 100 and 1,000, replay at $N = 10$ and 100. In the \emph{matched-passes experiment}, both arms run 3,000 updates at $N = 1{,}000$ (3 seeds), so their labeled target-image passes equal those of FT.
+
+\textbf{Adaptive Teacher (\ateach)} was reimplemented on the same detector, source model, data streams, seeds and subsets. Per update, the labeled stream gives a supervised loss on a strong and a weak view; teacher boxes with a score $\geq 0.8$ on unlabeled images become hard pseudo-labels for the student; and a domain discriminator on the FPN P2 features is trained through gradient reversal. The differences that matter: an R50-FPN backbone; no burn-in stage, so the discriminator starts untrained; and 2,000 updates instead of the paper's much longer schedule. Its replay arm removes the unlabeled stream and the discriminator. \emph{The two controls are not independent:} the replay arm of \ateach differs from that of \aldi only by the weak labeled view. In a pilot on lighting validation, a classification of the alignment term written in advance came out as \emph{untrained}: the discriminator loss stayed near 1.38 (chance level $\approx 1.386$) with a balanced accuracy of 0.53--0.54. Under the rule nothing was retuned, and the adapt arm is \emph{the Adaptive Teacher recipe with ineffective alignment}; no statement here concerns active adversarial alignment. \ateach was run at $N = 0$, 10 and 100 only, with a one-seed \emph{no-discriminator} arm.
+
+\subsection{Replay Share and Replication Rule}\label{sec:rule}
+
+The \emph{replay share} is $(\text{replay} - \text{FT}) / (\text{adapt} - \text{FT})$, paired by seed: the part of a method's advantage over FT that its arm without adaptation reproduces. It is undetermined when $|\text{adapt} - \text{FT}| < 0.005$. Because FT at $N \leq 50$ is below zero-shot, the ratio is also computed with the source model as the reference.
+
+For \ateach the reading was fixed before any \ateach run existed. A cell (shift, $N$) is \emph{supported} when the share has a lower 95\% bound above 0.5. The unlabeled stream \emph{adds} when adapt $-$ replay $\geq 0.005$ with a lower bound above 0, and \emph{harms} in the mirrored case. As a \emph{positive control}, adapt at $N = 0$ must exceed the source model by at least 0.005 AP with a lower bound above 0; otherwise a high share would only show that the method does not adapt. A budget is \emph{replicated} only when all three shifts are supported, the stream harms in none, and each passes the positive control. Replay $-$ FT at $N = 10$ was already known from \aldi (about 0.05 AP), so the rule can hardly fail there; $N = 100$ is the informative budget.
+
+\subsection{Source Retention}\label{sec:retention-def}
+
+\emph{Source retention} is the reliable mAP of a model on source test divided by that of the source model (0.3422). Each arm is compared with FT at the same $N$ on target mAP and on retention, paired by seed. It \emph{dominates} FT when the 95\% CIs of both differences lie above 0; it is a \emph{trade-off} when the differences have opposite signs and both CIs exclude 0; otherwise there is \emph{no clear order}. Adapt and replay see one labeled source image in every update and FT none, so the axes measure each recipe as run, not adaptation alone.
+
+\subsection{Which Rules Preceded Which Data}\label{sec:rules}
+
+Rules fixed before the data they judge support confirmatory conclusions; the others support descriptive readings only. \emph{Pre-registered:} the FT schedule and the two \aldi parameters (before the pilots); the seed-0 decomposition (before the \aldi grid); and, for \ateach, the discriminator weight, the pilot classification and the replication rule (before any \ateach run, after all \aldi results had been seen). \emph{Descriptive:} the rules for the 12-epoch ceiling, the matched-passes experiment and the main claim (after the original grid had been seen, before the supplementary runs were scored). The main-claim rule followed the seed-0 replay share (0.82--0.95 at $N = 10$, 0.78--0.86 at $N = 100$); its independent confirmation comes from the two new replay seeds. The rules for retention, instances and seed spread preceded those analyses but followed every per-rung result, so Sections~\ref{sec:retention} and~\ref{sec:drivers} are descriptive.
+
+\textbf{Test-label access.} No run reads test labels during training. The predictions were frozen in four plans, each scored exactly once on the same 1,000 test-image resamples, so every comparison between arms is paired.
+
+\section{Main Result: Which Part of the DAOD Advantage Is Adaptation}\label{sec:main}
+
+At $N = 10$ and $N = 100$, most of what both DAOD methods gain over FT is reproduced by a control arm that never sees an unlabeled target image (Table~\ref{tab:at-share}, Fig.~\ref{fig:rq5-lighting}).
+
+\begin{table*}[t]
+\centering
+\caption{The decomposition for both methods at the two budgets of the main claim (3 seeds, reliable mAP$_{50:95}$, 95\% CI).}
+\label{tab:at-share}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrlccccc@{}}
+\toprule
+Shift & $N$ & Method & adapt $-$ FT & replay $-$ FT & adapt $-$ replay & Replay share & Unlabeled stream \\
+\midrule
+lighting & 10 & \aldi & +0.070 & +0.062 & +0.0088 (0.0066, 0.0108) & \textbf{0.87} (0.85--0.90) & adds \\
+ & & \ateach & +0.069 & +0.060 & +0.0085 (0.0074, 0.0093) & \textbf{0.88} (0.87--0.89) & adds \\
+ & 100 & \aldi & +0.015 & +0.013 & +0.0021 (0.0014, 0.0034) & \textbf{0.86} (0.78--0.90) & below threshold \\
+ & & \ateach & +0.015 & +0.011 & +0.0034 (0.0025, 0.0043) & \textbf{0.77} (0.72--0.82) & below threshold \\
+\addlinespace[2pt]
+weather & 10 & \aldi & +0.057 & +0.054 & +0.0035 (0.0022, 0.0050) & \textbf{0.94} (0.91--0.96) & below threshold \\
+ & & \ateach & +0.057 & +0.054 & +0.0036 (0.0026, 0.0047) & \textbf{0.94} (0.92--0.95) & below threshold \\
+ & 100 & \aldi & +0.014 & +0.012 & +0.0014 ($-$0.0004, 0.0031) & \textbf{0.90} (0.81--1.04) & below threshold \\
+ & & \ateach & +0.013 & +0.012 & +0.0015 (0.0006, 0.0025) & \textbf{0.88} (0.81--0.96) & below threshold \\
+\addlinespace[2pt]
+compound & 10 & \aldi & +0.061 & +0.051 & +0.0101 (0.0082, 0.0121) & \textbf{0.83} (0.80--0.86) & adds \\
+ & & \ateach & +0.060 & +0.050 & +0.0108 (0.0090, 0.0125) & \textbf{0.82} (0.80--0.85) & adds \\
+ & 100 & \aldi & +0.016 & +0.012 & +0.0038 (0.0023, 0.0057) & \textbf{0.76} (0.62--0.85) & below threshold \\
+ & & \ateach & +0.014 & +0.010 & +0.0041 (0.0028, 0.0052) & \textbf{0.72} (0.60--0.81) & below threshold \\
+\bottomrule
+\end{tabular}
+\tabnote{Bold: a supported cell (share above 0.5 with the lower bound above 0.5). ``Adds'': adapt $-$ replay is at least 0.005 AP with a lower bound above 0; ``below threshold'': smaller than 0.005 AP. The stream harms in no cell.}
+\end{table*}
+
+\claimbox{\textbf{Main claim and replication.} At $N = 10$ and $N = 100$, the replay arm reproduces 76--94\% of \aldi's advantage over FT in all three shifts; every lower CI bound is above 0.5, and the condition recorded in advance for stating the claim is met at both budgets. Adaptive Teacher with its own control arm repeats the result (72--94\%), and under the replication rule it is \emph{replicated} at both budgets.\par\smallskip
+Statement: \textbf{for both mean-teacher DAOD methods tested, under this protocol, most of the advantage of domain adaptation over fine-tuning at small labeled budgets is not adaptation.} The claim applies only to the two budgets tested ($N = 10$, $N = 100$), only to the advantage \emph{over fine-tuning}, and is not stated for $N = 0$.\par\smallskip
+The second method is a replication with a different mechanism for using the unlabeled stream, not with an independent control: the two control arms differ only by a weakly augmented view of the labeled images. The \ateach arm is the Adaptive Teacher recipe with ineffective alignment, so the statement does not cover methods whose feature alignment is active.}
+
+\textbf{Evidence.} \aldi is genuinely ahead of FT in all six cells, and all six \ateach cells are supported. The positive control passes in all three shifts: at $N = 0$, \ateach exceeds the source model by +0.0095 (0.0086, 0.0106) on lighting, +0.0052 (0.0037, 0.0067) on weather, which only just passes, and +0.0119 (0.0099, 0.0144) on compound. At the informative budget, $N = 100$, the lower bounds of the \ateach share are 0.72, 0.81 and 0.60, and the unlabeled stream adds +0.0015 to +0.0041 AP, below the 0.005 threshold. The claim is not stated for $N = 0$: there, on lighting and compound, most of the gain of \aldi comes from distillation (seed-0 share 0.39 and 0.17). Removing the discriminator of \ateach changes reliable mAP by at most 0.0004 AP, with every CI containing 0; what its unlabeled stream adds comes from the pseudo-labels (+0.0020 to +0.0104 AP).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{rq5_lighting.png}
+\caption{Lighting: FT, \aldi and the replay arm as a function of the budget $N$ (mean over seeds, 95\% CI bands). The open squares and triangles are the matched-passes experiment at $N = 1{,}000$ (3,000 updates).}
+\label{fig:rq5-lighting}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Gain over the source model (mAP $-$ zero-shot), mean of 3 seeds, for FT, replay and \aldi.}
+\label{tab:vssource}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc>{\raggedright\arraybackslash}p{1.2in}@{}}
+\toprule
+Shift & $N$ & FT & replay & \aldi & replay / \aldi (95\% CI) \\
+\midrule
+lighting & 10 & $-$0.061 & 0.000 & +0.009 & 0.05 ($-$0.09 to 0.21) \\
+ & 100 & +0.001 & +0.014 & +0.016 & 0.87 (0.80--0.91) \\
+weather & 10 & $-$0.054 & 0.000 & +0.003 & undetermined (908/1,000) \\
+ & 100 & $-$0.007 & +0.006 & +0.007 & 0.80 (0.57--1.07); 29/1,000 undetermined \\
+compound & 10 & $-$0.050 & +0.001 & +0.011 & 0.07 ($-$0.22 to 0.29) \\
+ & 100 & +0.003 & +0.015 & +0.019 & 0.80 (0.72--0.88) \\
+\bottomrule
+\end{tabular}
+\tabnote{\ateach, $N = 10$: replay $-0.0005$ to $-0.0009$ (every CI contains 0); adapt +0.008 / +0.003 / +0.010 (lighting / weather / compound). \ateach, $N = 100$: replay +0.012 and +0.014 on lighting and compound, with ratios of 0.78 (0.74--0.83) and 0.77 (0.72--0.84); the weather ratio is not quoted (58 of 1,000 resamples undetermined).}
+\end{table}
+
+\textbf{Against the source model} (Table~\ref{tab:vssource}). At $N = 10$ the large advantage over FT is damage that FT does to itself, not adaptation: FT with 10 images and 500 updates leaves the model 0.05--0.06 AP below the source model. Against the source model, replay gains nothing and \aldi gains only +0.003 to +0.011 AP, no more than with no labels at all (+0.006 to +0.011 at $N = 0$); \ateach reads the same. At $N = 100$ both reference points give the same conclusion: FT is roughly level with the source model on lighting and compound, and replay reproduces 76--90\% of the advantage over FT and 80--87\% of the gain over the source model. On weather, FT is still 0.007 AP below the source model (CI $-0.012$ to $-0.002$), so part of the advantage there is still FT's damage.
+
+\begin{table}[t]
+\centering
+\caption{$N = 1{,}000$ with matched labeled target-image passes (3,000 updates, 3 seeds; 95\% CI below each difference).}
+\label{tab:matched}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc>{\raggedright\arraybackslash}p{0.85in}@{}}
+\toprule
+Shift & \aldi $-$ FT & replay $-$ FT & Verdict \\
+\midrule
+lighting & $-$0.0076 & $-$0.0064 & ``FT leads'' stands \\
+ & ($-$0.0091, $-$0.0058) & ($-$0.0077, $-$0.0049) & \\
+weather & $-$0.0021 & $-$0.0015 & withdrawn: no meaningful difference \\
+ & ($-$0.0038, +0.0002) & ($-$0.0034, +0.0006) & \\
+compound & $-$0.0074 & $-$0.0058 & ``FT leads'' stands \\
+ & ($-$0.0097, $-$0.0047) & ($-$0.0082, $-$0.0035) & \\
+\bottomrule
+\end{tabular}
+\tabnote{Rule recorded before scoring: ``FT leads'' stands when the difference is $\leq -0.005$ with the upper CI bound below 0. With the original 2,000 updates, \aldi $-$ FT was $-$0.0111 / $-$0.0032 / $-$0.0117.}
+\end{table}
+
+\textbf{Matched passes at $N = 1{,}000$} (Table~\ref{tab:matched}). With labeled target-image passes matched, FT still leads \aldi on lighting and compound; on weather no meaningful difference remains. Replay trails FT by almost the same amount, so the deficit is not caused by distillation, which contributes nothing to reliable mAP at this budget. One caveat: the matching equalizes the passes that the student sees, but the scored model is the EMA teacher, in which the source-model initialization still carries a weight of $0.9996^{3000} \approx 0.30$. This lag is an alternative explanation for the remaining deficit. No \ateach run exists at $N \geq 1{,}000$.
+
+\textbf{What adaptation is worth.} Without labels, \aldi equals what FT reaches with about 150--350 labeled images under this schedule. Weather shows the same decomposition as the other two shifts: it is a third replication of the decomposition, not a third threshold measurement.
+
+\section{Target Accuracy versus Source Retention}\label{sec:retention}
+
+A second axis, source retention, changes the picture at large budgets only. At $N = 10$ and $N = 100$, \aldi and its replay arm dominate FT in all three shifts; at $N = 1{,}000$ the comparison is a trade-off (Table~\ref{tab:retention}, Fig.~\ref{fig:retention-lighting}). Every reading in this section is descriptive.
+
+\begin{table}[t]
+\centering
+\caption{Paired comparison with FT at the same $N$: difference in target reliable mAP ($\Delta$T) and in source retention ($\Delta$R). Descriptive.}
+\label{tab:retention}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccccl@{}}
+\toprule
+ & & \multicolumn{2}{c}{\aldi $-$ FT} & \multicolumn{2}{c}{replay $-$ FT} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Shift & $N$ & $\Delta$T & $\Delta$R & $\Delta$T & $\Delta$R & Verdict (both) \\
+\midrule
+lighting & 10 & +0.070 & +0.150 & +0.062 & +0.151 & dominates \\
+ & 100 & +0.015 & +0.051 & +0.013 & +0.054 & dominates \\
+ & 1,000 & $-$0.011 & +0.033 & $-$0.010 & +0.039 & trade-off \\
+weather & 10 & +0.057 & +0.162 & +0.054 & +0.160 & dominates \\
+ & 100 & +0.014 & +0.049 & +0.012 & +0.052 & dominates \\
+ & 1,000 & $-$0.003 & +0.018 & $-$0.003 & +0.026 & trade-off \\
+compound & 10 & +0.061 & +0.150 & +0.051 & +0.151 & dominates \\
+ & 100 & +0.016 & +0.058 & +0.012 & +0.062 & dominates \\
+ & 1,000 & $-$0.012 & +0.042 & $-$0.012 & +0.050 & trade-off \\
+\bottomrule
+\end{tabular}
+\tabnote{3 seeds, original number of updates; replay at $N = 1{,}000$ is seed 0 only, and its CIs reflect test-image noise only. In every row the 95\% CIs of both differences exclude 0.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{retention_lighting.png}
+\caption{Lighting: source retention against target recovery (reference: 3-epoch full-pool FT). Seed means; the number next to a point is $N$; the star is the source model. Open markers are the 12-epoch full-pool FT and the matched-passes arms at $N = 1{,}000$ (3,000 updates). Circled points form the descriptive Pareto front.}
+\label{fig:retention-lighting}
+\end{figure}
+
+\textbf{The dominance at $N = 10$ is mostly the collapse of FT.} FT with 10 images is below the source model on both axes (recovery $-1.17$ to $-3.51$, retention about 0.84). \aldi and replay avoid that collapse and stay within about 0.01 of full retention at every budget up to $N = 1{,}000$.
+
+\textbf{At $N = 1{,}000$ it is a trade-off.} FT is higher on the target by 0.003 to 0.012 AP; \aldi and replay retain more of the source, by 0.018 to 0.050. With matched passes, lighting and compound stay a trade-off (FT 0.006--0.008 AP higher on the target, 0.025--0.045 lower in retention), and weather has no clear order: the CI of its target difference contains 0 for both arms.
+
+\textbf{The retention advantage is source rehearsal, not adaptation.} Replay retains at least as well as \aldi: within 0.002 at $N = 10$ and higher at $N = 100$ and $N = 1{,}000$, also with matched passes (0.999--1.002 for replay against 0.988--0.993 for \aldi). The retention axis therefore measures each training recipe as it was run. It does not say where FT with source rehearsal would lie, and retention was not analysed in this way for \ateach.
+
+\textbf{Training FT longer buys target accuracy with source accuracy.} The 12-epoch full-pool FT has the highest target score on lighting (recovery 1.06, CI 1.03--1.08) and the lowest retention there (0.875, against 0.924 for 3 epochs); on compound it is level on the target and retains less (0.905 against 0.947).
+
+\section{Data-Efficiency Curves and Thresholds}\label{sec:curves}
+
+The curves are context, and the thresholds are secondary, practical results. Under the fixed schedule, FT is worse than zero-shot for $N \leq 50$, breaks even at about 100 labeled images on lighting and compound and at 250 on weather, and reaches 75\% recovery at 5,000 images on lighting and 1,000 on compound (Table~\ref{tab:thr}, Fig.~\ref{fig:rec-lighting}).
+
+\textbf{Zero-shot drop.} Compound costs the source model the most (0.123 AP, CI 0.112--0.133), lighting slightly less (0.098, CI 0.092--0.106), and weather little (0.022, CI 0.012--0.032; 6.5\%).
+
+\textbf{FT below zero-shot.} Recovery against the 3-epoch ceiling is $-1.17$ / $-3.51$ / $-1.33$ at $N = 10$ (lighting / weather / compound) and stays negative up to $N = 50$ in all three shifts, and at $N = 100$ for weather. The cause is the fixed schedule: 10 images receive 500 updates. Above $N = 100$ recovery rises steadily with $\ln N$, to 0.55 / 0.77 / 0.87 at $N = 1{,}000$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{recovery_lighting.png}
+\caption{Lighting: recovery against the 3-epoch ceiling (mean of 3 seeds), for reliable mAP and for each class; the gray band is the 95\% CI of reliable mAP. The two dotted lines mark the 0.75 and 0.90 levels.}
+\label{fig:rec-lighting}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Thresholds \NBE, \Nsf, \Nnf against the two ceilings (reliable mAP, full pool; CI range in parentheses).}
+\label{tab:thr}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{1.15in}@{}}
+\toprule
+Shift & & 3-epoch ceiling & 12-epoch ceiling \\
+\midrule
+lighting & \NBE & 100 (100--250) & 100 (100--250) \\
+         & \Nsf & 5,000 (5,000) & 5,000 (5,000--10,000) \\
+         & \Nnf & 10,000 (10,000--full pool) & full pool, 18,015 \\
+compound & \NBE & 100 (100--250) & 100 \\
+         & \Nsf & 1,000 (1,000) & 1,000 \\
+         & \Nnf & not determined within the pool ($>1{,}000$) & 1,738 (1,000--1,738) \\
+weather  & \NBE & 250 (250) & not determined \\
+         & \Nsf & 1,000 (1,000--full pool) & not determined \\
+         & \Nnf & not determined within the pool ($>1{,}000$) & not determined \\
+\bottomrule
+\end{tabular}
+\tabnote{With the 12-epoch ceiling, the ``full pool'' rung is the 3-epoch full-pool run, a real measurement. Each threshold is specific to the schedule $S = 500$, $E = 3$; it is not a property of the data alone. Weather against the 12-epoch ceiling: the denominator is 0.011 AP and 339 of 1,000 bootstrap resamples are undetermined.}
+\end{table}
+
+\textbf{Two ceilings, side by side.} The 12-epoch ceiling is not materially higher than the 3-epoch ceiling, where ``materially'' was fixed before scoring as a paired difference $\geq 0.005$ AP with the lower CI bound above 0. The differences are $+0.0029$ ($+0.0014$, $+0.0041$) on lighting, $-0.0045$ ($-0.0067$, $-0.0025$) on weather and $+0.0005$ ($-0.0021$, $+0.0037$) on compound. This rules out undertraining only within the range of 3 to 12 epochs at the locked LR. Both ceilings are reported; neither is chosen as better. Because the large rungs are trained for 3 epochs, thresholds against the 12-epoch ceiling are upper bounds there.
+
+\textbf{Weather.} The shift leaves little to recover: the recovery denominator is 0.015 AP against the 3-epoch ceiling and 0.011 AP against the 12-epoch ceiling, where 339 of the 1,000 bootstrap resamples are undetermined. The weather thresholds against the 12-epoch ceiling are therefore not determined. In raw AP, FT on weather is $-0.0065$ ($-0.0118$, $-0.0017$) against zero-shot at $N = 100$ and $+0.0118$ ($+0.0088$, $+0.0142$) at $N = 1{,}000$.
+
+\textbf{Same pool size (RQ4).} Given the same pool of 1,738 images, the three shifts recover at nearly the same rate: recovery at $N = 1{,}000$ is 0.85 / 0.82 / 0.87 (lighting / weather / compound), and all three have $\Nsf = 1{,}000$. The differences between shifts in Table~\ref{tab:thr} therefore come mainly from the magnitude of the ceiling and the pool size, not from the speed of learning.
+
+\textbf{COCO initialization.} FT from the COCO weights instead of the source model is still below zero-shot with 1,000 labeled target images in all three shifts: every budget here is a budget on top of a source model.
+
+\section{What the Curves Depend On}\label{sec:drivers}
+
+Two descriptive analyses of the existing FT scores ask what the curves depend on. Neither gives a firm answer.
+
+\subsection{Labeled Instances versus Images}\label{sec:instances}
+
+No instance effect is detected at a fixed image step, with low sensitivity. Label density differs between pools: 0.68 pedestrians per image on lighting against 1.34 on source. The observations are 275 of the 276 per-class steps between adjacent rungs of one sampling seed (one has zero instances). Nested subsets tie the instance step to the image step, so pooled regressions are confounded with the position on the ladder; the primary reading is the \emph{within} specification, which keeps only the differences between seeds at the same image step. Its coefficient is $+0.0055$ AP per unit of $\Delta\ln(\text{instances})$, CI $-0.0017$ to $+0.0143$. The upper bound still allows about $+0.010$ AP for a doubling of the instances of a class, so a density effect is not excluded.
+
+Pedestrian on lighting has a recovery of 0.46 at $N = 1{,}000$ against the 3-epoch full-pool ceiling. Against the matched-pool ceiling (1,738 images) the same runs reach 0.75 (0.56, 1.03): most of the difference in level comes from the lighting ceiling being trained on a pool about ten times larger. This comparison explains the level of the figure, not what is left, and does not test instance density. Weather pedestrian (1.64 instances per image) is at 0.85 (0.62, 1.07); the difference points in the direction of the density hypothesis, but the CIs overlap, so it supports no conclusion. \textbf{The data neither show nor exclude that thresholds counted in images are an artefact of the label density of BDD100K.}
+
+\subsection{Spread over Sampling Seeds}\label{sec:seedspread}
+
+Among random subsets, no spread clearly above training noise remains at large $N$. If the standard deviation (SD) of reliable mAP over the 3 sampling seeds falls as $N^{-1/2}$, the result behaves like an average over independently drawn images. Table~\ref{tab:sdslope} gives the slope of $\ln \mathrm{SD}$ on $\ln N$ after removing the finite-pool factor, so that random sampling gives exactly $-1/2$. Training noise, from the 2 seeds of each 3-epoch full-pool run, is 0.3 (0.2, 1.2) $\times 10^{-3}$ AP when pooled.
+
+\begin{table}[t]
+\centering
+\caption{Finite-pool-corrected slope of $\ln \mathrm{SD}$ on $\ln N$ for reliable mAP (95\% CI).}
+\label{tab:sdslope}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Shift & Rungs & Slope & Covers $-1/2$ & Below 0 \\
+\midrule
+compound & 7  & $-$0.65 ($-$0.96, $-$0.34) & yes & yes \\
+weather  & 7  & $-$0.87 ($-$1.18, $-$0.56) & no (steeper) & yes \\
+lighting & 10 & $-$0.14 ($-$0.33, $+$0.04) & no & no \\
+\bottomrule
+\end{tabular}
+\tabnote{The rungs of one seed are nested, so the intervals are approximate (coverage about 89\% on synthetic nested data).}
+\end{table}
+
+Compound is consistent with $-1/2$ and weather is steeper; in both, the spread left at $N = 1{,}000$ ($0.2 \times 10^{-3}$ AP) is at the level of the measured training noise. Lighting is nearly flat, but at a very low level from the first rung ($1.2 \times 10^{-3}$ AP at $N = 10$). A variance model with a floor finds no shift whose floor is clearly above training noise: the lighting floor, 1.5 (0.9, 2.0) $\times 10^{-3}$ AP, overlaps the upper noise bound.
+
+Two caveats bound this reading. The SD over random subsets does not bound what active selection can reach; a direct answer needs a run with active selection. And training noise is assumed not to depend on $N$, which is untested: it is measured at the full pool only and may be much larger at the small rungs, so at $N = 10$ the choice of images cannot be separated from training noise.
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+The advantage of DAOD over FT also measures the weakness of the FT baseline, which carries the argument of ALDI~\cite{kay2024aldi} to the setting with target labels.
+
+\textbf{Practical implications,} within the scope of this configuration:
+\begin{itemize}
+\item Below about 100 labeled images, FT with a fixed schedule is not advisable: it can leave the model worse than no fine-tuning, on the target and on the source. The cheap part of the DAOD recipe (source-image mixing, strong augmentation, EMA) already gives most of the benefit.
+\item From about 1,000 labeled images on, the choice is a trade-off: FT matches or beats \aldi on the target, and the replay recipe keeps the source accuracy almost intact without any unlabeled target data.
+\item Longer fine-tuning buys target accuracy with source accuracy.
+\end{itemize}
+
+\textbf{Limitations.}
+\begin{enumerate}
+\item \emph{Two methods, both reimplemented and both mean-teacher.} Their gain without labels is small ($+0.005$ to $+0.012$ AP). The discriminator of \ateach did not train, so no method with active feature alignment has been tested, and the two controls are not independent. \ateach was run only at $N = 0$, 10 and 100.
+\item \emph{One detector, one schedule.} Every threshold is specific to $S = 500$, $E = 3$, and $E = 3$ was chosen by a margin of 0.0001 AP. The small-$N$ advantage depends on this schedule: an FT whose number of updates scales with $N$ has not been run. The ceilings are ceilings of this schedule too: twelve epochs are still much shorter than the standard 1$\times$ schedule.
+\item \emph{Matched passes only at $N = 1{,}000$,} and only for the student; the lag of the EMA teacher has not been separated out.
+\item \emph{Weather} has a denominator close to the minimum; its thresholds against the 12-epoch ceiling are not determined.
+\item \emph{Some rules were set after results had been seen} (Section~\ref{sec:rules}), and some entries rest on one seed (replay at $N = 1{,}000$ with the original number of updates; the no-discriminator arm).
+\item \emph{The three descriptive analyses are weak tests.} The instance regression has low sensitivity; the seed-spread analysis has 3 seeds per SD and no run with active selection; retention is that of each recipe as run and was not analysed for \ateach.
+\item \emph{Data.} The labels are the 2018 BDD100K release, since replaced by \texttt{det\_20}; near-duplicates between splits were not checked.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+At $N = 10$ and $N = 100$ labeled target images, a control arm without adaptation reproduces 76--94\% of \aldi's advantage over fine-tuning in all three shifts. Adaptive Teacher repeats the result with its own control arm (72--94\%), with the caveats that its feature alignment was not active and that its control is not independent of the first. At $N = 10$ the advantage is mostly avoided overfitting; at $N = 100$ the conclusion holds against both FT and the source model.
+
+At $N = 1{,}000$, with labeled image passes matched, fine-tuning leads \aldi on lighting and compound, while \aldi and its replay arm keep almost all of the source accuracy; that retention is source rehearsal, which the control arm has as well. A method with active feature alignment and a run with active selection are the two tests that would most directly extend this study.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

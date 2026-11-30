@@ -65,9 +65,10 @@ Paper được cấu trúc và viết lại thành một nghiên cứu liền m�
 - **Mục mới về đánh đổi target–source**, gộp phần source forgetting cũ.
 - **Mục mới về những gì đường cong phụ thuộc vào:** số instance có nhãn và việc chọn subset.
 - Đường cong hiệu quả dữ liệu và các ngưỡng giữ vai trò bối cảnh và kết quả thứ cấp như thầy đã góp ý.
+- Paper có hai bản theo template IEEE: bản đầy đủ (mọi bảng và khoảng tin cậy) và bản rút gọn 8 trang.
 
 ## 4. Nhóm em xin ý kiến thầy
 
 1. Với việc alignment của AT không có hiệu lực, cách phát biểu "hai phương pháp mean-teacher đã thử" đã đủ thận trọng chưa, hay nên chạy thêm một cấu hình có alignment hoạt động?
 2. Có nên chạy một thí nghiệm active selection nhỏ (ví dụ ở compound và weather, N = 10 đến 100) để trả lời trực tiếp câu hỏi về active learning không?
-3. Paper dài thêm đáng kể; nếu phải cắt, nhóm em dự định chuyển phần fit log-linear và bảng weather theo AP thô xuống phụ lục. Thầy thấy có hợp lý không?
+3. Bản 8 trang giữ kết quả chính trên hai phương pháp và mục đánh đổi target–source ở thân bài, còn đường cong, ngưỡng và hai phân tích mô tả chỉ được tóm tắt. Thầy thấy cách phân bổ này có hợp lý không?

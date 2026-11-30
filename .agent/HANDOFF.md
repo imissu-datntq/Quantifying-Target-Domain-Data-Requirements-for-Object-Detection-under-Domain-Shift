@@ -7,6 +7,8 @@ Updated 2026-11-23, Asia/Saigon.
 - **Paper (`docs/overleaf/`) rewritten as one study:** main result on two methods (ALDI++, Adaptive Teacher), new Section VI (target accuracy versus source retention, absorbs source forgetting), new Section IX (labeled instances, seed spread), eleven figures. Written by five parallel writers and checked by four reviewers (numbers old and new, claims, LaTeX); all 14 corrections applied. **Not compiled:** no TeX on this machine; build on Overleaf (`docs/overleaf_ieee.zip`, gitignored, rebuilt).
 - **Sources on `main`:** `docs/results_direction1_vi.md` (from `alt-1`) and `docs/results_direction2_vi.md` (from `alt-2`). Tables and code of the two directions stay on their branches; neither branch is merged.
 - **Report for the lecturer:** `docs/lecturer_update_2026-11-30_vi.md` (draft; its three questions in section 4 are proposals, not team decisions).
+- **Two versions (2026-11-30):** `docs/overleaf/` is the full paper; `docs/overleaf_8p/` is the 8-page IEEE version (one `main.tex`, 7 tables, 3 figures, about 4,400 words; written and reviewed from the full paper). Zips `docs/overleaf_ieee.zip` and `docs/overleaf_ieee_8p.zip` are gitignored.
+- **Lecturer report as Word:** `docs/bao_cao_hai_huong_bo_sung_2026-11-30.docx`, built with pandoc from `docs/lecturer_update_2026-11-30_vi.md`.
 - **Open:** compile and check page count; ALDI stays cited as arXiv; arXiv:2606.30795 not read, not cited.
 
 ## 2026-11-23 (evening): English IEEE paper for Overleaf ready, not committed (latest)
