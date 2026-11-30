@@ -1,14 +1,14 @@
 % ===========================================================================
-% Section 3: Data and evaluation protocol; Section 4: Method
+% Data and evaluation protocol; Method
 % ===========================================================================
 
 \section{Data and Evaluation Protocol}\label{sec:data}
 
 \subsection{Split and Domains}\label{sec:split}
 
-The original BDD100K train folder has 69,863 images with detection labels. They were split once, with seed 20260916, into 55,000 train images and 14,863 held-out test images, stratified jointly by time of day, weather and scene type. The official validation set (val, 10,000 images) is kept unchanged. The public 20,000-image test set has no detection labels and is therefore not used. The membership of each split is frozen by manifests and SHA256 hashes. No image is shared between splits, either by file name or by content.
+The source domain is daytime with clear weather. The three target domains form a $2\times2$ design over time of day and weather (Table~\ref{tab:domains}): lighting changes only the illumination, weather changes only the weather, and compound changes both. We call each source-to-target pair a \emph{shift}.
 
-The source domain is daytime with clear weather. The three target domains form a $2\times2$ design over time of day and weather (Table~\ref{tab:domains}): lighting changes only the illumination, weather changes only the weather, and compound changes both.
+The original BDD100K train folder (Yu et al.~\cite{yu2020bdd100k}) has 69,863 images with detection labels. They were split once, with seed 20260916, into 55,000 train images and 14,863 held-out test images, stratified jointly by time of day, weather and scene type. The official validation set (val, 10,000 images) is kept unchanged. The public 20,000-image test set has no detection labels and is not used. The membership of each split is frozen by manifests and SHA256 hashes. No image is shared between splits, either by file name or by content.
 
 \begin{table}[t]
 \centering
@@ -28,15 +28,15 @@ compound & night, rainy   & 1,738  & 756 (470 test + 286 val) & none \\
 \end{tabular}
 \end{table}
 
-The val images of weather and compound were moved into the final test set, because the original test sets of these two domains (537 and 470 images) were below the minimum of 600 images. As a consequence, weather and compound have \textbf{no val set for selection}; every target-domain run keeps the final update of a fixed schedule instead of selecting a checkpoint.
+The val images of weather and compound were moved into the final test set, because the original test sets of these two domains (537 and 470 images) were below the minimum of 600 images. Weather and compound therefore have \textbf{no val set for selection}. For this reason every target-domain run keeps the final update of a fixed schedule instead of selecting a checkpoint.
 
 \subsection{Labels}\label{sec:labels}
 
-The labels are the 2018 BDD100K detection release, obtained through the \texttt{solesensei\_bdd100k} mirror on Kaggle; every image and label file matches the mirror in size and CRC32. The 2018 release has been superseded by the Detection 2020 labels (\texttt{det\_20}). Keeping the 2018 release is a recorded decision, and it is stated among the limitations (Section~\ref{sec:limitations}). The legacy class names (person, bike, motor) are mapped to the canonical names.
+The labels are the 2018 BDD100K detection release, obtained through the \texttt{solesensei\_bdd100k} mirror on Kaggle; every image and label file matches the mirror in size and CRC32. The 2018 release has been superseded by the Detection 2020 labels (\texttt{det\_20}). Keeping the 2018 release is a recorded decision and is listed among the limitations (Section~\ref{sec:limitations}). The legacy class names (person, bike, motor) are mapped to the canonical names.
 
 \subsection{Zero-Shot Gate}\label{sec:gate}
 
-Before any ladder was run, the zero-shot gap of each shift was measured with the source model: source val versus the target domain's train pool, which the model had never seen, so no test label was read. A shift whose 95\% CI does not exceed 0.01 AP is flagged. All three shifts pass the gate (Table~\ref{tab:gate}).
+All three shifts are large enough to study (Table~\ref{tab:gate}). Before any ladder was run, the zero-shot gap of each shift was measured with the source model: its score on source val minus its score on the target domain's train pool, which the model had never seen, so no test label was read. A shift is flagged when the 95\% confidence interval (CI) of its gap does not exceed 0.01 AP. None is flagged.
 
 \begin{table}[t]
 \centering
@@ -55,11 +55,11 @@ compound & 0.129 & 0.121--0.139 \\
 \end{tabular}
 \end{table}
 
-Weather passes the gate, but with the smallest gap. Every weather result is therefore reported with its CI and the raw change in AP.
+Weather passes with the smallest gap. Every weather result is therefore reported with its CI and the raw change in AP.
 
 \subsection{Test-Label Access}\label{sec:testaccess}
 
-No run reads test labels during training; the manifest of each run records this. After a group of runs has finished, all of the group's prediction files are frozen in a plan (with the hash of every file and every checkpoint), and that plan is then scored exactly once. There are four plans (Table~\ref{tab:plans}).
+No run reads test labels during training; the manifest of each run records this. After a group of runs has finished, all of its prediction files are frozen in a plan (with the hash of every file and every checkpoint), and the plan is then scored exactly once. There are four plans (Table~\ref{tab:plans}).
 
 \begin{table}[t]
 \centering
@@ -81,52 +81,55 @@ second method & Adaptive Teacher: adapt, replay and no-discriminator arms & 49 &
 
 All four plans use the same 1,000 test-image resamples (seed 20261030), so every comparison between arms is paired on the same resamples.
 
+The analyses of source retention (Section~\ref{sec:retention}) and of labeled instances and seed spread (Section~\ref{sec:drivers}) add no plan. They read only the scored outputs of the first three plans and the annotations of the train split: nothing was scored again and no test label was opened.
+
 \section{Method}\label{sec:method}
 
 \subsection{Detector and Source Model}\label{sec:detector}
 
-The detector is Faster R-CNN with a ResNet-50 FPN backbone (Lin et al.~\cite{lin2017fpn}; the torchvision implementation), initialized from COCO (Lin et al.~\cite{lin2014coco}) and run at the native resolution of $1280\times720$ (\texttt{min\_size=720}, \texttt{max\_size=1280}). This architecture was chosen because of RQ5: almost every public DAOD implementation targets Faster R-CNN, so choosing it keeps a comparison with an adaptation method feasible.
+The detector is Faster R-CNN with a ResNet-50 FPN backbone (Lin et al.~\cite{lin2017fpn}; the torchvision implementation), initialized from COCO (Lin et al.~\cite{lin2014coco}) and run at the native resolution of $1280\times720$ (\texttt{min\_size=720}, \texttt{max\_size=1280}). This architecture was chosen for the comparison with adaptation methods: almost every public implementation of domain adaptive object detection (DAOD) targets Faster R-CNN.
 
-The source model is trained once on the 9,804 source images: 12 epochs, batch 4, automatic mixed precision (AMP), learning rate (LR) 0.005, a warmup of 500 updates, 29,412 updates in total (about 118,000 image passes). The checkpoint is selected on source val only; the selected checkpoint is the final update, with a reliable mAP$_{50:95}$ of 0.352 on source val and 0.342 on source test. Every target-domain arm is initialized from this same checkpoint.
+The \emph{source model} is trained once on the 9,804 source images: 12 epochs, batch 4, automatic mixed precision (AMP), learning rate (LR) 0.005, a warmup of 500 updates, 29,412 updates in total (about 118,000 image passes). The checkpoint is selected on source val only; the selected checkpoint is the final update. Its score on the primary metric (reliable mAP, Section~\ref{sec:metrics}) is 0.352 on source val and 0.342 on source test. Every target-domain arm is initialized from this checkpoint.
 
 \subsection{Fine-Tuning Schedule}\label{sec:schedule}
 
-Every target-domain fine-tuning run (the budget rungs, the ceilings, the controls) uses one shared rule: train for $\max(S \text{ updates}, E \text{ epochs})$ on the $N$ sampled images, then keep the final update. The fixed settings are batch 2, SGD with momentum 0.9, weight decay $5\cdot10^{-4}$, LR $10^{-3}$, a warmup of 50 updates followed by cosine decay to 1\% of the LR, gradient clipping at 10, and AMP.
+Every fine-tuning (FT) run on a target domain (the budget rungs, the ceilings, the controls) follows one rule: train for $\max(S \text{ updates}, E \text{ epochs})$ on the $N$ sampled images, then keep the final update. The fixed settings are batch 2, SGD with momentum 0.9, weight decay $5\cdot10^{-4}$, LR $10^{-3}$, a warmup of 50 updates followed by cosine decay to 1\% of the LR, gradient clipping at 10, and AMP.
 
-The values of $S$ and $E$ were fixed by a pilot on lighting val only, under a rule written before the pilot ran: take the largest $S$ and the smallest $E$ that lie within $\delta = 0.005$ AP of the best configuration. The result is \textbf{\boldmath $S = 500$, $E = 3$}. The value $E = 3$ was chosen by a very thin margin: $E = 2$ trails $E = 5$ by exactly 0.00511 AP, that is, it lies outside $\delta$ by only 0.0001. Consequences of the rule:
+The values \textbf{\boldmath $S = 500$, $E = 3$} were fixed by a pilot on lighting val only, under a rule written before the pilot ran: take the largest $S$ and the smallest $E$ that lie within $\delta = 0.005$ AP of the best configuration. The value $E = 3$ was chosen by a very thin margin: $E = 2$ trails $E = 5$ by exactly 0.00511 AP, that is, it lies outside $\delta$ by only 0.0001. Consequences of the rule:
 \begin{itemize}
 \item $N \leq 333$ receives 500 updates; for $N = 10$ this is equivalent to about 100 epochs.
 \item $N \geq 500$ receives $1.5\cdot N$ updates (3 epochs at batch 2).
-\item The pilot already indicated that at $N = 10$, fine-tuning makes the model 0.05--0.06 AP worse than the source model. This is recorded as a result, not as a reason to retune the schedule.
+\item The pilot already indicated that at $N = 10$, FT makes the model 0.05--0.06 AP worse than the source model. This is recorded as a result, not as a reason to retune the schedule.
 \end{itemize}
 
 \subsection{Budget Ladder, Ceilings and Controls}\label{sec:ladder}
 
+The \emph{labeled budget} $N$ is the number of labeled target images a run trains on.
 \begin{itemize}
 \item \textbf{Ladder:} $N = 10$, 25, 50, 100, 250, 500, 1,000 and the full pool; lighting additionally has 2,000, 5,000 and 10,000. Every rung below the full pool has 3 sampling seeds (0, 1, 2), nested by seed: for the same seed, the $N = 25$ sample contains the $N = 10$ sample.
-\item \textbf{3-epoch ceiling:} fine-tuning on the full pool under exactly the schedule above, 2 seeds. This is the top rung of the ladder.
-\item \textbf{12-epoch ceiling} (added in response to the review): full pool, 12 epochs (the same number of epochs as the source model), 2 seeds, every other setting unchanged. On lighting it is 108,096 updates, about 216,000 image passes, compared with about 54,000 for the 3-epoch ceiling.
-\item \textbf{Matched pool of 1,738 images} (for RQ4): the lighting and weather ceilings are recomputed at the pool size of compound, for both the 3-epoch and the 12-epoch ceiling, 2 seeds.
+\item \textbf{3-epoch ceiling:} FT on the full pool under exactly the schedule above, 2 seeds. This is the top rung of the ladder.
+\item \textbf{12-epoch ceiling:} full pool, 12 epochs (the same number of epochs as the source model), 2 seeds, every other setting unchanged. It was added after the ladder had been scored (Section~\ref{sec:rules}). On lighting it is 108,096 updates, about 216,000 image passes, compared with about 54,000 for the 3-epoch ceiling.
+\item \textbf{Matched pool of 1,738 images:} for comparisons across shifts (Section~\ref{sec:rq4}), the lighting and weather ceilings are recomputed at the pool size of compound, for both the 3-epoch and the 12-epoch ceiling, 2 seeds.
 \item \textbf{COCO-initialization control:} at $N = 100$ and $N = 1{,}000$, the same run but initialized from the COCO weights instead of the source model, seed 0.
 \end{itemize}
 
 \subsection{Metric, Recovery and Thresholds}\label{sec:metrics}
 
-\textbf{The primary metric} is mAP$_{50:95}$ averaged over a class roster that is fixed for every domain: pedestrian, car, traffic light, traffic sign (called \emph{reliable mAP}). These are the four classes with the most instances in all four domains; the metric is undefined if a class is missing. The 10-class mean is a sensitivity analysis. Every score goes through a single evaluation path (pycocotools).
+\textbf{The primary metric} is mAP$_{50:95}$ averaged over a class roster that is fixed for every domain: pedestrian, car, traffic light, traffic sign. We call it \emph{reliable mAP}. These are the four classes with the most instances in all four domains; the metric is undefined if a class is missing. The 10-class mean is a sensitivity analysis. Every score goes through a single evaluation path (pycocotools).
 
 \textbf{Drop} is defined as
 \begin{equation}
 \mathrm{Drop} = \mAPsrc - \mAPzero,
 \label{eq:drop}
 \end{equation}
-where \mAPsrc is the score of the source model on source test and \mAPzero is the score of the source model on the target domain's test set (zero-shot).
+where \mAPsrc is the score of the source model on source test and \mAPzero is the score of the source model on the target domain's test set (\emph{zero-shot}).
 
 \textbf{Recovery(\boldmath$N$)} is defined as
 \begin{equation}
 \mathrm{Recovery}(N) = \frac{\mathrm{mAP}(N) - \mAPzero}{\mAPc - \mAPzero},
 \label{eq:recovery}
 \end{equation}
-where \mAPc is the target-domain ceiling, not \mAPsrc. A target domain can be intrinsically harder than the source domain (night is harder than day), so normalizing by \mAPsrc would mix the domain gap with intrinsic difficulty. Recovery is not clipped: a negative value means that fine-tuning is worse than zero-shot. The minimum denominator is 0.01 AP; when more than 5\% of the bootstrap resamples have a denominator below this level, recovery and the thresholds are recorded as \emph{undetermined}, together with the number of such resamples.
+where \mAPc is the target-domain ceiling, not \mAPsrc. A target domain can be intrinsically harder than the source domain (night is harder than day), so normalizing by \mAPsrc would mix the domain gap with intrinsic difficulty. Recovery is computed against the 3-epoch and the 12-epoch ceiling, and the two are reported side by side. Recovery is not clipped: a negative value means that the model is worse than zero-shot. The minimum denominator is 0.01 AP; when more than 5\% of the bootstrap resamples have a denominator below this level, recovery and the thresholds are recorded as \emph{undetermined}, together with the number of such resamples.
 
 \textbf{Thresholds} are defined in a sustained sense on the recovery curve averaged over seeds:
 \begin{itemize}
@@ -137,7 +140,7 @@ where \mAPc is the target-domain ceiling, not \mAPsrc. A target domain can be in
 
 \textbf{Uncertainty} is estimated with a hierarchical bootstrap: test images are resampled (1,000 times, seed 20261030) and sampling seeds are resampled; the seed-to-seed variation of the ceiling is also propagated into the denominator. The interval of each threshold is taken from the 95\% CI band of the recovery curve.
 
-\textbf{The RQ1 interaction} is $\mathrm{Drop}(\text{compound}) - \mathrm{Drop}(\text{lighting}) - \mathrm{Drop}(\text{weather})$. Besides the CI, we report the minimum detectable interaction, $(z_{0.975} + z_{0.80})\cdot\mathrm{SE}$ (SE is the bootstrap standard deviation), both in AP and as a fraction of the weather effect.
+\textbf{The interaction} of the two shift factors is $\mathrm{Drop}(\text{compound}) - \mathrm{Drop}(\text{lighting}) - \mathrm{Drop}(\text{weather})$. Besides the CI, we report the minimum detectable interaction, $(z_{0.975} + z_{0.80})\cdot\mathrm{SE}$ (SE is the bootstrap standard deviation), both in AP and as a fraction of the weather effect.
 
 \textbf{The log-linear fit},
 \begin{equation}
@@ -148,13 +151,15 @@ is used only for interpolation. The fit region runs from the first rung whose lo
 
 \subsection{\texorpdfstring{\aldi}{ALDI++} and the Replay Control Arm}\label{sec:aldi}
 
+The first adaptation method is \aldi, used with labeled target images added. Its control, the \emph{replay} arm, is the same training recipe without the adaptation (Table~\ref{tab:arms}).
+
 \aldi was reimplemented in torchvision from the paper and the published configuration files (the original code repository has no license, so its code was not copied). The configuration follows \aldi: an EMA teacher; labeled images receive strong augmentation and random erasing; on unlabeled images, the student receives strong augmentation plus MIC-style block masking (ratio 0.5, 32 px blocks), and the teacher receives a weakly augmented version; soft distillation on all four outputs (classification and regression of the ROI head, objectness and regression of the RPN); hard pseudo-labels (threshold 0.8) used only for anchor and proposal sampling; no feature alignment; the scored model is the EMA teacher.
 
 \textbf{Differences from the original \aldi:} fixed $1280\times720$ images (no multi-scale training); no separate burn-in stage, because every arm is initialized from the same source model as FT; a small batch, 2 labeled and 2 unlabeled images per step, with LR $10^{-3}$ as for FT; the use of labeled target images (semi-supervised) is our extension, since the original ALDI uses no target labels.
 
 \begin{table}[t]
 \centering
-\caption{The arms of RQ5. The adapt arm is \aldi; the replay arm keeps everything from the adapt arm except the adaptation.}
+\caption{The arms of the method comparison. The adapt arm is \aldi; the replay arm keeps everything from the adapt arm except the adaptation.}
 \label{tab:arms}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -170,7 +175,7 @@ replay (control) & as adapt & none, no distillation & as adapt \\
 \end{tabular}
 \end{table}
 
-The replay arm (Table~\ref{tab:arms}) still mixes in source images and still uses strong augmentation and the EMA teacher; it drops only the unlabeled target stream and the distillation. Therefore:
+The replay arm still mixes in source images and still uses strong augmentation and the EMA teacher; it drops only the unlabeled target stream and the distillation. Therefore:
 \begin{itemize}
 \item \textbf{adapt $-$ replay} is the value of distillation on unlabeled target images, that is, the adaptation part;
 \item \textbf{replay $-$ FT} is the value of the training recipe (source-image mixing, strong augmentation, EMA).
@@ -178,21 +183,11 @@ The replay arm (Table~\ref{tab:arms}) still mixes in source images and still use
 
 Two parameters of \aldi were fixed by a pilot on lighting val only, under a rule written in advance: the EMA decay $\alpha = 0.9996$ and $T = 2{,}000$ updates. The run length is $\max(T, 2N)$. The original grid has 46 runs: adapt at $N = 0$ (2 seeds per shift), semi-supervised adapt at $N = 10$, 100 and 1,000 (plus 5,000 for lighting) with 3 seeds and exactly the nested subsets of FT, and replay with seed 0 at $N = 0$, 10, 100 and 1,000.
 
-\textbf{Supplementary runs added in response to the review (30 runs):} replay with the additional seeds 1 and 2 at $N = 10$ and 100 (12 runs); adapt and replay at $N = 1{,}000$ with 3,000 updates instead of 2,000, 3 seeds (18 runs). With 3,000 updates and 1 labeled target image per step, the number of labeled target image passes equals that of FT at $N = 1{,}000$ (1,500 updates $\times$ 2 images $=$ 3,000 passes). This is the \emph{matched-passes experiment}.
-
-\subsection{RQ5 Quantities}\label{sec:rq5quant}
-
-\begin{itemize}
-\item \textbf{\boldmath$\Delta(N)$} $=$ \aldi $-$ FT, paired by sampling seed; an advantage is meaningful when $\Delta \geq 0.005$ and the lower bound of the 95\% CI is $> 0$.
-\item \textbf{Crossover \boldmath\Nx:} the smallest rung $N$ from which \aldi no longer has a meaningful advantage at any larger rung.
-\item \textbf{Equivalent budget \boldmath\Neq:} the number of images FT needs to reach the same mAP as \aldi, interpolated linearly in $\log N$ at the sustained crossing of the FT curve.
-\item \textbf{Replay share} $= (\text{replay} - \text{FT}) / (\text{adapt} - \text{FT})$: the part of the advantage of \aldi over FT that an arm without adaptation reproduces. It is paired by seed over the seeds common to the three arms; it is undetermined when $|\text{adapt} - \text{FT}| < 0.005$, and it is not quoted when more than 5\% of the bootstrap resamples fall into that case.
-\item \textbf{Against the source model:} because FT at $N \leq 50$ is below even zero-shot, the same decomposition is recomputed with the source model as the reference, $(\text{replay} - \mAPzero) / (\text{adapt} - \mAPzero)$.
-\end{itemize}
+\textbf{Supplementary runs (30 runs),} added after the original grid had been scored: replay with the additional seeds 1 and 2 at $N = 10$ and 100 (12 runs); adapt and replay at $N = 1{,}000$ with 3,000 updates instead of 2,000, 3 seeds (18 runs). With 3,000 updates and 1 labeled target image per step, the number of labeled target image passes equals that of FT at $N = 1{,}000$ (1,500 updates $\times$ 2 images $=$ 3,000 passes). This is the \emph{matched-passes experiment}.
 
 \subsection{A Second Method: Adaptive Teacher with Its Own Replay Arm}\label{sec:at}
 
-To test whether the decomposition is specific to \aldi, we repeat it with Adaptive Teacher (Li et al.~\cite{li2022adaptive}), abbreviated \ateach below. \ateach was reimplemented in torchvision on the same detector, from the same source model, with the same data streams, sampling seeds, nested labeled subsets and strong augmentation as our \aldi implementation (the original repository is licensed for non-commercial use only, so its code was not copied). Per update:
+To test whether the decomposition is specific to \aldi, we repeat it with Adaptive Teacher (Li et al.~\cite{li2022adaptive}), abbreviated \ateach below. \ateach uses the unlabeled stream differently: hard pseudo-labels and a domain discriminator instead of soft distillation. It was reimplemented in torchvision on the same detector, from the same source model, with the same data streams, sampling seeds, nested labeled subsets and strong augmentation as our \aldi implementation (the original repository is licensed for non-commercial use only, so its code was not copied). Per update:
 \begin{itemize}
 \item \textbf{Labeled stream (2 images):} a supervised loss on both a strongly augmented and a weakly augmented (horizontal flip only) view of the labeled images.
 \item \textbf{Unlabeled stream (2 target images):} the EMA teacher predicts on the weak view; boxes with a score $\geq 0.8$ become hard pseudo-labels for the student's strong view, and only the ROI classification loss and the RPN objectness loss are applied (weight 1.0), as in the paper.
@@ -202,13 +197,26 @@ The other settings are those of \aldi: EMA decay 0.9996, LR $10^{-3}$, a run len
 
 \textbf{Differences from the original Adaptive Teacher:} an R50-FPN backbone and the P2 level instead of VGG16 or ResNet-101 and a single-scale feature map; fixed $1280\times720$ images; no separate burn-in stage, so the discriminator starts untrained and stays outside the EMA; 2 + 2 images per step and 2,000 updates instead of the much larger batch and schedule of the paper; the final update is kept instead of a selected checkpoint; and, as for \aldi, the labeled target images in the labeled stream are our extension (they are never an input of the discriminator).
 
-\textbf{Arms.} The \emph{adapt} arm is the full method. The \emph{replay} arm of \ateach removes the unlabeled stream and the discriminator that this stream feeds: it is supervised training on the strong and weak labeled views with the EMA teacher, and it never sees an unlabeled target image. A third arm, \emph{no-discriminator}, keeps the pseudo-labels and removes only the discriminator; it has one seed and is descriptive. The replay arm of \ateach differs from the replay arm of \aldi only by the weak labeled view. The second method therefore replicates the decomposition with a different mechanism for using the unlabeled stream, not with an independent control.
+\textbf{Arms.} The \emph{adapt} arm is the full method. The \emph{replay} arm of \ateach removes the unlabeled stream and the discriminator that this stream feeds: it is supervised training on the strong and weak labeled views with the EMA teacher, and it never sees an unlabeled target image. A third arm, \emph{no-discriminator}, keeps the pseudo-labels and removes only the discriminator; it has one seed and is descriptive.
+
+\textbf{The two controls are not independent.} The replay arm of \ateach differs from the replay arm of \aldi only by the weak labeled view. The second method therefore repeats the decomposition with a different mechanism for using the unlabeled stream, not with a different control.
 
 \textbf{Pilot.} Two adapt runs (lighting, seed 0, $N = 0$ and $N = 100$) were evaluated on the 1,000-image lighting-val subset of the earlier pilots. The discriminator weight was fixed at the paper's value in advance and was to be replaced only on numerical failure, which did not occur; $T$ and $\alpha$ were not reselected. The teacher rose from 0.2497 to 0.2601 ($N = 0$) and 0.2674 ($N = 100$) at update 2,000. A classification of the alignment term, also written in advance, came out as \emph{untrained}: the discriminator loss stayed near 1.38 (chance level is $2\ln 2 \approx 1.386$) with a balanced accuracy of 0.53--0.54. Under the rule, nothing was retuned, and the adapt arm of \ateach is described as \emph{the Adaptive Teacher recipe with ineffective alignment}; no statement in this paper concerns active adversarial alignment.
 
 \textbf{Grid (49 runs).} Adapt and replay at $N = 10$ and $N = 100$, three shifts, seeds 0, 1 and 2 (36 runs); adapt at $N = 0$ with 2 seeds per shift and one source-only replay run (7 runs); and the no-discriminator arm at $N = 10$ and $N = 100$ with seed 0 (6 runs). No run failed.
 
-\textbf{Replication rule,} written before any \ateach run existed, with gain $=$ adapt $-$ FT, $d =$ adapt $-$ replay, and the replay share as in Section~\ref{sec:rq5quant}:
+\subsection{Decomposition Quantities and the Replication Rule}\label{sec:rq5quant}
+
+The quantities below are computed against FT on the same nested subsets: $\Delta(N)$, the replay share and the ratio against the source model for each method, and \Nx and \Neq for \aldi only.
+\begin{itemize}
+\item \textbf{\boldmath$\Delta(N)$} $=$ adapt $-$ FT, paired by sampling seed; an advantage is meaningful when $\Delta \geq 0.005$ and the lower bound of the 95\% CI is $> 0$.
+\item \textbf{Crossover \boldmath\Nx:} the smallest rung $N$ from which \aldi no longer has a meaningful advantage at any larger rung.
+\item \textbf{Equivalent budget \boldmath\Neq:} the number of images FT needs to reach the same mAP as \aldi, interpolated linearly in $\log N$ at the sustained crossing of the FT curve.
+\item \textbf{Replay share} $= (\text{replay} - \text{FT}) / (\text{adapt} - \text{FT})$: the part of a method's advantage over FT that its arm without adaptation reproduces. It is paired by seed over the seeds common to the three arms; it is undetermined when $|\text{adapt} - \text{FT}| < 0.005$, and it is not quoted when more than 5\% of the bootstrap resamples fall into that case.
+\item \textbf{Against the source model:} because FT at $N \leq 50$ is below even zero-shot, the same decomposition is recomputed with the source model as the reference, $(\text{replay} - \mAPzero) / (\text{adapt} - \mAPzero)$.
+\end{itemize}
+
+\textbf{Replication rule.} For \ateach the reading was fixed before any \ateach run existed, with gain $=$ adapt $-$ FT and $d =$ adapt $-$ replay:
 \begin{itemize}
 \item A cell (shift, $N$) is \emph{supported} when the share is above 0.5 with a lower 95\% bound above 0.5, and \emph{contradicted} when the upper bound is below 0.5. Otherwise it is missing (fewer than 3 common seeds), without advantage (gain $\leq 0$), undetermined (gain below 0.005, or more than 5\% undetermined resamples) or inconclusive.
 \item The unlabeled stream \emph{adds} when $d \geq 0.005$ with a lower bound above 0, and \emph{harms} when $d \leq -0.005$ with an upper bound below 0.
@@ -217,9 +225,49 @@ The other settings are those of \aldi: EMA decay 0.9996, LR $10^{-3}$, a run len
 \end{itemize}
 Because share $> 0.5$ is the same as $d <$ replay $-$ FT, and replay $-$ FT at $N = 10$ was already known from \aldi to be about 0.05 AP, the rule can hardly fail at $N = 10$; $N = 100$ is the informative budget.
 
+\subsection{Source Retention as a Second Axis}\label{sec:retention-def}
+
+Target accuracy is one of two outcomes of training on target data; the other is what the model keeps of the source domain. \emph{Source retention} is the reliable mAP of a model on source test divided by that of the source model on source test (0.3422). A retention of 1 means that nothing was lost.
+
+Each (method, $N$) is placed on two axes. The target axis is recovery against the 3-epoch full-pool FT, the reference of the method comparison (not the 12-epoch ceiling); the source axis is retention. The points are FT on the ladder and the full pool, the 12-epoch full-pool FT, the adapt and replay arms of \aldi, and the two matched-passes arms at $N = 1{,}000$. Retention was not analysed in this way for \ateach.
+
+Each arm is compared with FT at the same $N$, paired over the common sampling seeds and on the same test resamples for both axes. The verdict uses the 95\% CIs of the two differences (target mAP and retention):
+\begin{itemize}
+\item the arm \emph{dominates} FT when both CIs lie above 0;
+\item it is a \emph{trade-off} when the two differences have opposite signs and both CIs exclude 0;
+\item otherwise there is \emph{no clear order}.
+\end{itemize}
+A Pareto front is also reported per shift: a point is on it when no other point is at least as high on both axes and higher on one. The front uses point estimates only and is descriptive.
+
+By design, adapt and replay see one labeled source image in every update and FT sees none. The two axes therefore measure the trade-off of each recipe as run, not of adaptation alone; the replay arm separates the two.
+
+\subsection{Design of the Instance and Seed-Spread Analyses}\label{sec:d1-design}
+
+Two analyses of the FT ladder ask what the curves depend on. Both reuse the scored runs; neither needs new training.
+
+\textbf{Labeled instances or images.} Budgets are counted in images, but the classes differ in instances per image, and the densities differ between domains. The analysis asks whether the AP gain of a class follows the number of its labeled instances or the number of images.
+\begin{itemize}
+\item \emph{Observations.} One observation is a step between two adjacent rungs of the same sampling seed, for one class: 69 steps (3 shifts $\times$ 3 seeds, 6--10 steps per chain) $\times$ 4 classes $= 276$ observations. The step from the source model to the first rung is left out. The dependent variable is the change in the class AP; the regressors are $\Delta\ln(\text{instances of the class in the subset})$ and $\Delta\ln(\text{images})$. Instances are counted in the train annotations after the label cleaning of the pipeline, on the exact subset each run trained on. The log form drops 1 observation with zero instances; a raw form (untransformed counts) is computed for reference.
+\item \emph{Identification problem.} Nested subsets keep the density of a class almost constant, so in expectation $\Delta\ln(\text{instances}) \approx \Delta\ln(\text{images})$. In the data the two regressors correlate at only 0.44 (variance inflation factor, VIF, 1.2), but for a reason that does not help: $\Delta\ln(\text{images})$ is almost fixed by the step, and $\Delta\ln(\text{instances})$ departs from it through sampling noise at the small rungs, where instances are few. The difference between the two regressors therefore coincides with the position on the ladder. The problem is confounding, not collinearity.
+\item \emph{Specifications.} Pooled regressions on images alone, on instances alone, on both, and on both with class intercepts, plus one regression on both per class, are reported with their VIF and a leave-one-shift-out RMSE, without a verdict. The \textbf{primary reading} is the \emph{within} specification: a fixed effect for every cell of shift $\times$ class $\times$ step, so that only the differences between seeds at the same image step remain.
+\item \emph{Reading.} If the 95\% CI of the within coefficient lies above 0, more instances of a class at a fixed image step go with more AP for that class; if it covers 0, no instance effect is detected at a fixed image step; if it lies below 0, the density explanation has no support. CIs come from 1,000 bootstrap resamples (test images resampled, seed chains redrawn within each shift).
+\end{itemize}
+
+\textbf{Seed spread against \boldmath$N$.} If the choice of the random subset matters at a given budget, runs with different sampling seeds should differ by more than training noise. For each shift and rung we take the standard deviation (SD) of the reliable mAP over the 3 sampling seeds (2 degrees of freedom, $\chi^2$ interval), also expressed in recovery units against the 3-epoch ceiling.
+\begin{itemize}
+\item \emph{Training noise.} The 2 seeds of the 3-epoch full-pool run train on the same images, so their spread is training noise only: 1 degree of freedom per shift, 3 when pooled over the shifts. At a ladder rung the seed changes both the subset and the training randomness. Training noise is assumed not to depend on $N$; it is measured at the full pool only.
+\item \emph{Slope.} We fit $\ln \mathrm{SD} = a + b \ln N$ on the ladder rungs by weighted least squares, per shift and pooled with shift intercepts. Subsets are drawn without replacement from a pool of $M$ images, so even purely random sampling gives a slope steeper than $-1/2$ at rungs that take a large part of the pool. The primary slope therefore removes the finite-pool factor $(M-N)/(M-1)$ from the variance, after which random sampling gives exactly $-1/2$; the uncorrected slope is kept for reference. A slope whose CI covers $-1/2$ and lies below 0 is consistent with averaging over randomly drawn images.
+\item \emph{Floor.} Per shift we fit the variance model
+\[
+s^2 = \sigma_{\mathrm{floor}}^2 + c\left(\frac{1}{N} - \frac{1}{M}\right),
+\]
+with CIs from a parametric bootstrap (1,000 draws). A floor is \emph{clearly above training noise} when the lower bound of $\sigma_{\mathrm{floor}}$ is above the upper bound of the pooled training noise; only then is the floor read as subset-dependent spread that remains at large $N$.
+\item \emph{Limits of the design.} The rungs of one seed are nested, so the SDs of adjacent rungs are correlated, while the slope and floor intervals treat them as independent; on synthetic nested data the coverage is about 89\%, not 95\%. The SD over random subsets describes how far one random draw lies from another. It does not bound what a deliberately selected subset can reach.
+\end{itemize}
+
 \subsection{Which Rules Were Written in Advance and Which Were Set Later}\label{sec:rules}
 
-This distinction determines how much confidence each conclusion deserves, so it is stated separately (Table~\ref{tab:rules}).
+Rules fixed before the data they judge were seen support confirmatory conclusions; rules set afterwards support descriptive readings only. Table~\ref{tab:rules} gives the status of each rule.
 
 \begin{table}[t]
 \centering
@@ -232,14 +280,15 @@ This distinction determines how much confidence each conclusion deserves, so it 
 Rule & When written & Nature \\
 \midrule
 FT schedule ($S$, $E$, LR); $\alpha$ and $T$ of \aldi & before the pilot & pre-registered \\
-Definitions of $\Delta$, \Nx, \Neq; seed-0 decomposition & before the RQ5 grid & pre-registered \\
+Definitions of $\Delta$, \Nx, \Neq; seed-0 decomposition & before the \aldi grid & pre-registered \\
 Second method: discriminator weight, pilot classification, replication rule & 28 Nov., before any \ateach run, after all \aldi results had been seen & pre-registered for \ateach; replay $-$ FT was already known \\
 12-epoch ceiling as the denominator regardless of the result; the ``materially higher'' criterion; the reading rule for the matched-passes experiment; the rule for the main claim & 21 Nov., before the supplementary runs were scored, after the original grid had been seen & descriptive; the independent confirmation is new data \\
 Log-linear fit region; interaction detection limit; replay share & 21 Nov., after the curves had been seen & descriptive \\
 Recovery undetermined when $>5\%$ of bootstrap resamples are undetermined; the two ceilings presented side by side & 23 Nov., after the supplementary results had been seen & descriptive \\
-Sustained crossing when computing \Neq & during the analysis of the RQ5 grid & descriptive \\
+Retention verdicts (dominates, trade-off); the within specification as the primary instance reading; the slope and floor readings of the seed spread & 24--25 Nov., before the three analyses ran, after all per-rung results were known & descriptive \\
+Sustained crossing when computing \Neq & during the analysis of the \aldi grid & descriptive \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The rule for the main claim, specifically, was written after the replay share at seed 0 had been seen (0.82--0.95 at $N = 10$ and 0.78--0.86 at $N = 100$). Its independent confirmation therefore comes from the two new seeds of the replay arm.
+Two rows need a comment. The rule for the main claim was written after the replay share at seed 0 had been seen (0.82--0.95 at $N = 10$ and 0.78--0.86 at $N = 100$); its independent confirmation therefore comes from the two new seeds of the replay arm. The rules for retention, instances and seed spread were written before those analyses ran, but the target-side numbers they read were already known, so every reading of Sections~\ref{sec:retention} and~\ref{sec:drivers} is descriptive, not confirmatory.

@@ -1,7 +1,15 @@
+% Sections V--VI: the main result (control-arm decomposition on two methods)
+% and target accuracy versus source retention.
+% Input by main.tex; no preamble here.
+
 % ===========================================================================
-% Section 5: Main result -- which part of the DAOD advantage is adaptation
+% Section V: Main result
 % ===========================================================================
 \section{Main Result: Which Part of the DAOD Advantage Is Adaptation}\label{sec:main}
+
+At $N = 10$ and $N = 100$ labeled target images, most of what the two DAOD methods gain over FT is reproduced by a control arm that never sees an unlabeled target image. This section gives the evidence: the comparison of \aldi with FT (Section~\ref{sec:aldi-vs-ft}), its decomposition with the replay arm (Section~\ref{sec:decomp}), the same test on Adaptive Teacher (Section~\ref{sec:at-results}), and what happens at $N = 1{,}000$ (Section~\ref{sec:matched}).
+
+One fact about FT is needed to read these results. Under the fixed schedule of Section~\ref{sec:schedule}, FT makes the detector \emph{worse than zero-shot} at $N \leq 50$ in all three shifts, and on weather also at $N = 100$: 10 images receive 500 updates, about 100 epochs. Section~\ref{sec:recovery} gives the details. At these budgets, an advantage over FT therefore measures two things at once: what a method adds, and the damage that FT does to itself.
 
 \subsection{\texorpdfstring{\aldi}{ALDI++} versus Fine-Tuning}\label{sec:aldi-vs-ft}
 
@@ -23,7 +31,9 @@ compound & \textbf{+0.011} (0.008, 0.014) & \textbf{+0.061} (0.054, 0.068) & \te
 \tabnote{Bold: an advantage that is meaningful under the rule. Weather at $N = 0$ only just passes the threshold (0.0055). At $N = 1{,}000$ the \aldi runs are the original 2,000-update runs; the results after matching are in Section~\ref{sec:matched}.}
 \end{table*}
 
-Table~\ref{tab:delta} gives $\Delta(N)$ for each shift and budget. Under the original rule, the crossover \Nx lies in the interval $(100, 1{,}000]$ in all three shifts. The \aldi curve is almost flat: from $N = 0$ to $N = 1{,}000$ it rises by only 0.003--0.010 AP, whereas the FT curve is much steeper after the overfitting region at small $N$ (Table~\ref{tab:abs}, Figs.~\ref{fig:rq5-lighting}--\ref{fig:rq5-weather}).
+\aldi is ahead of FT up to $N = 100$ and behind it from $N = 1{,}000$. Table~\ref{tab:delta} gives the difference $\Delta(N)$ for each shift and budget. Under the original rule, the crossover \Nx lies in the interval $(100, 1{,}000]$ in all three shifts.
+
+The two curves have different shapes (Table~\ref{tab:abs}, Figs.~\ref{fig:rq5-lighting}--\ref{fig:rq5-weather}). The \aldi curve is almost flat: from $N = 0$ to $N = 1{,}000$ it rises by only 0.003--0.010 AP. The FT curve starts below zero-shot and is much steeper once it leaves the overfitting region.
 
 \begin{table}[t]
 \centering
@@ -68,6 +78,8 @@ compound & 0.219 & 0.230 & 0.230 & 0.239 & 0.240 & 0.223 & 0.252 & 0.257 \\
 
 \subsection{Decomposition with the Replay Arm}\label{sec:decomp}
 
+The replay arm keeps the training recipe of \aldi (source-image mixing, strong augmentation, EMA teacher) and drops the unlabeled target stream and the distillation (Section~\ref{sec:aldi}). The replay share is the part of \aldi's advantage over FT that this arm reproduces (Section~\ref{sec:rq5quant}). Table~\ref{tab:share} gives it for every shift and budget.
+
 \begin{table}[t]
 \centering
 \caption{Replay share $=$ (replay $-$ FT) / (adapt $-$ FT): the part of \aldi's advantage over FT that the arm without adaptation reproduces (95\% CI).}
@@ -90,9 +102,9 @@ $N$ & lighting & weather & compound \\
 \claimbox{\textbf{Main claim.} At $N = 10$ and $N = 100$, the replay arm reproduces 76--94\% of \aldi's advantage over FT in all three shifts. \aldi is genuinely ahead of FT in all six cells, every lower CI bound is above 0.5, and in no cell are more than 5\% of the bootstrap resamples undetermined. The condition recorded in advance for stating the claim is met at both budgets.\par\smallskip
 Statement: \textbf{at small labeled budgets, most of the advantage of domain adaptation over fine-tuning is not adaptation.} The claim applies only to the two budgets tested ($N = 10$, $N = 100$), only to the advantage \emph{over fine-tuning}, and is not stated for $N = 0$. Section~\ref{sec:at-results} repeats the test with a second method.}
 
-At $N = 1{,}000$, adapt $-$ FT is negative, so the share in the $N = 1{,}000$ row of Table~\ref{tab:share} says that the \emph{deficit} lies almost entirely in replay; this is not evidence for the main claim. At $N = 0$ the opposite holds: for lighting and compound, most of the gain comes from distillation, so the claim is not stated for the unlabeled case.
+The other two rows of Table~\ref{tab:share} are not evidence for the claim. At $N = 1{,}000$, adapt $-$ FT is negative, so the share says that the \emph{deficit} lies almost entirely in replay. At $N = 0$ the opposite holds: for lighting and compound, most of the gain comes from distillation, which is why the claim is not stated for the unlabeled case.
 
-FT at $N \leq 50$ is below even the source model, so the same numbers read differently when the baseline is ``no fine-tuning''. Table~\ref{tab:vssource} recomputes the decomposition with the source model as the baseline.
+Because FT at $N \leq 50$ is below the source model, the same numbers read differently when the baseline is ``no fine-tuning''. Table~\ref{tab:vssource} recomputes the decomposition with the source model as the baseline, and Table~\ref{tab:cells} gives the two components per cell.
 
 \begin{table}[t]
 \centering
@@ -119,12 +131,12 @@ compound & 10 & $-$0.050 & +0.001 & +0.011 & 0.07 ($-$0.22 to 0.29) \\
 \end{tabular}
 \end{table}
 
-Tables~\ref{tab:share}, \ref{tab:vssource} and~\ref{tab:cells} (the per-cell decomposition) support four conclusions:
+The three tables support four conclusions.
 \begin{enumerate}
-\item \textbf{At $N = 10$, \aldi's large advantage over FT is damage that FT does to itself, not adaptation.} FT with 10 images and 500 updates makes the model 0.05--0.06 AP worse than the source model. Replay only has to avoid that damage to reproduce 83--94\% of the advantage. Against the source model, replay gains nothing (all CIs contain 0), and \aldi gains only +0.003 to +0.011 AP, no more than it gains with no labels at all (+0.006 to +0.011 at $N = 0$). In other words, the 10 labeled images add nothing; the small remaining gain comes from distillation.
-\item \textbf{At $N = 100$, the two baselines give the same conclusion; this is the cleanest evidence.} FT is now roughly equal to the source model on lighting (+0.001) and compound (+0.003), with CIs that contain 0. On weather, FT is still 0.007 AP below the source model (CI $-0.012$ to $-0.002$), so part of the advantage here is still FT's damage. Replay reproduces 76--90\% of the advantage over FT and 80--87\% of the gain over the source model.
-\item \textbf{Distillation on unlabeled images has a real but small value:} about 0.003--0.010 AP when $N \leq 10$, $\leq 0.004$ AP at $N = 100$ (on weather, the 3-seed mean is +0.001 with a CI that contains 0), and it falls to 0 at $N = 1{,}000$.
-\item \textbf{The deficit at $N = 1{,}000$ is not caused by distillation.} Replay trails FT by almost the same amount, and against the source model replay equals \aldi (ratio $\approx 1$). The matched-passes experiment in Section~\ref{sec:matched} gives the same conclusion.
+\item \textbf{At $N = 10$, \aldi's large advantage over FT is damage that FT does to itself, not adaptation.} FT with 10 images and 500 updates leaves the model 0.05--0.06 AP below the source model. Replay only has to avoid that damage to reproduce 83--94\% of the advantage. Against the source model, replay gains nothing (all CIs contain 0), and \aldi gains only +0.003 to +0.011 AP, no more than it gains with no labels at all (+0.006 to +0.011 at $N = 0$). The 10 labeled images add nothing; the small remaining gain comes from distillation.
+\item \textbf{At $N = 100$, both baselines give the same conclusion; this is the cleanest evidence.} FT is now roughly level with the source model on lighting (+0.001) and compound (+0.003), with CIs that contain 0. On weather, FT is still 0.007 AP below the source model (CI $-0.012$ to $-0.002$), so part of the advantage there is still FT's damage. Replay reproduces 76--90\% of the advantage over FT and 80--87\% of the gain over the source model.
+\item \textbf{Distillation on unlabeled images has a real but small value:} about 0.003--0.010 AP when $N \leq 10$ and $\leq 0.004$ AP at $N = 100$ (on weather, the 3-seed mean is +0.001 with a CI that contains 0). It falls to 0 at $N = 1{,}000$.
+\item \textbf{The deficit at $N = 1{,}000$ is not caused by distillation.} Replay trails FT by almost the same amount, and against the source model replay equals \aldi (ratio $\approx 1$). The matched-passes experiment of Section~\ref{sec:matched} gives the same conclusion.
 \end{enumerate}
 
 \begin{table}[t]
@@ -158,6 +170,8 @@ compound & 0 & +0.009 & +0.002 (CI contains 0) \\
 
 \subsection{Replication with a Second Method: Adaptive Teacher}\label{sec:at-results}
 
+Adaptive Teacher, with a replay arm of its own (Section~\ref{sec:at}), gives the same result as \aldi at both budgets of the main claim. Table~\ref{tab:at-share} places the two methods side by side.
+
 \begin{table*}[t]
 \centering
 \caption{The decomposition for both methods at the two budgets of the main claim (3 seeds, reliable mAP$_{50:95}$, 95\% CI). The \aldi rows repeat Table~\ref{tab:share}; the \ateach rows come from the fourth plan.}
@@ -187,17 +201,18 @@ compound & 10 & \aldi & +0.061 & +0.051 & +0.0101 (0.0082, 0.0121) & \textbf{0.8
 \tabnote{Bold: a supported cell (share above 0.5 with the lower bound above 0.5). ``Adds'': adapt $-$ replay is at least 0.005 AP with a lower bound above 0; ``below threshold'': smaller than 0.005 AP. The stream harms in no cell.}
 \end{table*}
 
-Table~\ref{tab:at-share} places \ateach next to \aldi. All six \ateach cells are supported, the unlabeled stream harms in none of them, and the positive control passes in all three shifts: at $N = 0$, \ateach exceeds the source model by +0.0095 (0.0086, 0.0106) on lighting, +0.0052 (0.0037, 0.0067) on weather and +0.0119 (0.0099, 0.0144) on compound (2 seeds; weather only just passes the 0.005 threshold). Under the rule of Section~\ref{sec:at}, the result is \emph{replicated} at both budgets.
+All six \ateach cells are supported, and the unlabeled stream harms in none of them. The positive control, which checks that \ateach without labels improves on the source model, passes in all three shifts: at $N = 0$, \ateach exceeds the source model by +0.0095 (0.0086, 0.0106) on lighting, +0.0052 (0.0037, 0.0067) on weather and +0.0119 (0.0099, 0.0144) on compound (2 seeds; weather only just passes the 0.005 threshold). Under the replication rule of Section~\ref{sec:rq5quant}, the result is \emph{replicated} at both budgets.
 
 \claimbox{\textbf{Replication.} For both mean-teacher DAOD methods tested (\aldi and Adaptive Teacher), under this protocol, most of the advantage over fine-tuning at $N = 10$ and $N = 100$ labeled target images is reproduced by the method's own control arm: 76--94\% for \aldi and 72--94\% for \ateach, with every lower CI bound above 0.5.\par\smallskip
 This is a replication with a different mechanism for using the unlabeled stream, not with an independent control: the two control arms differ only by a weakly augmented view of the labeled images. The \ateach arm is the Adaptive Teacher recipe with ineffective alignment (Section~\ref{sec:at}), so the statement does not cover methods whose feature alignment is active.}
 
+Five further observations qualify this result.
 \begin{itemize}
-\item \textbf{$N = 100$ is the informative budget.} The replay share of \ateach is 0.77 on lighting, 0.88 on weather and 0.72 on compound, with lower bounds of 0.72, 0.81 and 0.60. The unlabeled stream adds +0.0015 to +0.0041 AP, below the 0.005 threshold in all three shifts. At $N = 10$ the shares (0.82--0.94) repeat those of \aldi, but there the rule could hardly have failed (Section~\ref{sec:at}).
+\item \textbf{$N = 100$ is the informative budget.} The replay share of \ateach is 0.77 on lighting, 0.88 on weather and 0.72 on compound, with lower bounds of 0.72, 0.81 and 0.60. The unlabeled stream adds +0.0015 to +0.0041 AP, below the 0.005 threshold in all three shifts. At $N = 10$ the shares (0.82--0.94) repeat those of \aldi, but at that budget the rule could hardly have failed (Section~\ref{sec:rq5quant}).
 \item \textbf{Against the source model, the reading is the same as for \aldi.} At $N = 10$, the replay arm of \ateach does not exceed the source model ($-0.0005$ to $-0.0009$ AP, every CI containing 0), while adapt gains +0.008 (lighting), +0.003 (weather) and +0.010 (compound): the 10 labeled images add nothing, and the small gain comes from the unlabeled stream. At $N = 100$, replay gains +0.012 and +0.014 on lighting and compound and reproduces 0.78 (0.74--0.83) and 0.77 (0.72--0.84) of the gain of \ateach over the source model; on weather the ratio is not quoted (58 of 1,000 resamples undetermined).
 \item \textbf{The two methods are close.} Paired by seed, \ateach $-$ \aldi on the adapt arm lies between $-0.0017$ and $0.0000$ AP, and every CI contains 0. The replay arm of \ateach is 0.0013--0.0018 AP below that of \aldi on lighting and compound and within 0.0007 AP of it on weather; no difference reaches 0.005 AP.
 \item \textbf{The discriminator contributes nothing} (Table~\ref{tab:at-noalign}). Removing it changes reliable mAP by at most 0.0004 AP, with every CI containing 0, in line with the pilot classification. What the unlabeled stream adds in \ateach comes from the pseudo-labels: +0.0020 to +0.0104 AP.
-\item \textbf{Part of the gain at $N = 0$ needs no target image.} The source-only replay run of \ateach (2,000 more updates on source images with both views; one seed, no CI) is +0.0040 / +0.0020 / +0.0028 AP above the source model on the lighting / weather / compound test sets, that is, about a quarter to two fifths of what adapt gains at $N = 0$. The same pattern is in the $N = 0$ rows of Table~\ref{tab:cells} for \aldi.
+\item \textbf{Part of the gain at $N = 0$ needs no target image.} The source-only replay run of \ateach (2,000 more updates on source images with both views; one seed, no CI) is +0.0040 / +0.0020 / +0.0028 AP above the source model on the lighting / weather / compound test sets, about a quarter to two fifths of what adapt gains at $N = 0$. The $N = 0$ rows of Table~\ref{tab:cells} show the same pattern for \aldi.
 \end{itemize}
 
 \begin{table}[t]
@@ -226,7 +241,11 @@ No \ateach run exists at $N \geq 1{,}000$, so nothing is said about \ateach at l
 
 \subsection{Matched-Passes Experiment at \texorpdfstring{$N = 1{,}000$}{N = 1,000}}\label{sec:matched}
 
-In the original grid, at $N = 1{,}000$, FT runs 1,500 updates with 2 labeled target images per step (about 3,000 passes), while \aldi and replay run 2,000 updates with 1 labeled target image per step (about 2,000 passes). \aldi's deficit is therefore confounded with the difference in the amount of labeled training. The matched-passes experiment reruns \aldi and replay with 3,000 updates and 3 seeds. The reading rule, recorded before scoring: ``FT leads from $N = 1{,}000$'' stands when the difference is $\leq -0.005$ and the upper CI bound is below 0; otherwise it is withdrawn. The text of the rule does not say whether it applies to the three shifts pooled or to each shift separately; here it is applied per shift, and this way of applying it was recorded after scoring.
+With the number of labeled target-image passes matched, FT still leads \aldi at $N = 1{,}000$ on lighting and compound; on weather no meaningful difference remains.
+
+The experiment removes a confound of the original grid. There, at $N = 1{,}000$, FT runs 1,500 updates with 2 labeled target images per step (about 3,000 passes), while \aldi and replay run 2,000 updates with 1 labeled target image per step (about 2,000 passes). \aldi's deficit is therefore confounded with the amount of labeled training. The matched-passes experiment reruns \aldi and replay with 3,000 updates and 3 seeds (Table~\ref{tab:matched}).
+
+The reading rule was recorded before scoring: ``FT leads from $N = 1{,}000$'' stands when the difference is $\leq -0.005$ and the upper CI bound is below 0; otherwise it is withdrawn. The text of the rule does not say whether it applies to the three shifts pooled or to each shift separately. It is applied per shift here, and this way of applying it was recorded after scoring.
 
 \begin{table*}[t]
 \centering
@@ -251,14 +270,16 @@ compound & $-$0.0117 & $-$0.0074 & $-$0.0058 & $-$0.0016 & ``FT leads'' stands \
 \end{table*}
 
 \begin{itemize}
-\item The extra 1,000 updates (Table~\ref{tab:matched}) give \aldi +0.0034 / +0.0012 / +0.0043 AP (lighting / weather / compound), closing about a third of the gap (31\% / 36\% / 36\%), but they do not eliminate it on lighting and compound.
+\item The extra 1,000 updates give \aldi +0.0034 / +0.0012 / +0.0043 AP (lighting / weather / compound). They close about a third of the gap (31\% / 36\% / 36\%) but do not eliminate it on lighting and compound.
 \item \textbf{Distillation contributes nothing to reliable mAP at $N = 1{,}000$.} After matching, \aldi is level with or slightly below replay; on lighting the CI of the difference does not contain 0. Per class, the changes offset each other: car gains +0.003 (lighting) and +0.002 (compound), while traffic light and traffic sign on lighting drop by 0.004 and 0.005.
 \item Against the source model, replay reproduces all of \aldi's gain after matching: ratios of 1.06 (1.01--1.10) / 1.05 (0.89--1.26) / 1.06 (0.98--1.15).
 \item The crossover \Nx under the original rule is unchanged, $(100, 1{,}000]$ in all three shifts. On weather it says only that \aldi's advantage disappears, not that FT pulls ahead.
-\item \textbf{Limit of the matching:} it matches the number of labeled image passes that the \emph{student} sees, but the model that is scored is the EMA teacher. After 3,000 updates the source-model initialization still carries a weight of $0.9996^{3000} \approx 0.30$ in the teacher (0.45 after 2,000 updates). This lag is an alternative explanation for the remaining deficit.
+\item \textbf{Limit of the matching.} It matches the number of labeled image passes that the \emph{student} sees, but the model that is scored is the EMA teacher. After 3,000 updates the source-model initialization still carries a weight of $0.9996^{3000} \approx 0.30$ in the teacher (0.45 after 2,000 updates). This lag is an alternative explanation for the remaining deficit.
 \end{itemize}
 
 \subsection{Equivalent Labeled Budget}\label{sec:neq}
+
+The equivalent labeled budget \Neq is the number of labeled images that FT needs to reach the same mAP as \aldi (Section~\ref{sec:rq5quant}). Table~\ref{tab:neq} gives it for the original number of updates.
 
 \begin{table}[t]
 \centering
@@ -285,11 +306,186 @@ compound & 153 & 152 & 242 & 300 & \\
 \end{table}
 
 \begin{itemize}
-\item Unlabeled \aldi (unsupervised domain adaptation, UDA) is worth about \textbf{150--350 labeled images} when FT is used with this schedule (Table~\ref{tab:neq}).
-\item \aldi with 10 labeled images is no better than unlabeled \aldi: those 10 images add almost nothing.
-\item With the original number of updates, \aldi with 1,000 labeled images is equivalent to FT with only 270--575 images. This figure is confounded with the difference in the number of labeled image passes and is not recomputed for the matched-passes experiment; on weather, no meaningful difference remains after matching, so the figure of 575 is not to be read as \aldi losing to FT.
+\item \aldi without labels (unsupervised domain adaptation, UDA) is worth about \textbf{150--350 labeled images} when FT is used with this schedule.
+\item \aldi with 10 labeled images is no better than \aldi without labels: those 10 images add almost nothing.
+\item \aldi with 1,000 labeled images is equivalent to FT with only 270--575 images. This figure is confounded with the difference in the number of labeled image passes and is not recomputed for the matched-passes experiment. On weather, no meaningful difference remains after matching, so the figure of 575 is not to be read as \aldi losing to FT.
 \end{itemize}
 
 \subsection{Weather: The Third Replication of the Decomposition}\label{sec:weather-rep}
 
-The weather shift leaves very little to recover (Section~\ref{sec:drop}), so its thresholds can hardly be measured. The decomposition, however, needs no recovery denominator, and weather shows the same pattern as the other two shifts: a replay share of 0.94 at $N = 10$ and 0.90 at $N = 100$, with lower CI bounds above 0.5; distillation contributes only +0.001 AP at $N = 100$ (3-seed mean, CI contains 0); and at $N = 1{,}000$, after matching, neither \aldi nor replay differs meaningfully from FT. Every weather $\Delta$ except the one at $N = 10$ is small in absolute AP ($|\Delta| \leq 0.014$). The role of weather in this paper is therefore that of the third replication of the decomposition, not a third threshold measurement.
+Weather shows the same decomposition as the other two shifts, and this is its role in the paper. The shift leaves very little to recover (Section~\ref{sec:drop}), so its thresholds can hardly be measured. The decomposition needs no recovery denominator. On weather the replay share is 0.94 at $N = 10$ and 0.90 at $N = 100$, with lower CI bounds above 0.5; distillation contributes only +0.001 AP at $N = 100$ (3-seed mean, CI contains 0); and at $N = 1{,}000$, after matching, neither \aldi nor replay differs meaningfully from FT. Every weather $\Delta$ except the one at $N = 10$ is small in absolute AP ($|\Delta| \leq 0.014$). Weather is therefore the third replication of the decomposition, not a third threshold measurement.
+
+% ===========================================================================
+% Section VI: Target accuracy versus source retention
+% ===========================================================================
+\section{Target Accuracy versus Source Retention}\label{sec:retention}
+
+Scoring every model on the source test set as well adds a second axis to the comparison, and it changes the picture at large budgets only. At $N = 10$ and $N = 100$, \aldi and its replay arm are better than FT on both axes in all three shifts. At $N = 1{,}000$ the comparison becomes a trade-off: FT is higher on the target and lower on the source. The retention advantage is source rehearsal, not adaptation, because the replay arm retains at least as well as \aldi.
+
+The quantities and the three verdicts (``dominates'', ``trade-off'', ``no clear order'') are defined in Section~\ref{sec:retention-def}. The reading rules for the two-axis analysis were written after the per-rung results were known (Section~\ref{sec:rules}), so every reading in this section is descriptive.
+
+\subsection{Source Forgetting}\label{sec:forgetting}
+
+\begin{table}[t]
+\centering
+\caption{Change in reliable mAP on the source test set relative to the source model (mean over seeds).}
+\label{tab:forget}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{FT} & \aldi{} & replay \\
+\cmidrule(lr){2-4}
+$N$ & lighting & weather & compound & (3 shifts) & (3 shifts) \\
+\midrule
+10 & $-$0.055 & $-$0.058 & $-$0.055 & $-$0.003 to $-$0.004 & $-$0.003 \\
+100 & $-$0.019 & $-$0.018 & $-$0.022 & $-$0.001 to $-$0.002 & $\approx 0$ \\
+1,000 & $-$0.012 & $-$0.006 & $-$0.016 & $\approx 0$ & $\approx 0$ \\
+\begin{tabular}[t]{@{}l@{}}full pool,\\ 3 epochs\end{tabular} & $-$0.026 & $-$0.005 & $-$0.018 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+FT loses accuracy on the source domain at every budget, and most at $N = 10$ (Table~\ref{tab:forget}). On lighting and compound, forgetting is smallest at $N = 250$ ($-0.011$ and $-0.014$) and then grows again at large $N$, because the number of updates grows.
+
+\aldi and replay show almost no forgetting, because every update contains a labeled source image. This is a practical advantage of the training recipe and, again, not of adaptation. On lighting at $N = 5{,}000$, FT changes by $-0.020$ and \aldi by $-0.010$. In the matched-passes experiment, \aldi changes by $-0.004$ / $-0.002$ / $-0.004$ AP and replay by 0.000 / $+0.001$ / 0.000 (lighting / weather / compound).
+
+Adaptive Teacher behaves in the same way: its adapt and replay arms change by $-0.002$ to $-0.003$ AP at $N = 10$ and by $-0.001$ to $+0.001$ AP at $N = 100$. Source retention was not analysed further for \ateach; the rest of this section concerns FT, \aldi and the replay arm of \aldi.
+
+\subsection{Recovery and Retention at Key Points}
+
+Table~\ref{tab:retention-points} places each method on the two axes: recovery against the 3-epoch full-pool FT reference, and source retention, where 1 is the source model. Retention restates the forgetting of Table~\ref{tab:forget} as a ratio. Figs.~\ref{fig:retention-lighting}--\ref{fig:retention-weather} show all points.
+
+\begin{table}[t]
+\centering
+\caption{Target recovery (reference: 3-epoch full-pool FT) and source retention at key points (seed means, 95\% CI). Rows with three values are $N = 10$ / 100 / 1,000.}
+\label{tab:retention-points}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Method & $N$ & Recovery & Retention \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{lighting}} \\
+FT & 10 & $-$1.17 ($-$1.23, $-$1.10) & 0.839 (0.831, 0.848) \\
+FT & 100 & 0.01 ($-$0.03, 0.05) & 0.944 (0.937, 0.950) \\
+FT & 1,000 & 0.55 (0.53, 0.57) & 0.964 (0.959, 0.969) \\
+FT & 18,015 & 1.00 & 0.924 (0.918, 0.930) \\
+FT, 12 epochs & 18,015 & 1.06 (1.03, 1.08) & 0.875 (0.867, 0.883) \\
+\aldi & & 0.18 / 0.31 / 0.34 & 0.989 / 0.995 / 0.997 \\
+replay & & 0.01 / 0.27 / 0.34 & 0.990 / 0.998 / 1.004 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{weather}} \\
+FT & 10 & $-$3.51 ($-$4.76, $-$2.66) & 0.831 (0.791, 0.858) \\
+FT & 100 & $-$0.42 ($-$0.85, $-$0.11) & 0.949 (0.936, 0.960) \\
+FT & 1,000 & 0.77 (0.65, 0.86) & 0.982 (0.977, 0.987) \\
+FT & 1,985 & 1.00 & 0.984 (0.980, 0.988) \\
+FT, 12 epochs & 1,985 & 0.71 (0.55, 0.84) & 0.957 (0.952, 0.963) \\
+\aldi & & 0.20 / 0.46 / 0.56 & 0.993 / 0.997 / 1.000 \\
+replay & & $-$0.03 / 0.37 / 0.55 & 0.991 / 1.000 / 1.005 \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{compound}} \\
+FT & 10 & $-$1.33 ($-$1.60, $-$1.09) & 0.840 (0.830, 0.850) \\
+FT & 100 & 0.09 ($-$0.01, 0.21) & 0.937 (0.930, 0.945) \\
+FT & 1,000 & 0.87 (0.82, 0.91) & 0.954 (0.949, 0.960) \\
+FT & 1,738 & 1.00 & 0.947 (0.941, 0.953) \\
+FT, 12 epochs & 1,738 & 1.01 (0.94, 1.10) & 0.905 (0.900, 0.911) \\
+\aldi & & 0.29 / 0.51 / 0.56 & 0.991 / 0.995 / 0.996 \\
+replay & & 0.02 / 0.41 / 0.54 & 0.991 / 0.999 / 1.001 \\
+\bottomrule
+\end{tabular}
+\tabnote{The full-pool 3-epoch FT has recovery 1.00 by definition. \aldi and replay use the original number of updates; replay at $N = 1{,}000$ is seed 0 only. The CIs come from the bootstrap of the retention analysis, so the recovery intervals differ in the last digit from those of Table~\ref{tab:recovery}; the point estimates are the same.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{retention_lighting.png}
+\caption{Lighting: source retention against target recovery (reference: 3-epoch full-pool FT). Seed means; the number next to a point is $N$; the star is the source model. Open markers are the 12-epoch full-pool FT and the matched-passes arms at $N = 1{,}000$ (3,000 updates). Circled points form the descriptive Pareto front.}
+\label{fig:retention-lighting}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{retention_compound.png}
+\caption{Compound: same layout as Fig.~\ref{fig:retention-lighting}.}
+\label{fig:retention-compound}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{retention_weather.png}
+\caption{Weather: same layout as Fig.~\ref{fig:retention-lighting}.}
+\label{fig:retention-weather}
+\end{figure}
+
+The FT curve moves in two phases. Up to $N = 250$ it gains on both axes, as the overfitting of the small rungs fades. Beyond that, on lighting and compound, each further gain on the target costs retention; on weather, retention keeps rising slowly up to the full pool. \aldi and replay stay within about 0.01 of full retention at every budget up to $N = 1{,}000$, at a recovery of at most 0.56.
+
+\subsection{Paired Comparisons with Fine-Tuning}
+
+Table~\ref{tab:retention-paired} compares each arm with FT at the same budget, paired by seed and with the same test-image resamples on both axes.
+
+\begin{table*}[t]
+\centering
+\caption{Paired comparison with FT at the same $N$: difference in target reliable mAP and in source retention (3 seeds, 95\% CI), with the verdict of Section~\ref{sec:retention-def}. Descriptive.}
+\label{tab:retention-paired}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Shift & $N$ & Comparison & $\Delta$ target mAP & $\Delta$ retention & Verdict \\
+\midrule
+lighting & 10 & \aldi $-$ FT & +0.0704 (+0.0674, +0.0732) & +0.150 (+0.142, +0.156) & dominates \\
+ & 100 & \aldi $-$ FT & +0.0154 (+0.0136, +0.0174) & +0.051 (+0.045, +0.057) & dominates \\
+ & 1,000 & \aldi $-$ FT & $-$0.0111 ($-$0.0122, $-$0.0094) & +0.033 (+0.028, +0.037) & trade-off \\
+ & 5,000 & \aldi $-$ FT & $-$0.0096 ($-$0.0108, $-$0.0080) & +0.027 (+0.022, +0.031) & trade-off \\
+ & 10 & replay $-$ FT & +0.0616 (+0.0599, +0.0632) & +0.151 (+0.143, +0.159) & dominates \\
+ & 100 & replay $-$ FT & +0.0133 (+0.0109, +0.0151) & +0.054 (+0.048, +0.060) & dominates \\
+ & 1,000 & replay $-$ FT & $-$0.0103 ($-$0.0114, $-$0.0089) & +0.039 (+0.035, +0.044) & trade-off \\
+ & 1,000 & \aldi, matched $-$ FT & $-$0.0076 ($-$0.0089, $-$0.0057) & +0.025 (+0.020, +0.030) & trade-off \\
+ & 1,000 & replay, matched $-$ FT & $-$0.0064 ($-$0.0077, $-$0.0050) & +0.036 (+0.031, +0.040) & trade-off \\
+\addlinespace[2pt]
+weather & 10 & \aldi $-$ FT & +0.0573 (+0.0495, +0.0670) & +0.162 (+0.135, +0.201) & dominates \\
+ & 100 & \aldi $-$ FT & +0.0137 (+0.0091, +0.0188) & +0.049 (+0.039, +0.060) & dominates \\
+ & 1,000 & \aldi $-$ FT & $-$0.0032 ($-$0.0052, $-$0.0011) & +0.018 (+0.013, +0.022) & trade-off \\
+ & 10 & replay $-$ FT & +0.0538 (+0.0456, +0.0632) & +0.160 (+0.134, +0.199) & dominates \\
+ & 100 & replay $-$ FT & +0.0123 (+0.0090, +0.0165) & +0.052 (+0.043, +0.063) & dominates \\
+ & 1,000 & replay $-$ FT & $-$0.0033 ($-$0.0052, $-$0.0004) & +0.026 (+0.023, +0.030) & trade-off \\
+ & 1,000 & \aldi, matched $-$ FT & $-$0.0021 ($-$0.0040, +0.0002) & +0.011 (+0.006, +0.016) & no clear order \\
+ & 1,000 & replay, matched $-$ FT & $-$0.0015 ($-$0.0032, +0.0006) & +0.020 (+0.016, +0.025) & no clear order \\
+\addlinespace[2pt]
+compound & 10 & \aldi $-$ FT & +0.0613 (+0.0544, +0.0677) & +0.150 (+0.140, +0.160) & dominates \\
+ & 100 & \aldi $-$ FT & +0.0157 (+0.0118, +0.0195) & +0.058 (+0.050, +0.064) & dominates \\
+ & 1,000 & \aldi $-$ FT & $-$0.0117 ($-$0.0142, $-$0.0090) & +0.042 (+0.037, +0.047) & trade-off \\
+ & 10 & replay $-$ FT & +0.0512 (+0.0449, +0.0570) & +0.151 (+0.140, +0.162) & dominates \\
+ & 100 & replay $-$ FT & +0.0119 (+0.0081, +0.0155) & +0.062 (+0.055, +0.069) & dominates \\
+ & 1,000 & replay $-$ FT & $-$0.0125 ($-$0.0152, $-$0.0090) & +0.050 (+0.046, +0.056) & trade-off \\
+ & 1,000 & \aldi, matched $-$ FT & $-$0.0074 ($-$0.0098, $-$0.0046) & +0.034 (+0.029, +0.041) & trade-off \\
+ & 1,000 & replay, matched $-$ FT & $-$0.0058 ($-$0.0081, $-$0.0035) & +0.045 (+0.039, +0.051) & trade-off \\
+\bottomrule
+\end{tabular}
+\tabnote{``Matched'': the matched-passes arms of Section~\ref{sec:matched} (3,000 updates). The three replay $-$ FT rows at $N = 1{,}000$ with the original number of updates use seed 0 only; their CIs reflect test-image noise only. The CIs come from the bootstrap of the retention analysis, so the intervals of the target difference differ in the last digit from those of Tables~\ref{tab:delta} and~\ref{tab:matched}; the point estimates and the verdicts are the same.}
+\end{table*}
+
+\begin{itemize}
+\item \textbf{At $N = 10$ and $N = 100$, \aldi and replay dominate FT in all three shifts:} both are higher on the target and retain more of the source, with both CIs above 0 in all twelve comparisons.
+\item \textbf{The dominance at $N = 10$ is mostly the collapse of FT.} FT with 10 images is below the source model on both axes (recovery $-1.17$ to $-3.51$, retention about 0.84). \aldi and replay avoid that collapse.
+\item \textbf{At $N = 1{,}000$, and on lighting at $N = 5{,}000$, it is a trade-off.} FT is higher on the target by 0.003 to 0.012 AP; \aldi and replay retain more of the source, by 0.018 to 0.050.
+\item \textbf{With matched passes, compound and lighting stay a trade-off, and weather has no clear order.} On compound and lighting, FT stays 0.006--0.008 AP higher on the target and 0.025--0.045 lower in retention. On weather, the CI of the target difference contains 0 for both arms, while their retention is higher by 0.011 and 0.020.
+\item \textbf{Without labels there is no trade-off to report.} Compared with the source model, \aldi at $N = 0$ raises target mAP by +0.006 to +0.011 AP, and the CI of its change in retention contains 0 in all three shifts.
+\end{itemize}
+
+\subsection{Reading}
+
+\textbf{The retention advantage is source rehearsal, not adaptation.} Every update of \aldi and of replay contains one labeled source image, whereas FT trains on target images only. Replay retains at least as well as \aldi: within 0.002 at $N = 10$, and higher at $N = 100$ and $N = 1{,}000$ (Table~\ref{tab:retention-points}), also with matched passes (0.999--1.002 for replay against 0.988--0.993 for \aldi). The retention axis therefore measures the trade-off of each training recipe as it was run, not that of adaptation alone. This agrees with the decomposition of Section~\ref{sec:decomp}.
+
+\textbf{Training FT longer buys target accuracy with source accuracy.} The 12-epoch full-pool FT has the highest target score on lighting (recovery 1.06, CI 1.03--1.08) and the lowest retention there (0.875, against 0.924 for 3 epochs). On compound it is level with the 3-epoch full-pool FT on the target (+0.0005 AP, CI contains 0) and retains less (0.905 against 0.947). In each shift it has the lowest retention of all points with positive recovery.
+
+\textbf{The Pareto front is mixed.} On the point estimates of (target gain, retention), the points that no other point beats on both axes are:
+\begin{itemize}
+\item \emph{lighting:} FT at $N = 2{,}000$, 5,000, 10,000 and 18,015, the 12-epoch FT, \aldi at $N = 5{,}000$, replay at $N = 0$ and $N = 1{,}000$, and replay with matched passes;
+\item \emph{compound:} FT at $N = 1{,}000$ and 1,738, the 12-epoch FT, replay at $N = 0$ and $N = 1{,}000$, and replay with matched passes;
+\item \emph{weather:} FT at $N = 1{,}985$, replay at $N = 1{,}000$, and replay with matched passes.
+\end{itemize}
+The front is descriptive: it ignores the CIs, and replay at $N = 1{,}000$ rests on one seed. Its two ends are FT at large $N$ (high target, lower retention) and the replay arm (full retention, lower target). The only \aldi point on it is lighting at $N = 5{,}000$, a budget at which no replay run exists.
+
+\textbf{Scope.} These comparisons place each recipe where it was run: one schedule per arm, and one labeled source image per update for \aldi and replay. They do not say where FT with source rehearsal, or \aldi with another mixing ratio, would lie.

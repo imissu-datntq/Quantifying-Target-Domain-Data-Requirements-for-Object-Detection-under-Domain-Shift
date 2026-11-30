@@ -1,8 +1,13 @@
-% Sections 6 and 7: data-efficiency curves (context) and labeled-budget thresholds (secondary result).
+% Sections VII-IX: data-efficiency curves (context), labeled-budget thresholds (secondary result),
+% and what the curves depend on (labeled instances, choice of subset; descriptive).
 
-\section{Context: Data-Efficiency Curves}\label{sec:curves}
+\section{Data-Efficiency Curves}\label{sec:curves}
 
-\subsection{How Much Domain Shift Reduces mAP (RQ1)}\label{sec:drop}
+The curves are the context of the main result. They show three things: how much each shift costs the source model, how recovery grows with the labeled budget $N$ under FT, and that the full-pool reference used as the ceiling is not undertrained within the range tested.
+
+\subsection{How Much Each Shift Reduces mAP (RQ1)}\label{sec:drop}
+
+Compound costs the source model the most (0.123 AP, 35.9\%), lighting slightly less (0.098 AP, 28.8\%), and weather little (0.022 AP, 6.5\%). No ceiling closes the gap to the source domain (Table~\ref{tab:drop}).
 
 \begin{table*}[t]
 \centering
@@ -22,9 +27,7 @@ compound & 0.219 & 0.123 (0.112--0.133) & 35.9\% & 0.257 & 0.085 & 0.258 & 0.084
 \tabnote{Remaining gap $= \mAPsrc - \text{ceiling}$. Ceilings are means over 2 seeds.}
 \end{table*}
 
-Table~\ref{tab:drop} gives the zero-shot drop of each shift and the gap that remains after each ceiling.
-
-\textbf{Interaction.} $\mathrm{Drop}(\text{compound}) - \mathrm{Drop}(\text{lighting}) - \mathrm{Drop}(\text{weather}) = +0.002$ AP (CI $-0.012$ to $+0.016$). The point estimate is close to 0, but the test is weak: the CI half-width is 0.014 AP, equal to 63\% of the entire weather effect (0.022 AP); the smallest interaction detectable with 80\% power is 0.020 AP, that is, 91\% of the weather effect. The correct conclusion is: \textbf{these data cannot detect an interaction smaller than about 0.014--0.020 AP.} This is not evidence that the compound shift is additive.
+\textbf{Interaction.} $\mathrm{Drop}(\text{compound}) - \mathrm{Drop}(\text{lighting}) - \mathrm{Drop}(\text{weather}) = +0.002$ AP (CI $-0.012$ to $+0.016$). The point estimate is close to 0, but the test is weak. The CI half-width is 0.014 AP, equal to 63\% of the entire weather effect (0.022 AP), and the smallest interaction detectable with 80\% power is 0.020 AP, that is, 91\% of the weather effect. \textbf{These data cannot detect an interaction smaller than about 0.014--0.020 AP.} This is not evidence that the compound shift is additive.
 
 \begin{table}[t]
 \centering
@@ -46,7 +49,7 @@ weather  & 0.015 (0.012--0.018) & 1.5 & 0.011 (0.007--0.014) & 1.1 \\
 \end{tabular}
 \end{table}
 
-The weather denominator (Table~\ref{tab:denom}) is only one and a half times the minimum with the 3-epoch ceiling and sits close to the minimum with the 12-epoch ceiling. Per class (3-epoch ceiling): pedestrian 0.022, car 0.018, traffic light 0.013, traffic sign 0.009, so traffic sign is already below the minimum. In 1,000 bootstrap resamples, the denominator falls below the minimum 115 times for traffic light and 713 times for traffic sign.
+\textbf{Recovery denominator.} Recovery divides by the distance from zero-shot to the ceiling, which must be at least 0.01 AP (Section~\ref{sec:metrics}). Lighting and compound are well above this minimum (Table~\ref{tab:denom}). Weather is only one and a half times the minimum with the 3-epoch ceiling and sits close to it with the 12-epoch ceiling. Per class on weather (3-epoch ceiling) the denominators are pedestrian 0.022, car 0.018, traffic light 0.013 and traffic sign 0.009, so traffic sign is already below the minimum. In 1,000 bootstrap resamples, the denominator falls below the minimum 115 times for traffic light and 713 times for traffic sign.
 
 \subsection{Recovery Curves (RQ2)}\label{sec:recovery}
 
@@ -75,7 +78,7 @@ full pool & 1 (18,015 images)       & 1 (1,985 images)           & 1 (1,738 imag
 \end{tabular}
 \end{table*}
 
-\textbf{At small $N$, fine-tuning makes the model worse than zero-shot.} Recovery is negative at $N \leq 50$ in all three shifts, and at $N = 100$ for weather (Table~\ref{tab:recovery}, Fig.~\ref{fig:rec-lighting}). The cause is the fixed schedule: 10 images receive 500 updates, that is, about 100 epochs. This is exactly the region where \aldi has its largest advantage, and Section~\ref{sec:decomp} shows that most of that advantage is due to FT overfitting. At large $N$, source forgetting also rises again (Section~\ref{sec:secondary}).
+\textbf{At small $N$, FT makes the model worse than zero-shot.} Recovery is negative at $N \leq 50$ in all three shifts, and at $N = 100$ for weather (Table~\ref{tab:recovery}, Fig.~\ref{fig:rec-lighting}). The cause is the fixed schedule: 10 images receive 500 updates, that is, about 100 epochs. This is the region where \aldi has its largest advantage over FT, and Section~\ref{sec:decomp} shows that most of that advantage is FT overfitting. Above $N = 100$ recovery rises steadily with $\ln N$. At large $N$, source forgetting also rises again (Section~\ref{sec:forgetting}).
 
 \begin{figure}[t]
 \centering
@@ -101,11 +104,11 @@ compound & \begin{tabular}[t]{@{}c@{}}undetermined\\(120/1,000)\end{tabular} & 0
 \end{tabular}
 \end{table}
 
-On lighting, against the 3-epoch ceiling, pedestrian recovers slowest (0.46; Table~\ref{tab:perclass}). Against the 12-epoch ceiling, traffic light is slowest (0.44) and pedestrian reaches 0.54 (0.40, 0.69), because 12 epochs raise the traffic light ceiling and lower the pedestrian ceiling. The ordering of the classes therefore depends on the ceiling, and it is not enough to separate re-learning the class distribution from learning new visual features. On compound and weather, the classes that can still be cited track each other closely.
+\textbf{Per class, the ordering depends on the ceiling.} On lighting, against the 3-epoch ceiling, pedestrian recovers slowest (0.46; Table~\ref{tab:perclass}). Against the 12-epoch ceiling, traffic light is slowest (0.44) and pedestrian reaches 0.54 (0.40, 0.69), because 12 epochs raise the traffic light ceiling and lower the pedestrian ceiling. The class ordering is therefore not enough to separate re-learning the class distribution from learning new visual features. On compound and weather, the classes that can still be cited track each other closely. Section~\ref{sec:instances} returns to the pedestrian figure.
 
 \subsection{12-Epoch versus 3-Epoch Ceiling}\label{sec:ceiling12}
 
-If the 3-epoch ceiling were undertrained, the recovery denominator would be small, recovery would be inflated, and every threshold would be a lower bound on the true requirement. The 12-epoch ceiling was run to test this. The rule, written before scoring: the 12-epoch ceiling replaces the 3-epoch ceiling as the denominator \textbf{regardless of the outcome}; ``materially higher'' means a paired difference $\geq 0.005$ AP with the lower CI bound above 0; both threshold tables are reported.
+\textbf{The 3-epoch ceiling is not materially undertrained relative to a schedule four times longer.} If it were, the recovery denominator would be too small, recovery would be inflated, and every threshold would be a lower bound on the true requirement. A 12-epoch full-pool run tests this. The rule was written before scoring: the 12-epoch ceiling replaces the 3-epoch ceiling as the denominator \textbf{regardless of the outcome}; ``materially higher'' means a paired difference $\geq 0.005$ AP with the lower CI bound above 0; both threshold tables are reported.
 
 \begin{table*}[t]
 \centering
@@ -130,10 +133,10 @@ compound & full pool (1,738)  & 0.2572 & 0.2578 & $+$0.0005 ($-$0.0021, $+$0.003
 \item \textbf{No ceiling is materially higher} (Table~\ref{tab:ceil}). On the lighting full pool, 12 epochs exceed 3 epochs by 0.003 AP: statistically significant, but below the preset level of 0.005.
 \item \textbf{On the small pools, 12 epochs either do not help or make things worse.} Compound is unchanged; weather and the 1,738-image lighting pool drop by 0.0021--0.0045 AP. This is consistent with 12 epochs starting to overfit at this pool size, but it has not been verified, and compound (also 1,738 images) does not drop.
 \item Per class, only traffic light ($+0.0077$) and traffic sign ($+0.0053$) on the lighting full pool are materially higher.
-\item Source forgetting is heavier at 12 epochs: $-0.043$ / $-0.015$ / $-0.032$ AP on the source test set (lighting / weather / compound), against $-0.026$ / $-0.005$ / $-0.018$ for the 3-epoch ceiling.
+\item Source forgetting is heavier at 12 epochs: $-0.043$ / $-0.015$ / $-0.032$ AP on the source test set (lighting / weather / compound), against $-0.026$ / $-0.005$ / $-0.018$ for the 3-epoch ceiling (Section~\ref{sec:forgetting}).
 \end{itemize}
 
-Per the rule, \mAPc is the 12-epoch ceiling: 0.2989 / 0.3310 / 0.2578. With this ceiling, the 3-epoch full-pool run becomes the top rung of the ladder and is a measurement, no longer equal to 1 by definition (Table~\ref{tab:rec2}, Figs.~\ref{fig:rec-lighting-e12} and~\ref{fig:rec-compound-e12}). Both ceilings are presented side by side; neither is chosen as better after the results have been seen.
+Per the rule, \mAPc is the 12-epoch ceiling: 0.2989 / 0.3310 / 0.2578. With this ceiling, the 3-epoch full-pool run becomes the top rung of the ladder. It is then a measurement, no longer equal to 1 by definition (Table~\ref{tab:rec2}, Figs.~\ref{fig:rec-lighting-e12} and~\ref{fig:rec-compound-e12}). Both ceilings are presented side by side; neither is chosen as better after the results have been seen.
 
 \begin{table*}[t]
 \centering
@@ -173,9 +176,11 @@ full pool, 3 epochs & 1 (by definition) & 0.95 (0.93, 0.97) & 1 (by definition) 
 \label{fig:rec-compound-e12}
 \end{figure}
 
-Conclusion: \textbf{the 3-epoch ceiling is not materially undertrained relative to a schedule four times longer.} Twelve epochs add only 0.003 AP on the largest pool and nothing on the small pools. Note that the 12-epoch lighting ceiling, about 216,000 image passes, is still much shorter than the standard 1$\times$ schedule; this test rules out undertraining within the range of 3 to 12 epochs at the locked LR, but it does not rule out every possibility.
+\textbf{Scope of this test.} Twelve epochs add only 0.003 AP on the largest pool and nothing on the small pools. The 12-epoch lighting ceiling, about 216,000 image passes, is still much shorter than the standard 1$\times$ schedule. The test rules out undertraining within the range of 3 to 12 epochs at the locked LR; it does not rule out every possibility.
 
-\section{Secondary Practical Result: Labeled-Budget Thresholds}\label{sec:thresholds}
+\section{Labeled-Budget Thresholds}\label{sec:thresholds}
+
+The thresholds are a secondary, practical result. Under the schedule used here, FT breaks even with zero-shot at about 100 labeled images on lighting and compound and at 250 on weather. Reaching 75\% recovery takes 1,000 images on compound and 5,000 on lighting. The 90\% threshold depends on the ceiling, and weather cannot be determined against the 12-epoch ceiling. Each threshold is the smallest ladder rung whose mean recovery reaches the level (Section~\ref{sec:metrics}).
 
 \subsection{Thresholds against the Two Ceilings (RQ3)}\label{sec:thr-two}
 
@@ -206,16 +211,16 @@ weather  & \NBE & 250 (250) & undetermined \\
 \end{table*}
 
 \begin{itemize}
-\item \textbf{Lighting:} \NBE is unchanged (Table~\ref{tab:thr}). \Nsf stays at the 5,000 rung, but only narrowly against the 12-epoch ceiling (recovery 0.76, CI 0.73--0.79). \Nnf moves from 10,000 up to the full pool, because recovery at $N = 10{,}000$ falls from 0.91 to 0.86.
-\item \textbf{Compound:} \NBE and \Nsf are unchanged. \Nnf was previously not determined within the pool; with the 12-epoch ceiling, the 3-epoch full-pool rung reaches a recovery of 0.99, so $\Nnf = 1{,}738$.
+\item \textbf{Lighting:} \NBE is unchanged between the ceilings (Table~\ref{tab:thr}). \Nsf stays at the 5,000 rung, but only narrowly against the 12-epoch ceiling (recovery 0.76, CI 0.73--0.79). \Nnf moves from 10,000 up to the full pool, because recovery at $N = 10{,}000$ falls from 0.91 to 0.86.
+\item \textbf{Compound:} \NBE and \Nsf are unchanged. Against the 3-epoch ceiling \Nnf is not determined within the pool; against the 12-epoch ceiling, the 3-epoch full-pool rung reaches a recovery of 0.99, so $\Nnf = 1{,}738$.
 \item \textbf{Weather is undetermined against the 12-epoch ceiling:} the denominator is only 0.011 AP, and 339 of the 1,000 bootstrap resamples of the recovery curve are undetermined. The 3-epoch full-pool run is even 0.0045 AP above the 12-epoch ceiling.
 \item \textbf{Why \Nnf for weather and compound is not determined within the pool against the 3-epoch ceiling:} the largest rung actually measured is $N = 1{,}000$ (recovery 0.77 and 0.87); the next rung is the ceiling itself, equal to 1 by definition. The data only show that $\Nnf > 1{,}000$.
-\item Three thresholds should be read with caution: weather $\Nsf = 1{,}000$ (recovery 0.77, lower CI bound 0.66); lighting $\Nnf = 10{,}000$ against the 3-epoch ceiling (lower CI bound 0.895); lighting $\NBE = 100$ (recovery $+0.01$, CI contains 0, a narrow break-even).
+\item \textbf{Three thresholds should be read with caution:} weather $\Nsf = 1{,}000$ (recovery 0.77, lower CI bound 0.66); lighting $\Nnf = 10{,}000$ against the 3-epoch ceiling (lower CI bound 0.895); lighting $\NBE = 100$ (recovery $+0.01$, CI contains 0, a narrow break-even).
 \end{itemize}
 
 \subsection{Log-Linear Fit on the Positive Region}\label{sec:fit}
 
-The fit is used only to interpolate between rungs. With the 3-epoch ceiling, all three shifts have a positive region starting at $N = 250$, but only lighting has at least 4 rungs (250--10,000, 6 rungs). With the 12-epoch ceiling, the 3-epoch full-pool rung belongs to the fit region, so compound reaches 4 rungs. The weather fit against the 12-epoch ceiling is not cited.
+The fit of Eq.~\eqref{eq:fit} is used only to interpolate between rungs; the ladder interval remains the main result. With the 3-epoch ceiling, all three shifts have a positive region starting at $N = 250$, but only lighting has at least 4 rungs (250--10,000, 6 rungs). With the 12-epoch ceiling, the 3-epoch full-pool rung belongs to the fit region, so compound reaches 4 rungs. The weather fit against the 12-epoch ceiling is not cited.
 
 \begin{table*}[t]
 \centering
@@ -235,15 +240,15 @@ compound & 12 epochs & 250--1,738, 4 rungs  & 0.9937 & 680 (530--880)       & 1,
 \end{table*}
 
 \begin{itemize}
-\item Lighting (Table~\ref{tab:fit}): \Nsf lies in the range 3,570--4,690 images and \Nnf in the range 9,200--12,800 images, depending on the ceiling. The threshold against the 3-epoch ceiling is a lower bound and the one against the 12-epoch ceiling is an upper bound, because the large rungs of the ladder are trained for only 3 epochs. Both fall within the corresponding ladder interval; the ladder interval remains the main result.
-\item A high $R^2$ on the fit region is not strong evidence, because the region has only 4--7 points that are nearly collinear in $\ln N$. A more meaningful test is a held-out check: a fit on the three lighting rungs 250, 500 and 1,000 predicts 0.663 / 0.812 / 0.924 at $N = 2{,}000$ / $5{,}000$ / $10{,}000$, against measured values of 0.660 / 0.804 / 0.911 (3-epoch ceiling). The error grows with $N$ ($+0.003$, $+0.008$, $+0.013$), so the fit is slightly optimistic when extrapolating.
-\item Sensitivity to the choice of region: if the region starts at the point estimate of \NBE ($N = 100$), the lighting $R^2$ drops to 0.973 with the 3-epoch ceiling; the $N = 100$ rung is not yet in the log-linear region.
-\item The full-pool point lies almost exactly on the log-linear line of the smaller rungs (predicted 1.007 against the 3-epoch ceiling): according to the data, the lighting curve has not saturated.
+\item \textbf{Lighting} (Table~\ref{tab:fit}): \Nsf lies in the range 3,570--4,690 images and \Nnf in the range 9,200--12,800 images, depending on the ceiling. The threshold against the 3-epoch ceiling is a lower bound and the one against the 12-epoch ceiling is an upper bound, because the large rungs of the ladder are trained for only 3 epochs. Both fall within the corresponding ladder interval.
+\item \textbf{Held-out check.} A high $R^2$ is not strong evidence here, because the region has only 4--7 points that are nearly collinear in $\ln N$. A fit on the three lighting rungs 250, 500 and 1,000 predicts 0.663 / 0.812 / 0.924 at $N = 2{,}000$ / $5{,}000$ / $10{,}000$, against measured values of 0.660 / 0.804 / 0.911 (3-epoch ceiling). The error grows with $N$ ($+0.003$, $+0.008$, $+0.013$), so the fit is slightly optimistic when extrapolating.
+\item \textbf{Choice of region.} If the region starts at the point estimate of \NBE ($N = 100$), the lighting $R^2$ drops to 0.973 with the 3-epoch ceiling; the $N = 100$ rung is not yet in the log-linear region.
+\item \textbf{No saturation on lighting.} The full-pool point lies almost exactly on the log-linear line of the smaller rungs (predicted 1.007 against the 3-epoch ceiling).
 \end{itemize}
 
 \subsection{Weather in Raw AP}\label{sec:weather-raw}
 
-Table~\ref{tab:weatherap} gives the weather reliable mAP at each rung and its change from zero-shot.
+Because the weather denominator is close to the minimum, weather is also reported in raw AP. FT is below zero-shot up to $N = 100$ and gains 0.012 AP at $N = 1{,}000$, which is already on par with the 12-epoch ceiling (Table~\ref{tab:weatherap}).
 
 \begin{table}[t]
 \centering
@@ -271,6 +276,8 @@ full pool, 12 epochs & 0.3310 & $+$0.0109 \\
 
 \subsection{Comparison across Shifts at the Same Pool Size (RQ4)}\label{sec:rq4}
 
+When all three shifts are given the same pool of 1,738 images, they recover at nearly the same rate. The differences between shifts in Section~\ref{sec:thr-two} therefore come mainly from the magnitude of the ceiling and the pool size, not from the speed of learning.
+
 \begin{table*}[t]
 \centering
 \caption{Pool of 1,738 images, 3-epoch ceiling (2 seeds per shift).}
@@ -288,4 +295,180 @@ compound & 0.66 (0.61, 0.71) & 0.87 (0.82, 0.91) & 1,000 & not determined within
 \end{tabular}
 \end{table*}
 
-At the same pool size (Table~\ref{tab:rq4}), lighting and compound recover at almost the same rate; weather is slower at $N = 500$ but catches up at $N = 1{,}000$, and all three have $\Nsf = 1{,}000$. The differences between shifts in Section~\ref{sec:thr-two} therefore come mainly from the magnitude of the ceiling and the pool size, not from the speed of learning. Against the 12-epoch ceiling on the 1,738-image pool: lighting has $\Nsf = \Nnf = 1{,}000$ (recovery 0.91, CI 0.84--0.97), compound has $\Nsf = 1{,}000$ and $\Nnf = 1{,}738$, and weather is undetermined (denominator 0.0099 AP).
+Lighting and compound are almost identical (Table~\ref{tab:rq4}). Weather is slower at $N = 500$ but catches up at $N = 1{,}000$, and all three have $\Nsf = 1{,}000$. Against the 12-epoch ceiling on the 1,738-image pool, lighting has $\Nsf = \Nnf = 1{,}000$ (recovery 0.91, CI 0.84--0.97), compound has $\Nsf = 1{,}000$ and $\Nnf = 1{,}738$, and weather is undetermined (denominator 0.0099 AP).
+
+\section{What the Curves Depend On: Labeled Instances and the Choice of Subset}\label{sec:drivers}
+
+The curves and thresholds above count labeled images and average over three random subsets. This section asks two things of the same scores: whether a class's gain follows its labeled instances instead of the images, and how much the result depends on which images were drawn. Neither analysis gives a firm answer. No instance effect is detected at a fixed image step, with low sensitivity. Among random subsets, no spread clearly above training noise remains at large $N$. Both analyses use only the existing scores and the train annotations. Their reading rules were fixed before they ran but after the per-rung results were known (Section~\ref{sec:rules}), so \textbf{every reading in this section is descriptive, not confirmatory.}
+
+\subsection{Labeled Instances versus Images}\label{sec:instances}
+
+\textbf{Why the question arises.} The classes are not equally dense in the pools (Table~\ref{tab:density}). The source pool has 13,170 pedestrians on 9,804 images (1.34 per image); the lighting pool has 12,265 on 18,015 images (0.68 per image). A lighting budget of $N$ images therefore carries about half as many pedestrian labels as the same budget on the source domain. The slow recovery of pedestrian on lighting (0.46 at $N = 1{,}000$, Table~\ref{tab:perclass}) could then come partly from fewer labels, not only from visual difficulty, and a threshold counted in images could reflect the label density of this dataset.
+
+\begin{table}[t]
+\centering
+\caption{Labeled instances per image in each train pool.}
+\label{tab:density}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pool (images) & pedestrian & car & traffic light & traffic sign \\
+\midrule
+source (9,804)    & 1.34 & 11.17 & 2.10 & 3.54 \\
+compound (1,738)  & 0.56 & 8.71  & 3.34 & 2.97 \\
+weather (1,985)   & 1.64 & 9.93  & 3.00 & 3.27 \\
+lighting (18,015) & 0.68 & 9.18  & 2.96 & 3.25 \\
+\bottomrule
+\end{tabular}
+\tabnote{Counted from the train annotations after the label cleaning shared by the whole pipeline.}
+\end{table}
+
+\textbf{Regression.} The observations, the regressors and the identification problem are described in Section~\ref{sec:d1-design}. Of the 276 class steps, 275 enter the log form. The pooled specifications are confounded with the position on the ladder, so the primary reading is the \emph{within} specification, which uses only the differences between seeds at the same image step.
+
+\begin{table*}[t]
+\centering
+\caption{Regression of the per-class AP step on the log steps of instances and images (95\% stratified bootstrap CI, 1,000 resamples).}
+\label{tab:instreg}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Specification & Obs. & Coefficient of $\Delta\ln(\text{instances})$ & Coefficient of $\Delta\ln(\text{images})$ & $R^2$ & VIF & Leave-one-shift-out RMSE \\
+\midrule
+images only           & 275 & --- & $+$0.0242 ($+$0.0180, $+$0.0299) & 0.117 & --- & 0.0075 \\
+instances only        & 275 & $+$0.0116 ($+$0.0093, $+$0.0141) & --- & 0.184 & --- & 0.0073 \\
+both                  & 275 & $+$0.0094 ($+$0.0049, $+$0.0128) & $+$0.0135 ($+$0.0072, $+$0.0207) & 0.214 & 1.2 & 0.0072 \\
+both, class effects   & 275 & $+$0.0099 ($+$0.0056, $+$0.0132) & $+$0.0129 ($+$0.0063, $+$0.0198) & 0.241 & 1.2 & 0.0071 \\
+\textbf{within (primary reading)} & 275 & $\mathbf{+0.0055}$ ($\mathbf{-0.0017}$, $\mathbf{+0.0143}$) & --- & 0.067 (within) & --- & --- \\
+\midrule
+both, pedestrian      & 68  & $+$0.0107 ($+$0.0056, $+$0.0148) & $+$0.0105 ($-$0.0058, $+$0.0258) & 0.366 & 1.0 & 0.0072 \\
+both, car             & 69  & $-$0.0035 ($-$0.0357, $+$0.0165) & $+$0.0335 ($+$0.0085, $+$0.0615) & 0.181 & 3.4 & 0.0078 \\
+both, traffic light   & 69  & $+$0.0113 ($+$0.0011, $+$0.0257) & $+$0.0034 ($-$0.0223, $+$0.0247) & 0.213 & 1.7 & 0.0068 \\
+both, traffic sign    & 69  & $+$0.0024 ($-$0.0145, $+$0.0153) & $+$0.0241 ($+$0.0074, $+$0.0469) & 0.162 & 2.3 & 0.0071 \\
+\bottomrule
+\end{tabular}
+\tabnote{Coefficients are in AP per unit of the log step. The within specification absorbs every shift $\times$ class $\times$ step cell, so only differences between seeds at the same image step remain. All other rows are confounded with the position on the ladder and are reported without a verdict. The step from the source model to the first rung is not included.}
+\end{table*}
+
+\textbf{No instance effect is detected at a fixed image step.} The within coefficient is $+0.0055$ AP per unit of $\Delta\ln(\text{instances})$, with a CI of $-0.0017$ to $+0.0143$ that contains 0 (Table~\ref{tab:instreg}). The upper bound means that, at the same image step, doubling the instances of a class ($\Delta\ln = 0.69$) goes with at most about $+0.010$ AP for that class. This reading pools the four classes and rests only on the differences between 3 seeds, so its sensitivity is low: it does not exclude a density effect.
+
+\textbf{The pooled rows carry no verdict.} The instances-only model has $R^2 = 0.18$ and a leave-one-shift-out RMSE of 0.0073, against 0.12 and 0.0075 for the images-only model. Per class, the CI of the instance coefficient lies above 0 for pedestrian and traffic light, and the CI of the image coefficient lies above 0 for car and traffic sign. The two coefficients of one class are not compared directly (pedestrian: $+0.0107$ and $+0.0105$), so no class is said to follow one regressor. Car appears on about 99\% of the images and traffic sign on about 80\%; for these two classes the instance step tracks the image step (correlation 0.84 and 0.75, against 0.19 for pedestrian) and their separate coefficients are less reliable. The raw form, without logarithms, has a within $R^2$ of 0.002 and per-class VIFs in the thousands; it is not read.
+
+\textbf{The 0.46 pedestrian figure against the four ceilings.} The 0.46 is the lighting pedestrian recovery at $N = 1{,}000$ against the 3-epoch full-pool ceiling, a model trained on all 18,015 lighting images. Changing the ceiling changes the level:
+\begin{itemize}
+\item Against the 3-epoch matched-pool ceiling (1,738 images, the cross-shift reference of Section~\ref{sec:rq4}), the same runs reach 0.75 (0.56, 1.03). Weather pedestrian is 0.85 (0.62, 1.07), with 8 of 1,000 bootstrap resamples undetermined. Compound is undetermined in this cell (120 of 1,000 resamples have a denominator at or below 0.01).
+\item Most of the difference in level (0.46 against 0.75) therefore comes from the lighting ceiling being trained on a pool about ten times larger. Against the matched-pool ceiling, pedestrian is still the lowest lighting class (car 0.87, traffic light 0.85, traffic sign 0.89), with overlapping CIs.
+\item Against the 12-epoch ceilings, lighting pedestrian is 0.54 (0.40, 0.69) on the full pool and 0.90 (0.67, 1.20) on the matched pool, and traffic light becomes the slowest lighting class (0.44 and 0.76).
+\end{itemize}
+The comparison of ceilings does not test instance density. It explains the level of the figure, not what is left. The remaining difference between lighting at 0.75 (0.68 pedestrians per image) and weather at 0.85 (1.64 per image) points in the direction of the density hypothesis, but the CIs overlap, so it supports no conclusion.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{instance_recovery.png}
+\caption{Per-class recovery (seed means, each shift against its own 3-epoch full-pool ceiling) plotted against labeled target images (top row) and against labeled instances of the class (bottom row). Weather traffic sign is omitted because its denominator is undefined.}
+\label{fig:instances}
+\end{figure*}
+
+\textbf{Conclusion.} The available data neither show nor exclude that thresholds counted in images are an artefact of the label density of BDD100K. Fig.~\ref{fig:instances} plots per-class recovery on both axes for visual comparison. On the instance axis, recovery is still measured against each shift's own 3-epoch full-pool ceiling, so a comparison between shifts on that axis has the same limit as the 0.46 figure.
+
+\subsection{Spread over Sampling Seeds}\label{sec:seedspread}
+
+\textbf{Why the spread matters.} If the standard deviation (SD) of the result over random subsets falls as $N^{-1/2}$, the result behaves like an average over independently drawn images, and one random subset is about as good as another. If the SD stops falling at a level above training noise, some subsets are persistently better than others, which would leave room for selecting images deliberately. The SD over the 3 sampling seeds, its finite-pool-corrected slope on $\ln N$ and the training-noise reference are defined in Section~\ref{sec:d1-design}. Pooled over the shifts (3 degrees of freedom), the training noise is 0.3 (0.2, 1.2) $\times 10^{-3}$ AP.
+
+\begin{table}[t]
+\centering
+\caption{SD of reliable mAP over 3 sampling seeds, in $10^{-3}$ AP; in parentheses, the SD in units of recovery against the 3-epoch ceiling.}
+\label{tab:sd}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$N$ & compound & weather & lighting \\
+\midrule
+10     & 5.7 (0.150) & 10.6 (0.687) & 1.2 (0.023) \\
+25     & 4.4 (0.115) & 8.9 (0.574)  & 1.3 (0.024) \\
+50     & 2.5 (0.065) & 5.0 (0.322)  & 3.3 (0.064) \\
+100    & 3.0 (0.080) & 5.1 (0.332)  & 1.7 (0.033) \\
+250    & 0.5 (0.013) & 1.3 (0.084)  & 2.0 (0.038) \\
+500    & 0.5 (0.014) & 0.3 (0.017)  & 1.0 (0.018) \\
+1,000  & 0.2 (0.006) & 0.2 (0.014)  & 0.6 (0.012) \\
+2,000  &             &              & 1.0 (0.019) \\
+5,000  &             &              & 0.8 (0.015) \\
+10,000 &             &              & 0.4 (0.007) \\
+\bottomrule
+\end{tabular}
+\tabnote{Pooled training noise: 0.3 (0.2, 1.2) $\times 10^{-3}$ AP.}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Slope of $\ln \mathrm{SD}$ on $\ln N$ for reliable mAP (95\% CI).}
+\label{tab:sdslope}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Shift & Rungs & Finite-pool corrected (primary) & Uncorrected & $\chi^2/\mathrm{df}$ & CI covers $-1/2$ & CI below 0 \\
+\midrule
+compound & 7  & $-$0.65 ($-$0.96, $-$0.34) & $-$0.73 ($-$1.04, $-$0.42) & 0.39 & yes & yes \\
+weather  & 7  & $-$0.87 ($-$1.18, $-$0.56) & $-$0.93 ($-$1.24, $-$0.62) & 0.68 & no (steeper) & yes \\
+lighting & 10 & $-$0.14 ($-$0.33, $+$0.04) & $-$0.18 ($-$0.37, $-$0.00) & 0.45 & no & no \\
+pooled   & 24 & $-$0.40 ($-$0.54, $-$0.26) & $-$0.45 ($-$0.59, $-$0.31) & 1.40 & yes & yes \\
+\bottomrule
+\end{tabular}
+\tabnote{The pooled slope averages shifts whose slopes are incompatible (weather and lighting); it is not read on its own. The uncorrected slope is the plain $N^{-1/2}$ form, kept for reference.}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{seed_spread_reliable.png}
+\caption{SD of reliable mAP over the 3 sampling seeds against $N$, with 95\% chi-square intervals, for compound, weather and lighting. Solid line: fitted power law without the finite-pool correction (the legend also gives the corrected slope, which is the primary one in Table~\ref{tab:sdslope}); dashed line: slope $-1/2$; open diamond: training noise at the full pool (2 seeds); gray band and dotted line: pooled training noise (95\% interval and point estimate).}
+\label{fig:seedspread}
+\end{figure*}
+
+\textbf{Compound is consistent with $-1/2$, weather is steeper, lighting is flat at a very low level} (Tables~\ref{tab:sd} and~\ref{tab:sdslope}, Fig.~\ref{fig:seedspread}).
+\begin{itemize}
+\item \textbf{Compound:} the corrected slope is $-0.65$ ($-0.96$, $-0.34$). It covers $-1/2$ and lies below 0, which is consistent with averaging over randomly drawn images.
+\item \textbf{Weather:} the slope is $-0.87$ ($-1.18$, $-0.56$), steeper than $-1/2$. In both compound and weather, the spread left at $N = 1{,}000$ ($0.2 \times 10^{-3}$ AP) is at the level of the measured training noise.
+\item \textbf{Lighting:} the slope is $-0.14$ ($-0.33$, $+0.04$), nearly flat. But the SD is very low from the first rung: $1.2 \times 10^{-3}$ AP at $N = 10$, that is, 0.023 units of recovery (95\% interval 0.012--0.143), against $5.7 \times 10^{-3}$ on compound and $10.6 \times 10^{-3}$ on weather. At this rung FT falls below the source model in all three seeds (mean recovery $-1.17$).
+\item \textbf{Per class} (corrected slopes): every class on compound and weather has a slope below 0 that covers $-1/2$. On lighting, pedestrian ($-0.39$; $-0.57$, $-0.21$) and traffic light ($-0.37$; $-0.55$, $-0.19$) cover $-1/2$, although the power law fits traffic light poorly ($\chi^2/\mathrm{df} = 3.81$); traffic sign ($-0.31$; $-0.49$, $-0.13$) is shallower than $-1/2$; car is nearly flat ($-0.09$; $-0.27$, $+0.10$).
+\end{itemize}
+
+\textbf{No reliable floor is clearly above training noise.} A variance model with a floor, $s^2 = \sigma_{\mathrm{floor}}^2 + c\,(1/N - 1/M)$ with $M$ the pool size, is fitted per shift (parametric bootstrap, 1,000 resamples). A floor is ``clearly above noise'' when its lower CI bound exceeds the upper CI bound of the pooled training noise. For reliable mAP this holds in no shift (Table~\ref{tab:sdfloor}). The lighting floor, 1.5 (0.9, 2.0) $\times 10^{-3}$ AP or about 0.03 units of recovery, is about four times the point estimate of the pooled training noise, but its CI overlaps the upper noise bound of $1.2 \times 10^{-3}$; the data cannot separate the two.
+
+\begin{table}[t]
+\centering
+\caption{Fitted SD floor against the pooled training noise ($10^{-3}$ AP, 95\% CI).}
+\label{tab:sdfloor}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Shift, class & $\sigma_{\mathrm{floor}}$ & Training noise & Clearly above \\
+\midrule
+compound, reliable      & 0.0 (0.0, 2.1) & 0.3 (0.2, 1.2) & no \\
+weather, reliable       & 0.0 (0.0, 4.1) & 0.3 (0.2, 1.2) & no \\
+lighting, reliable      & 1.5 (0.9, 2.0) & 0.3 (0.2, 1.2) & no \\
+compound, pedestrian    & 2.2 (0.0, 7.4) & 0.9 (0.5, 3.3) & no \\
+weather, pedestrian     & 2.8 (0.0, 6.6) & 0.9 (0.5, 3.3) & no \\
+lighting, pedestrian    & 4.5 (2.0, 7.7) & 0.9 (0.5, 3.3) & no \\
+compound, traffic light & 4.1 (2.2, 5.9) & 0.5 (0.3, 1.9) & yes (not read) \\
+\bottomrule
+\end{tabular}
+\tabnote{Seven of the 15 fitted rows (3 shifts $\times$ reliable mAP and 4 classes). Only compound traffic light is flagged, and its model does not fit ($c \approx 0$).}
+\end{table}
+
+Of the 15 fitted rows, only compound traffic light is flagged. Three rows have $c \leq 0$, meaning the variance model finds no component that falls as $1/N$ although the power-law slope of the same rows is below 0: compound traffic light ($c \approx 0$, power-law $\chi^2/\mathrm{df} = 2.39$), compound traffic sign (the percentile interval of the floor does not even contain the point estimate) and lighting traffic light. The variance model does not describe these rows, so they are not read, including the flag.
+
+\textbf{Reading for the choice of subset.} Under the slope reading, the spread on compound falls as expected for averages over randomly drawn images, and on weather it falls faster; in both, what is left at $N = 1{,}000$ is at the level of the measured training noise. Lighting is flat, but at a very low level, and by the floor rule it is not clearly above training noise. These readings describe how much random subsets differ from one another; they do not measure how much room deliberate selection has. At small $N$, compound and weather spread widely (SD of 0.15 and 0.69 units of recovery at $N = 10$). There the choice of images may matter, or training noise may be larger at small $N$; the two are not separated.
+
+This reading has a hard limit. \textbf{The SD over random subsets does not bound what active selection can reach:} a deliberately chosen subset can lie outside the distribution of random subsets. A direct answer needs a run with active selection.
+
+\textbf{Caveats.}
+\begin{itemize}
+\item \emph{Training noise is assumed not to depend on $N$,} and this is untested. Noise is measured only at the full pool. At a ladder rung the seed changes both the subset and the training randomness, and the small rungs run 500 updates (about 100 epochs at $N = 10$), so training noise there may be much larger. The SD at small $N$ includes that part. A slope steeper than $-1/2$, as on weather, can also arise if training noise falls with $N$. Every comparison of a floor with noise rests on this assumption.
+\item \emph{The intervals are approximate.} The rungs of one seed are nested, so the SDs of adjacent rungs are correlated, while the slope and floor intervals treat them as independent. On synthetic nested data the coverage of the slope interval is about 89\%, not 95\%.
+\item \emph{Training noise comes from 2 seeds per shift} (1 degree of freedom), so it is very wide; the pooled estimate is still wide.
+\item \emph{The test sets differ in size:} 756 images for compound, 933 for weather, 4,869 for lighting. The SD over seeds includes how differences between models show up on a finite test set. This may be part of why lighting spreads less; it has not been tested.
+\end{itemize}
