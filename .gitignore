@@ -298,6 +298,3 @@ __marimo__/
 .venvs/
 .superpowers/
 
-# Overleaf upload bundle (rebuilt from docs/overleaf/)
-/docs/overleaf_ieee.zip
-/docs/overleaf_ieee_8p.zip

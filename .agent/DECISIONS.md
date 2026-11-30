@@ -411,3 +411,9 @@ Written while the revision queue was running, before any revision run was scored
 - **Known detail:** `frozen_plan.json` and the run records carry absolute paths of the machine at scoring time (some still under the old `CV-final` location). They are provenance and are left as scored; the files must not be edited, since the scoring outputs are frozen.
 - **Third exception to "never commit `runs/`"**, next to `data/split_reference/` and `docs/results/`. Everything else under `runs/` stays ignored, including the frozen plans themselves (`final_plan.json`) and the `.opened` markers.
 - These directories are final: each plan was scored once and is never scored again.
+
+## 2026-11-30: the two Overleaf upload bundles are tracked
+
+- **User decision ("2 file zip và kết quả chấm commit luôn"):** `docs/overleaf_ieee.zip` (full paper) and `docs/overleaf_ieee_8p.zip` (8-page version) are committed, about 1.6 MB and 0.4 MB. This replaces the 2026-11-25 note that the zip is gitignored.
+- They are copies: rebuild both by zipping the contents of `docs/overleaf/` and `docs/overleaf_8p/` whenever the sources change, and commit them together with the sources.
+- The same decision tracks `runs/local/at/scored/` on the branch `alt-2` (recorded there).
