@@ -18,6 +18,7 @@ Plan: `.agent/plans/active/2026-11-21-lecturer-review-revision.md`.
 - [x] English IEEE paper for Overleaf: `docs/overleaf/` written, verified, reviewed (5 lenses), linted; `docs/overleaf_ieee.zip` built (2026-11-23).
 - [ ] Paper, user's side: fill the author block; decide whether to cut the 362-word abstract to 150–250; first compile on Overleaf; say whether to commit `docs/overleaf/`.
 - [x] Pull of `0bbeabd` finished 2026-11-23 (a windowless Word process held a .docx; stopped with the user's approval).
+- [x] Pull `bcb8b2b`; after the user confirms the `results_direction*_vi.md` to `results_direction*.md` rename, update the references in `docs/lecturer_update_2026-11-30_vi.md` and `docs/overleaf/README.md`, then commit and push (done 2026-12-01).
 - [ ] Phase 4, the user's own step: write the report from their template (control arm first; both threshold tables; no Kaggle runs), the reply to the lecturer and the README introduction. Kaggle is already out of the repo and the notes; `CLAUDE.md` is already rewritten.
 
 ## Local fresh rerun (RTX 3060, from 2026-11-05; Kaggle dropped)

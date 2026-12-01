@@ -1,11 +1,18 @@
 # Handoff
 
-Updated 2026-11-23, Asia/Saigon.
+Updated 2026-12-01, Asia/Saigon.
 
-## 2026-11-30: paper restructured around both follow-up directions (latest)
+## 2026-12-01: result notes renamed, references fixed (latest)
+
+- Pulled `bcb8b2b` (`docs/tong_hop_nghien_cuu_vi.md`, the detailed synthesis of main, direction 1 and direction 2).
+- The user renamed `docs/results_direction{1,2}_vi.md` to `docs/results_direction{1,2}.md` (content unchanged) and rebuilt `docs/bao_cao_hai_huong_bo_sung_2026-11-30.docx`.
+- Every reference now uses the new names: `docs/lecturer_update_2026-11-30_vi.md`, `docs/overleaf/README.md`, `docs/tong_hop_nghien_cuu_vi.md`, and the two paths inside the `.docx` (edited in its XML, not rebuilt with pandoc, so the user's version is kept). Committed and pushed to `main`.
+- **Open:** unchanged from 2026-11-30 below.
+
+## 2026-11-30: paper restructured around both follow-up directions
 
 - **Paper (`docs/overleaf/`) rewritten as one study:** main result on two methods (ALDI++, Adaptive Teacher), new Section VI (target accuracy versus source retention, absorbs source forgetting), new Section IX (labeled instances, seed spread), eleven figures. Written by five parallel writers and checked by four reviewers (numbers old and new, claims, LaTeX); all 14 corrections applied. **Not compiled:** no TeX on this machine; build on Overleaf (`docs/overleaf_ieee.zip`, gitignored, rebuilt).
-- **Sources on `main`:** `docs/results_direction1_vi.md` (from `alt-1`) and `docs/results_direction2_vi.md` (from `alt-2`). Tables and code of the two directions stay on their branches; neither branch is merged.
+- **Sources on `main`:** `docs/results_direction1.md` (from `alt-1`) and `docs/results_direction2.md` (from `alt-2`). Tables and code of the two directions stay on their branches; neither branch is merged.
 - **Report for the lecturer:** `docs/lecturer_update_2026-11-30_vi.md` (draft; its three questions in section 4 are proposals, not team decisions).
 - **Two versions (2026-11-30):** `docs/overleaf/` is the full paper; `docs/overleaf_8p/` is the 8-page IEEE version (one `main.tex`, 7 tables, 3 figures, about 4,400 words; written and reviewed from the full paper). Zips `docs/overleaf_ieee.zip` and `docs/overleaf_ieee_8p.zip` are gitignored.
 - **Lecturer report as Word:** `docs/bao_cao_hai_huong_bo_sung_2026-11-30.docx`, built with pandoc from `docs/lecturer_update_2026-11-30_vi.md`.

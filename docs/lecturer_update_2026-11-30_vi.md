@@ -5,7 +5,7 @@ Kính gửi thầy. Sau góp ý tiếp theo của thầy, nhóm em đã làm son
 - **Hướng 2 (phương pháp DAOD thứ hai):** kết quả chính của ALDI++ được lặp lại với Adaptive Teacher ở cả N = 10 và N = 100, trên cả ba shift.
 - **Hướng 1 (ba phân tích trên kết quả đã có):** dự đoán của thầy về mặt đánh đổi target–source khớp với dữ liệu; hai câu hỏi về mật độ instance và active learning chưa kết luận được dứt khoát.
 
-Chi tiết đầy đủ nằm ở `docs/results_direction1_vi.md` và `docs/results_direction2_vi.md`.
+Chi tiết đầy đủ nằm ở `docs/results_direction1.md` và `docs/results_direction2.md`.
 
 ## 1. Hướng 2: Adaptive Teacher với nhánh replay riêng
 

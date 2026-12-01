@@ -22,7 +22,7 @@ Nghiên cứu đo lượng ảnh target có nhãn mà một detector (Faster R-C
 | Đã chạy | Ba plan đóng băng: campaign (87 bộ dự đoán: source model, 80 run fine-tune, 6 run đối chứng COCO), RQ5 (46 run ALDI++ và replay), bổ sung (42 run: ceiling 12 epoch, seed replay bổ sung, thí nghiệm cân bằng lượt ảnh có nhãn) | Ba phân tích trên 354 lượt chấm của ba plan đóng băng trên `main` và annotation của tập train; không huấn luyện thêm, không chấm lại, không mở nhãn test; chỉ dùng CPU, chạy một lần với `--seed 0` | 49 run trên RTX 3060 (`at-adapt`, `at-replay`, `at-noalign`), một plan đóng băng mới (49 bộ dự đoán, 100 lượt chấm) |
 | Trạng thái | Chấm đúng một lần mỗi plan: 2026-11-06 (campaign), 2026-11-07 (RQ5), 2026-11-23 (bổ sung). Điều kiện nêu luận điểm chính thỏa ở N = 10 và N = 100 | Chạy ngày 2026-11-25. **Mọi cách đọc là mô tả, không phải kiểm định xác nhận** | Chấm đúng một lần ngày 2026-11-29. Luật G: REPLICATED ở N = 10 và N = 100, cho cả ALDI++ và Adaptive Teacher. Nhánh không merge vào `main` |
 | Bảng kết quả | `docs/results/campaign/`, `docs/results/rq5/` (trên `main`); kết quả chấm gốc `runs/local/{campaign,rq5,revision}/scored/` | `docs/results/direction1/{instances,seed_spread,retention}/` (chỉ trên `alt-1`) | `docs/results/at/` (chỉ trên `alt-2`); kết quả chấm gốc `runs/local/at/scored/` (chỉ trên `alt-2`) |
-| Ghi chú kết quả | `docs/results_local_rq1_rq4_vi.md`, `docs/results_rq5_vi.md` | `docs/results_direction1_vi.md` (có trên `main`); `docs/direction1_report_vi.md` (trên `alt-1`) | `docs/results_direction2_vi.md` (có trên `main`) |
+| Ghi chú kết quả | `docs/results_local_rq1_rq4_vi.md`, `docs/results_rq5_vi.md` | `docs/results_direction1.md` (có trên `main`); `docs/direction1_report_vi.md` (trên `alt-1`) | `docs/results_direction2.md` (có trên `main`) |
 | Luật và quyết định | `.agent/DECISIONS.md` (2026-11-03, 2026-11-05, 2026-11-21 và các phần bổ sung, 2026-11-23) | `.agent/DECISIONS.md` mục 2026-11-25 (trên `alt-1`); `.agent/plans/active/2026-11-24-direction-1-analyses.md` | `.agent/DECISIONS.md` các mục 2026-11-28, 2026-11-29, 2026-11-30 (trên `alt-2`) |
 | Phần trong tài liệu này | Mục 4 và 5 | Mục 6 | Mục 7 |
 
@@ -128,7 +128,7 @@ Sau đợt bổ sung, giảng viên góp ý tiếp và nhóm làm song song hai 
 | Nhãn test | Không chấm lại plan nào, không mở nhãn test; chỉ đọc `runs/local/{campaign,rq5,revision}/scored/` và annotation của tập train | Một plan đóng băng mới (49 bộ dự đoán), chấm đúng một lần ngày 2026-11-29 |
 | Thời điểm ghi luật | Trước khi chạy ba phân tích, nhưng sau khi đã biết kết quả từng bậc của RQ1–RQ5 | Trước khi có run AT nào và trước khi nhãn test được mở cho AT, nhưng sau khi đã thấy kết quả ALDI++ |
 | Tính chất | **Mọi cách đọc là mô tả, không phải kiểm định xác nhận** | Ghi trước đối với AT; `replay` − FT đã biết trước (0,051–0,062 ở N = 10; 0,012–0,013 ở N = 100), nên kết quả chỉ còn phụ thuộc vào `adapt` − `replay` của AT |
-| Ghi chú kết quả | `docs/results_direction1_vi.md` | `docs/results_direction2_vi.md` |
+| Ghi chú kết quả | `docs/results_direction1.md` | `docs/results_direction2.md` |
 
 Ba ý cụ thể của hướng 1, theo góp ý của giảng viên:
 
@@ -2077,7 +2077,7 @@ Theo mục 2026-11-25 của `.agent/DECISIONS.md` trên nhánh `alt-1`:
 
 | Nội dung | Vị trí |
 |---|---|
-| Ghi chú kết quả (có trên `main`) | `docs/results_direction1_vi.md` |
+| Ghi chú kết quả (có trên `main`) | `docs/results_direction1.md` |
 | Báo cáo quá trình và logic (nhánh `alt-1`) | `docs/direction1_report_vi.md` |
 | Bảng và hình (nhánh `alt-1`) | `docs/results/direction1/{instances,seed_spread,retention}/` |
 | Luật đọc gốc | `.agent/plans/active/2026-11-24-direction-1-analyses.md` |
@@ -2097,7 +2097,7 @@ Bảng và hình ở `docs/results/direction1/` là bản sao byte-identical c�
 
 ## 7. Hướng 2 (nhánh alt-2) — phương pháp DAOD thứ hai: Adaptive Teacher
 
-Phần này tóm lại toàn bộ hướng 2. Code, bảng CSV, hình và nhật ký quyết định của hướng này nằm trên nhánh `alt-2` (không merge vào `main`); trên `main` chỉ có ghi chú kết quả `docs/results_direction2_vi.md`. Các con số dưới đây lấy từ các file CSV trong `docs/results/at/` của nhánh `alt-2` và từ ghi chú đó; khoảng trong ngoặc vuông luôn là CI 95% (bootstrap 1.000 lần, ghép cặp trên cùng các lần lấy mẫu lại ảnh test).
+Phần này tóm lại toàn bộ hướng 2. Code, bảng CSV, hình và nhật ký quyết định của hướng này nằm trên nhánh `alt-2` (không merge vào `main`); trên `main` chỉ có ghi chú kết quả `docs/results_direction2.md`. Các con số dưới đây lấy từ các file CSV trong `docs/results/at/` của nhánh `alt-2` và từ ghi chú đó; khoảng trong ngoặc vuông luôn là CI 95% (bootstrap 1.000 lần, ghép cặp trên cùng các lần lấy mẫu lại ảnh test).
 
 ### 7.1. Câu hỏi
 
@@ -2378,7 +2378,7 @@ Mọi nhánh giữ mAP trên source trong khoảng 0,004 so với mô hình ngu�
 | Thiết kế và hai bản review | `.agent/plans/active/2026-11-27-second-daod-method.md`, `.agent/plans/active/2026-11-27-second-daod-method-notes/` |
 | Bảng kết quả (bản sao được theo dõi) | `docs/results/at/`: `methods_replay_share.csv`, `methods_replay_share_vs_source.csv`, `methods_positive_control.csv`, `methods_cross.csv`, `at_noalign.csv`, `summary.json` |
 | Kết quả chấm gốc | `runs/local/at/scored/` (được theo dõi từ 2026-11-30), `runs/local/at/analysis/` |
-| Ghi chú kết quả (trên `main`) | `docs/results_direction2_vi.md` |
+| Ghi chú kết quả (trên `main`) | `docs/results_direction2.md` |
 
 
 ## 8. Kết luận tổng hợp
@@ -2659,7 +2659,7 @@ Bảng đầy đủ theo từng shift, từng nhánh, kèm CI 95% của mọi ô
 | Tóm tắt RQ5 | `docs/results/rq5/summary.json` |
 | Hình RQ5 | `docs/results/rq5/rq5_lighting.png`, `rq5_weather.png`, `rq5_compound.png` |
 | Kết quả chấm gốc của ba plan (metrics và mảng bootstrap) | `runs/local/campaign/scored/`, `runs/local/rq5/scored/`, `runs/local/revision/scored/` |
-| Ghi chú kết quả | `docs/results_local_rq1_rq4_vi.md`, `docs/results_rq5_vi.md`, `docs/results_direction1_vi.md`, `docs/results_direction2_vi.md` |
+| Ghi chú kết quả | `docs/results_local_rq1_rq4_vi.md`, `docs/results_rq5_vi.md`, `docs/results_direction1.md`, `docs/results_direction2.md` |
 | Nhận xét của giảng viên | `docs/review_2026-11-21_lecturer_vi.md` |
 | Luật và quyết định | `.agent/DECISIONS.md` |
 | Manifest và hash của split | `data/split_reference/` |
@@ -2683,11 +2683,11 @@ Bảng đầy đủ theo từng shift, từng nhánh, kèm CI 95% của mọi ô
 | (c) Mốc tham chiếu và Pareto front | `docs/results/direction1/retention/retention_summary.json` |
 | (c) Hình | `docs/results/direction1/retention/retention_lighting.png`, `retention_weather.png`, `retention_compound.png` |
 | Script | `scripts/analyze_instances.py`, `scripts/analyze_seed_spread.py`, `scripts/analyze_retention.py` |
-| Ghi chú kết quả; báo cáo quá trình | `docs/results_direction1_vi.md`; `docs/direction1_report_vi.md` |
+| Ghi chú kết quả; báo cáo quá trình | `docs/results_direction1.md`; `docs/direction1_report_vi.md` |
 | Luật đọc và quyết định | `.agent/plans/active/2026-11-24-direction-1-analyses.md`; `.agent/DECISIONS.md` mục 2026-11-25 |
 
 ### Nhánh `alt-2` (hướng 2)
 
-Danh sách file đầy đủ của hướng 2 (code AT, driver pilot và grid, checklist, test, bảng kết quả trong `docs/results/at/`, kết quả chấm gốc `runs/local/at/scored/`, luật G và nhật ký quyết định, bản thiết kế) nằm ở mục 7.11. Ghi chú kết quả `docs/results_direction2_vi.md` có trên `main`.
+Danh sách file đầy đủ của hướng 2 (code AT, driver pilot và grid, checklist, test, bảng kết quả trong `docs/results/at/`, kết quả chấm gốc `runs/local/at/scored/`, luật G và nhật ký quyết định, bản thiết kế) nằm ở mục 7.11. Ghi chú kết quả `docs/results_direction2.md` có trên `main`.
 
 

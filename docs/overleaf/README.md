@@ -5,8 +5,8 @@ English IEEE-format (IEEEtran, conference, two columns) paper of the study. It i
 | Part of the paper | Where the numbers come from | Code and tables |
 | --- | --- | --- |
 | Curves, thresholds, the ALDI++ decomposition, matched passes, forgetting, COCO control | `docs/bao_cao_ket_qua_cap_nhat_2026-11-23.docx` | `scripts/analyze_campaign.py`, `scripts/analyze_rq5.py`; `docs/results/campaign/`, `docs/results/rq5/` (main) |
-| Adaptive Teacher as a second method | `docs/results_direction2_vi.md` (main) | `scripts/bdd_at/`, `scripts/analyze_rq5_at.py`, `docs/results/at/` (branch `alt-2`) |
-| Labeled instances, seed spread, source retention | `docs/results_direction1_vi.md` (main) | `scripts/analyze_instances.py`, `scripts/analyze_seed_spread.py`, `scripts/analyze_retention.py`, `docs/results/direction1/` (branch `alt-1`) |
+| Adaptive Teacher as a second method | `docs/results_direction2.md` (main) | `scripts/bdd_at/`, `scripts/analyze_rq5_at.py`, `docs/results/at/` (branch `alt-2`) |
+| Labeled instances, seed spread, source retention | `docs/results_direction1.md` (main) | `scripts/analyze_instances.py`, `scripts/analyze_seed_spread.py`, `scripts/analyze_retention.py`, `docs/results/direction1/` (branch `alt-1`) |
 
 No number is recomputed in the paper. The figures are byte-identical copies of the analysis outputs; refresh them, and the numbers,
 whenever an analysis is rerun.
